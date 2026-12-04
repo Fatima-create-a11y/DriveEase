@@ -29,11 +29,25 @@ function Home() {
           </p>
 
           <div className="hero-buttons">
-            <button className="btn-primary">
+            <button
+              className="btn-primary"
+              onClick={() =>
+                document.getElementById('cars')?.scrollIntoView({
+                  behavior: 'smooth',
+                })
+              }
+            >
               Explore Cars
             </button>
 
-            <button className="btn-outline">
+            <button
+              className="btn-outline"
+              onClick={() =>
+                document.getElementById('about')?.scrollIntoView({
+                  behavior: 'smooth',
+                })
+              }
+            >
               Discover More
             </button>
           </div>

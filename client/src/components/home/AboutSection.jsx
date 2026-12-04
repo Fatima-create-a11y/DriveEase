@@ -9,7 +9,7 @@ function AboutSection() {
         {/* Left side: Automotive image */}
         <div className="about-image-wrapper">
           <img
-            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1100&auto=format&fit=crop&q=85"
+            src="/images/about-car.jpg"
             alt="Luxury sports car"
             className="about-image"
           />

@@ -11,7 +11,7 @@ const cars = [
     fuel: 'Petrol',
     price: '45,000',
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&auto=format&fit=crop&q=85',
+      '/images/cars/porsche-911.jpg',
     color: 'Silver',
   },
   {
@@ -23,7 +23,7 @@ const cars = [
     fuel: 'Petrol',
     price: '28,000',
     image:
-      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900&auto=format&fit=crop&q=85',
+      '/images/cars/mercedes-c-class.jpg',
     color: 'Black',
   },
   {
@@ -35,7 +35,7 @@ const cars = [
     fuel: 'Petrol',
     price: '35,000',
     image:
-      'https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=900&auto=format&fit=crop&q=85',
+      '/images/cars/mustang-gt.jpg',
     color: 'Red',
   },
 ]
