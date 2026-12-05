@@ -1,3 +1,4 @@
+
 import Navbar from './components/layout/Navbar'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './App.css'
@@ -58,6 +59,7 @@ function Home() {
           <span>01 / 04</span>
         </div>
       </section>
+
       <FeaturedCars />
       <WhyChooseUs />
       <AboutSection />
