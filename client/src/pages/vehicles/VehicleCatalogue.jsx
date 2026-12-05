@@ -1,4 +1,5 @@
 
+import VehicleNavbar from "../../components/vehicles/VehicleNavbar";
 import { useState } from "react";
 import { vehicles } from "../../data/vehicles";
 import VehicleCard from "../../components/vehicles/VehicleCard";
@@ -69,6 +70,7 @@ function VehicleCatalogue() {
 
   return (
     <main className="catalogue-page">
+      <VehicleNavbar />
       <section className="catalogue-hero">
         <div className="hero-content">
           <span className="hero-tag">OUR FLEET</span>
@@ -82,7 +84,7 @@ function VehicleCatalogue() {
         </div>
       </section>
 
-      <section className="catalogue-content">
+      <section className="catalogue-content" id="catalogue-content">
         <aside className="filter-sidebar">
           <h2>⚙ Filters</h2>
 
