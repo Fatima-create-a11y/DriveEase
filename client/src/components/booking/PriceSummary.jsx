@@ -1,28 +1,51 @@
+import {
+  calculatePricing,
+  HOME_DELIVERY_CHARGE,
+  FUEL_SERVICE_CHARGE,
+} from "../../services/bookingService";
 import "./PriceSummary.css";
 
-export const DELIVERY_CHARGE = 2000;
-export const FUEL_CHARGE = 1500;
+const formatPKR = (amount) => `PKR ${Number(amount || 0).toLocaleString()}`;
 
-export const calcPrice = (dailyPrice = 0, days = 0, delivery, fuel) => {
-  const base = dailyPrice * days;
-  const deliveryCharge = delivery ? DELIVERY_CHARGE : 0;
-  const fuelCharge = fuel ? FUEL_CHARGE : 0;
-  return { base, deliveryCharge, fuelCharge, total: base + deliveryCharge + fuelCharge };
-};
+function PriceSummary({ dailyPrice, rentalDays, homeDelivery, fuelService }) {
+  const pricing = calculatePricing({
+    dailyPrice,
+    rentalDays,
+    homeDelivery,
+    fuelService,
+  });
 
-const pkr = (n) => `PKR ${n.toLocaleString()}`;
-
-export default function PriceSummary({ dailyPrice, days, delivery, fuel }) {
-  const p = calcPrice(dailyPrice, days, delivery, fuel);
   return (
     <div className="price-summary">
       <h3>Price Summary</h3>
-      <div><span>Daily price</span><span>{pkr(dailyPrice || 0)}</span></div>
-      <div><span>Rental days</span><span>{days}</span></div>
-      <div><span>Base rental</span><span>{pkr(p.base)}</span></div>
-      <div><span>Home delivery</span><span>{pkr(p.deliveryCharge)}</span></div>
-      <div><span>Fuel service</span><span>{pkr(p.fuelCharge)}</span></div>
-      <div className="total"><span>Total</span><span>{pkr(p.total)}</span></div>
+
+      <div className="price-row">
+        <span>Daily price</span>
+        <span>{formatPKR(dailyPrice)}</span>
+      </div>
+      <div className="price-row">
+        <span>Rental days</span>
+        <span>{rentalDays}</span>
+      </div>
+      <div className="price-row">
+        <span>Base rental cost</span>
+        <span>{formatPKR(pricing.baseRentalCost)}</span>
+      </div>
+      <div className="price-row">
+        <span>Home delivery</span>
+        <span>{formatPKR(homeDelivery ? HOME_DELIVERY_CHARGE : 0)}</span>
+      </div>
+      <div className="price-row">
+        <span>Fuel service</span>
+        <span>{formatPKR(fuelService ? FUEL_SERVICE_CHARGE : 0)}</span>
+      </div>
+
+      <div className="price-row price-total">
+        <span>Total</span>
+        <span>{formatPKR(pricing.totalAmount)}</span>
+      </div>
     </div>
   );
 }
+
+export default PriceSummary;
