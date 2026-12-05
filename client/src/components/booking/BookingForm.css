@@ -1,0 +1,166 @@
+.booking-form-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.booking-form-fields {
+  background: rgba(16, 27, 45, 0.85);
+  border: 1px solid rgba(0, 195, 255, 0.18);
+  border-radius: 14px;
+  padding: 26px;
+  color: #ffffff;
+}
+
+.booking-form-fields h3 {
+  color: #00c3ff;
+  margin: 24px 0 12px;
+}
+
+.booking-form-fields h3:first-child {
+  margin-top: 0;
+}
+
+.booking-date-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: #c7d1df;
+}
+
+.form-group input,
+.form-group textarea {
+  background: #080f1d;
+  border: 1px solid #34445b;
+  border-radius: 7px;
+  padding: 12px;
+  color: #ffffff;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #00c3ff;
+}
+
+.field-error {
+  color: #ff8585;
+  font-size: 12px;
+}
+
+.rental-days-note,
+.availability-note,
+.booking-note {
+  font-size: 13px;
+  color: #aab8ca;
+  margin-top: 10px;
+}
+
+.location-box {
+  background: #080f1d;
+  border: 1px solid #34445b;
+  border-radius: 7px;
+  padding: 12px;
+  color: #ffffff;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  color: #c7d1df;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.booking-form-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 90px;
+}
+
+.confirm-booking-btn,
+.booking-link-btn {
+  background: #00aeea;
+  color: #07111f;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.confirm-booking-btn:hover,
+.booking-link-btn:hover {
+  background: #39ceff;
+}
+
+.booking-confirmation {
+  background: rgba(16, 27, 45, 0.9);
+  border: 1px solid #00c3ff;
+  border-radius: 14px;
+  padding: 30px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.booking-confirmation h2 {
+  color: #5ce1a3;
+}
+
+.selected-vehicle-image {
+  width: 190px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.selected-vehicle-info {
+  flex: 1;
+  min-width: 140px;
+}
+
+@media (max-width: 600px) {
+  .selected-vehicle-image {
+    width: 100%;
+    height: 170px;
+  }
+}
+@media (max-width: 900px) {
+  .booking-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form-side {
+    position: static;
+  }
+}
+
+@media (max-width: 500px) {
+  .booking-date-grid {
+    grid-template-columns: 1fr;
+  }
+}
