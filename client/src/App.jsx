@@ -7,7 +7,7 @@ import WhyChooseUs from './components/home/WhyChooseUs'
 import AboutSection from './components/home/AboutSection'
 import ContactSection from './components/home/ContactSection'
 import Footer from './components/layout/Footer'
-
+import BookingPage from "./pages/customer/BookingPage";
 function Home() {
   return (
     <main>
@@ -75,6 +75,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/booking" element={<BookingPage />} />
       </Routes>
     </BrowserRouter>
   )
