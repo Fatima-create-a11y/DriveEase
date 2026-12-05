@@ -34,6 +34,11 @@
   border-radius: 7px;
   padding: 9px 15px;
   cursor: pointer;
+  transition: 0.2s;
+}
+
+.bookings-heading button:hover {
+  background: #24517d;
 }
 
 .bookings-table-wrapper {
@@ -68,9 +73,11 @@
 }
 
 .booking-status {
+  display: inline-block;
   padding: 6px 10px;
   border-radius: 20px;
   font-size: 11px;
+  white-space: nowrap;
 }
 
 .booking-status.completed {
@@ -86,4 +93,20 @@
 .booking-status.active {
   color: #38bdf8;
   background: #183b62;
+}
+
+.sample-data-note {
+  color: #8da2bd;
+  font-size: 11px;
+  margin: 15px 0 0;
+}
+
+@media (max-width: 600px) {
+  .recent-bookings {
+    padding: 15px;
+  }
+
+  .bookings-heading h2 {
+    font-size: 17px;
+  }
 }

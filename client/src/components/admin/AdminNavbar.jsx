@@ -7,16 +7,25 @@ function AdminNavbar() {
     <header className="admin-navbar">
       <div className="navbar-search">
         <Search size={19} />
-        <input type="text" placeholder="Search anything..." />
+        <input
+          type="search"
+          placeholder="Search anything..."
+          aria-label="Search anything"
+        />
       </div>
 
       <div className="navbar-profile">
-        <button className="notification-btn">
+        <button
+          type="button"
+          className="notification-btn"
+          aria-label="Notifications"
+        >
           <Bell size={20} />
         </button>
 
         <div className="profile-info">
           <UserCircle size={35} />
+
           <div>
             <h4>Admin User</h4>
             <p>Administrator</p>

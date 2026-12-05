@@ -32,6 +32,10 @@ function AdminDashboard() {
             <span className="dashboard-date">December 2026</span>
           </div>
 
+          <p className="dashboard-sample-note">
+            Demo Dashboard - All figures shown below are sample data.
+          </p>
+
           <div className="stats-grid">
             <StatCard
               title="Total Customers"
@@ -77,7 +81,7 @@ function AdminDashboard() {
           <div className="dashboard-charts">
             <div className="chart-card">
               <h2>Revenue Overview</h2>
-              <p>Monthly revenue performance</p>
+              <p>Monthly revenue performance (sample data)</p>
 
               <div className="revenue-chart">
                 {[45, 65, 50, 80, 60, 90, 70, 100, 75, 85, 60, 95].map(
@@ -104,7 +108,7 @@ function AdminDashboard() {
 
             <div className="chart-card vehicle-chart-card">
               <h2>Vehicle Status</h2>
-              <p>Current fleet distribution</p>
+              <p>Current fleet distribution (sample data)</p>
 
               <div className="vehicle-chart">
                 <div className="vehicle-donut">

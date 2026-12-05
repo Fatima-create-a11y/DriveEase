@@ -44,7 +44,10 @@ function RecentBookings() {
           <h2>Recent Bookings</h2>
           <p>Latest rental transactions</p>
         </div>
-        <button>View All</button>
+
+        <button type="button" aria-label="View all bookings">
+          View All
+        </button>
       </div>
 
       <div className="bookings-table-wrapper">
@@ -80,6 +83,10 @@ function RecentBookings() {
           </tbody>
         </table>
       </div>
+
+      <p className="sample-data-note">
+        Note: This is sample booking data for dashboard demonstration.
+      </p>
     </div>
   );
 }

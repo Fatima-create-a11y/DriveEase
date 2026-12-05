@@ -20,6 +20,7 @@
   border-radius: 9px;
   color: #8da2bd;
   width: 300px;
+  max-width: 100%;
 }
 
 .navbar-search input {
@@ -46,6 +47,17 @@
   border: none;
   color: #c5d1e0;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.notification-btn:hover {
+  background: #29374b;
+  color: #38bdf8;
 }
 
 .profile-info {
@@ -70,13 +82,29 @@
 @media (max-width: 600px) {
   .admin-navbar {
     padding: 12px;
+    gap: 10px;
   }
 
   .navbar-search {
     width: 170px;
+    padding: 10px;
   }
 
   .navbar-profile {
     gap: 10px;
+  }
+
+  .profile-info {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-search {
+    width: 130px;
+  }
+
+  .profile-info p {
+    display: none;
   }
 }
