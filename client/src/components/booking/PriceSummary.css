@@ -1,0 +1,6 @@
+.price-summary { background: rgba(16,27,45,.8); border: 1px solid rgba(0,195,255,.2);
+  border-radius: 14px; padding: 22px; color: #fff; backdrop-filter: blur(8px); }
+.price-summary div { display: flex; justify-content: space-between; padding: 8px 0;
+  color: #aab8ca; font-size: 14px; }
+.price-summary .total { border-top: 1px solid #29384d; margin-top: 8px; color: #00c3ff;
+  font-size: 18px; font-weight: bold; }
