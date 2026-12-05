@@ -1,106 +1,244 @@
 
+* {
+  box-sizing: border-box;
+}
+
 .catalogue-page {
   min-height: 100vh;
-  padding: 40px;
-  background: #080f20;
-  color: white;
+  background: #020c1b;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
 }
 
-.catalogue-heading {
-  text-align: center;
-  margin-bottom: 35px;
+/* Hero Banner */
+.catalogue-hero {
+  min-height: 275px;
+  display: flex;
+  align-items: center;
+  padding: 45px 4%;
+  background:
+    linear-gradient(90deg, #020c1b 5%, rgba(2, 12, 27, 0.88) 42%, rgba(2, 12, 27, 0.12)),
+    url("/images/cars/porsche-911.jpg") center 48% / cover no-repeat;
+  border-bottom: 2px solid #078cff;
 }
 
-.catalogue-heading h1 {
-  font-size: 36px;
-  color: #35aaff;
-  margin-bottom: 10px;
+.hero-content {
+  max-width: 750px;
 }
 
-.catalogue-heading p {
-  color: #b8c4d6;
+.hero-tag {
+  display: inline-block;
+  padding: 7px 20px;
+  border: 1px solid #00baff;
+  border-radius: 30px;
+  color: #55d9ff;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.hero-content h1 {
+  margin: 14px 0 8px;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.hero-content h1 span {
+  color: #16baff;
+}
+
+.hero-content p {
+  color: #d6e6f7;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.hero-lines {
+  margin-top: 15px;
+  color: #00baff;
+  letter-spacing: 4px;
+}
+
+/* Main Catalogue Layout */
+.catalogue-content {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 28px;
+  padding: 25px 2%;
+}
+
+/* Filter Sidebar */
+.filter-sidebar {
+  align-self: start;
+  padding: 20px;
+  background: linear-gradient(145deg, #071c35, #031225);
+  border: 1px solid #164b78;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0, 140, 255, 0.12);
+}
+
+.filter-sidebar h2 {
+  margin: 0 0 20px;
+  padding-bottom: 15px;
+  color: #64d9ff;
+  border-bottom: 1px solid #164b78;
+  font-size: 23px;
+}
+
+.filter-group {
+  margin-bottom: 22px;
+}
+
+.filter-group h3 {
+  margin: 0 0 10px;
+  color: #ffffff;
   font-size: 16px;
 }
 
-.catalogue-filters {
+.filter-option {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 35px;
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(53, 170, 255, 0.25);
-  border-radius: 15px;
-}
-
-.catalogue-filters input,
-.catalogue-filters select {
-  flex: 1;
-  min-width: 150px;
-  padding: 12px;
-  border: 1px solid #304765;
-  border-radius: 8px;
-  background: #111d33;
-  color: white;
-  outline: none;
-}
-
-.catalogue-filters input::placeholder {
-  color: #aab6c7;
-}
-
-.catalogue-filters button {
-  padding: 12px 20px;
-  background: #087cf5;
-  color: white;
-  border: none;
-  border-radius: 8px;
+  align-items: center;
+  gap: 9px;
+  margin: 9px 0;
+  color: #c7d7e9;
+  font-size: 14px;
   cursor: pointer;
 }
 
-.catalogue-filters button:hover {
-  background: #0062cc;
+.filter-option input {
+  accent-color: #08aaff;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
 }
 
+.price-slider {
+  width: 100%;
+  accent-color: #08aaff;
+  cursor: pointer;
+}
+
+.price-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #b9d5ed;
+  font-size: 12px;
+}
+
+.clear-filters-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #087cf5, #08baff);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.clear-filters-btn:hover {
+  box-shadow: 0 0 15px rgba(0, 174, 255, 0.5);
+}
+
+/* Search and Sorting */
+.vehicle-results {
+  min-width: 0;
+}
+
+.catalogue-toolbar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.vehicle-search,
+.vehicle-sort {
+  padding: 14px 17px;
+  background: #071a30;
+  color: white;
+  border: 1px solid #17517f;
+  border-radius: 30px;
+  outline: none;
+  font-size: 14px;
+}
+
+.vehicle-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.vehicle-search::placeholder {
+  color: #a9bdd2;
+}
+
+.vehicle-search:focus,
+.vehicle-sort:focus {
+  border-color: #12baff;
+  box-shadow: 0 0 10px rgba(0, 174, 255, 0.2);
+}
+
+.vehicle-sort {
+  cursor: pointer;
+}
+
+.vehicle-sort option {
+  background: #071a30;
+  color: white;
+}
+
+/* Vehicle Grid */
 .vehicle-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .no-results {
-  color: #35aaff;
-  font-size: 18px;
-  text-align: center;
   grid-column: 1 / -1;
+  padding: 35px;
+  color: #58d8ff;
+  text-align: center;
+  background: #071a30;
+  border-radius: 12px;
 }
 
-@media (max-width: 900px) {
+/* Responsive Design */
+@media (max-width: 1100px) {
+  .catalogue-content {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 18px;
+  }
+
   .vehicle-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
-  .catalogue-page {
-    padding: 20px;
+@media (max-width: 700px) {
+  .catalogue-hero {
+    min-height: 230px;
+    padding: 30px 20px;
+    background-position: center;
   }
 
-  .catalogue-heading h1 {
-    font-size: 27px;
+  .catalogue-content {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .catalogue-toolbar {
+    flex-direction: column;
+  }
+
+  .vehicle-search,
+  .vehicle-sort {
+    width: 100%;
+    min-height: 46px;
   }
 
   .vehicle-grid {
     grid-template-columns: 1fr;
-  }
-
-  .catalogue-filters {
-    flex-direction: column;
-  }
-
-  .catalogue-filters input,
-  .catalogue-filters select,
-  .catalogue-filters button {
-    width: 100%;
   }
 }

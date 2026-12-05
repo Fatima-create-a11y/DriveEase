@@ -1,52 +1,180 @@
 
 .vehicle-card {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(0, 150, 255, 0.3);
-  border-radius: 15px;
+  min-width: 0;
   overflow: hidden;
-  padding: 15px;
-  color: white;
-  box-shadow: 0 4px 15px rgba(0, 120, 255, 0.15);
+  background: linear-gradient(145deg, #0b2340, #041426);
+  border: 1px solid #164b78;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 100, 200, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vehicle-card:hover {
+  transform: translateY(-6px);
+  border-color: #13baff;
+  box-shadow: 0 10px 28px rgba(0, 160, 255, 0.2);
+}
+
+/* Vehicle Image */
+.vehicle-image-wrap {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: #071a30;
 }
 
 .vehicle-image {
   width: 100%;
-  height: 200px;
+  height: 100%;
   object-fit: cover;
-  border-radius: 10px;
+  transition: transform 0.4s ease;
 }
 
-.vehicle-card-content h3 {
-  font-size: 20px;
-  margin: 12px 0;
+.vehicle-card:hover .vehicle-image {
+  transform: scale(1.06);
 }
 
-.vehicle-card-content p {
-  color: #aaa;
-}
-
-.vehicle-card-content h4 {
-  color: #35aaff;
-  font-size: 18px;
-}
-
-.vehicle-info {
+/* Available Badge */
+.availability-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
   display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  background: rgba(2, 15, 28, 0.9);
+  border: 1px solid #168c71;
+  border-radius: 20px;
+  color: #63edb7;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.availability-dot {
+  width: 7px;
+  height: 7px;
+  background: #30e5a0;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #30e5a0;
+}
+
+/* Favorite Button */
+.favorite-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  background: rgba(2, 15, 28, 0.9);
+  color: white;
+  border: 1px solid #52718e;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.favorite-btn:hover,
+.favorite-btn.active {
+  color: #ff6688;
+  border-color: #ff6688;
+}
+
+/* Category */
+.vehicle-category {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  background: rgba(0, 130, 230, 0.9);
+  color: white;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Card Content */
+.vehicle-card-content {
+  padding: 16px;
+}
+
+.vehicle-brand {
+  margin: 0 0 5px;
+  color: #55caff;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.vehicle-title-row h3 {
+  margin: 0;
+  color: white;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+/* Vehicle Specifications */
+.vehicle-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 17px 0;
+  padding: 12px 0;
+  border-top: 1px solid #173a5a;
+  border-bottom: 1px solid #173a5a;
+}
+
+.vehicle-specs span {
+  color: #c2d4e8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Price and Button */
+.vehicle-card-bottom {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin: 15px 0;
-  color: #ccc;
+  gap: 8px;
+}
+
+.vehicle-price strong {
+  display: block;
+  color: #4ccaff;
+  font-size: 17px;
+}
+
+.vehicle-price span {
+  color: #9bb1c8;
+  font-size: 11px;
 }
 
 .view-details-btn {
-  width: 100%;
-  padding: 12px;
-  background: #087cf5;
+  padding: 10px 12px;
+  background: linear-gradient(90deg, #087cf5, #08baff);
   color: white;
   border: none;
   border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .view-details-btn:hover {
-  background: #0062cc;
+  box-shadow: 0 0 14px rgba(0, 174, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Mobile */
+@media (max-width: 400px) {
+  .vehicle-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .view-details-btn {
+    width: 100%;
+  }
 }

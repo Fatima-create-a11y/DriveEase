@@ -6,20 +6,38 @@ import "./VehicleCatalogue.css";
 
 function VehicleCatalogue() {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
+  const [brands, setBrands] = useState([]);
   const [transmission, setTransmission] = useState("All");
   const [seats, setSeats] = useState("All");
-  const [maxPrice, setMaxPrice] = useState("");
-  const [sort, setSort] = useState("default");
+  const [maxPrice, setMaxPrice] = useState(50000);
+  const [sort, setSort] = useState("popular");
 
-  // Search and filter vehicles
-  const filteredVehicles = vehicles.filter((vehicle) => {
+  const brandList = [...new Set(vehicles.map((car) => car.brand))];
+
+  function handleBrandChange(brand) {
+    setBrands((previous) =>
+      previous.includes(brand)
+        ? previous.filter((item) => item !== brand)
+        : [...previous, brand]
+    );
+  }
+
+  function clearFilters() {
+    setSearch("");
+    setBrands([]);
+    setTransmission("All");
+    setSeats("All");
+    setMaxPrice(50000);
+    setSort("popular");
+  }
+
+  let filteredVehicles = vehicles.filter((vehicle) => {
     const matchesSearch =
       vehicle.name.toLowerCase().includes(search.toLowerCase()) ||
       vehicle.brand.toLowerCase().includes(search.toLowerCase());
 
-    const matchesCategory =
-      category === "All" || vehicle.category === category;
+    const matchesBrand =
+      brands.length === 0 || brands.includes(vehicle.brand);
 
     const matchesTransmission =
       transmission === "All" ||
@@ -28,113 +46,165 @@ function VehicleCatalogue() {
     const matchesSeats =
       seats === "All" || vehicle.seats === Number(seats);
 
-    const matchesPrice =
-      maxPrice === "" || vehicle.price <= Number(maxPrice);
+    const matchesPrice = vehicle.price <= maxPrice;
 
     return (
       matchesSearch &&
-      matchesCategory &&
+      matchesBrand &&
       matchesTransmission &&
       matchesSeats &&
       matchesPrice
     );
   });
 
-  // Sort vehicles by price
   if (sort === "low") {
-    filteredVehicles.sort((a, b) => a.price - b.price);
+    filteredVehicles = [...filteredVehicles].sort(
+      (a, b) => a.price - b.price
+    );
   } else if (sort === "high") {
-    filteredVehicles.sort((a, b) => b.price - a.price);
-  }
-
-  // Clear all filters
-  function clearFilters() {
-    setSearch("");
-    setCategory("All");
-    setTransmission("All");
-    setSeats("All");
-    setMaxPrice("");
-    setSort("default");
+    filteredVehicles = [...filteredVehicles].sort(
+      (a, b) => b.price - a.price
+    );
   }
 
   return (
-    <div className="catalogue-page">
-      <div className="catalogue-heading">
-        <h1>Our Premium Fleet</h1>
-        <p>Find the perfect car for your next journey.</p>
-      </div>
-
-      <div className="catalogue-filters">
-        <input
-          type="text"
-          placeholder="Search by car name or brand..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option value="All">All Categories</option>
-          <option value="Sports">Sports</option>
-          <option value="Sedan">Sedan</option>
-          <option value="SUV">SUV</option>
-          <option value="Luxury">Luxury</option>
-        </select>
-
-        <select
-          value={transmission}
-          onChange={(e) => setTransmission(e.target.value)}
-        >
-          <option value="All">All Transmissions</option>
-          <option value="Automatic">Automatic</option>
-          <option value="Manual">Manual</option>
-        </select>
-
-        <select
-          value={seats}
-          onChange={(e) => setSeats(e.target.value)}
-        >
-          <option value="All">All Seats</option>
-          <option value="2">2 Seats</option>
-          <option value="4">4 Seats</option>
-          <option value="5">5 Seats</option>
-        </select>
-
-        <input
-          type="number"
-          placeholder="Maximum price"
-          value={maxPrice}
-          onChange={(e) => setMaxPrice(e.target.value)}
-        />
-
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-        >
-          <option value="default">Sort by Price</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-        </select>
-
-        <button onClick={clearFilters}>
-          Clear Filters
-        </button>
-      </div>
-
-      <div className="vehicle-grid">
-        {filteredVehicles.length > 0 ? (
-          filteredVehicles.map((vehicle) => (
-            <VehicleCard key={vehicle.id} vehicle={vehicle} />
-          ))
-        ) : (
-          <p className="no-results">
-            No vehicles found. Try different filters.
+    <main className="catalogue-page">
+      <section className="catalogue-hero">
+        <div className="hero-content">
+          <span className="hero-tag">OUR FLEET</span>
+          <h1>
+            Find Your <span>Perfect Drive</span>
+          </h1>
+          <p>
+            Explore our premium collection of luxury and performance vehicles.
           </p>
-        )}
-      </div>
-    </div>
+          <div className="hero-lines">▰ ▰ ▰ ▰ ▰</div>
+        </div>
+      </section>
+
+      <section className="catalogue-content">
+        <aside className="filter-sidebar">
+          <h2>⚙ Filters</h2>
+
+          <div className="filter-group">
+            <h3>Brand</h3>
+            {brandList.map((brand) => (
+              <label key={brand} className="filter-option">
+                <input
+                  type="checkbox"
+                  checked={brands.includes(brand)}
+                  onChange={() => handleBrandChange(brand)}
+                />
+                {brand}
+              </label>
+            ))}
+          </div>
+
+          <div className="filter-group">
+            <h3>Transmission</h3>
+            {["Automatic", "Manual"].map((item) => (
+              <label key={item} className="filter-option">
+                <input
+                  type="radio"
+                  name="transmission"
+                  checked={transmission === item}
+                  onChange={() => setTransmission(item)}
+                />
+                {item}
+              </label>
+            ))}
+            <label className="filter-option">
+              <input
+                type="radio"
+                name="transmission"
+                checked={transmission === "All"}
+                onChange={() => setTransmission("All")}
+              />
+              All
+            </label>
+          </div>
+
+          <div className="filter-group">
+            <h3>Seats</h3>
+            {["2", "4", "5"].map((item) => (
+              <label key={item} className="filter-option">
+                <input
+                  type="radio"
+                  name="seats"
+                  checked={seats === item}
+                  onChange={() => setSeats(item)}
+                />
+                {item}+ Seater
+              </label>
+            ))}
+            <label className="filter-option">
+              <input
+                type="radio"
+                name="seats"
+                checked={seats === "All"}
+                onChange={() => setSeats("All")}
+              />
+              All Seats
+            </label>
+          </div>
+
+          <div className="filter-group">
+            <h3>Price Range</h3>
+            <input
+              className="price-slider"
+              type="range"
+              min="5000"
+              max="50000"
+              step="1000"
+              value={maxPrice}
+              onChange={(event) => setMaxPrice(Number(event.target.value))}
+            />
+            <div className="price-labels">
+              <span>PKR 5,000</span>
+              <span>PKR {maxPrice.toLocaleString()}</span>
+            </div>
+          </div>
+
+          <button className="clear-filters-btn" onClick={clearFilters}>
+            Clear Filters
+          </button>
+        </aside>
+
+        <div className="vehicle-results">
+          <div className="catalogue-toolbar">
+            <input
+              className="vehicle-search"
+              type="search"
+              placeholder="⌕  Search for a car..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+
+            <select
+              className="vehicle-sort"
+              value={sort}
+              onChange={(event) => setSort(event.target.value)}
+            >
+              <option value="popular">Sort: Popularity</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+            </select>
+          </div>
+
+          <div className="vehicle-grid">
+            {filteredVehicles.length > 0 ? (
+              filteredVehicles.map((vehicle) => (
+                <VehicleCard key={vehicle.id} vehicle={vehicle} />
+              ))
+            ) : (
+              <p className="no-results">
+                No vehicles found. Try changing your filters.
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
 
