@@ -1,4 +1,8 @@
 .admin-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  flex-shrink: 0;
   width: 100%;
   min-height: 75px;
   background: #172235;

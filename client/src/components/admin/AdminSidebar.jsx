@@ -6,13 +6,13 @@ import {
   Car,
   CalendarDays,
   UserCog,
-  Settings,
   LogOut,
   ClipboardList,
   MessageSquare,
   BarChart3,
 } from "lucide-react";
 
+import driveEaseLogo from "../../assets/driveease-logo.jpeg";
 import "./AdminSidebar.css";
 
 function AdminSidebar() {
@@ -30,8 +30,8 @@ function AdminSidebar() {
   return (
     <aside className="admin-sidebar">
       <div className="sidebar-logo">
-        <Car size={30} />
-        <h2>DriveEase</h2>
+        <img src={driveEaseLogo} alt="DriveEase Logo" />
+        <p>Admin Panel</p>
       </div>
 
       <p className="sidebar-heading">MAIN MENU</p>

@@ -1,6 +1,7 @@
 .admin-layout {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   background: #0b1220;
   color: #ffffff;
   font-family: Arial, sans-serif;
@@ -9,11 +10,18 @@
 .admin-main {
   flex: 1;
   min-width: 0;
+  height: 100vh;
+  margin-left: 250px;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .dashboard-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 28px;
   width: 100%;
   box-sizing: border-box;
@@ -215,6 +223,10 @@
 }
 
 @media (max-width: 800px) {
+  .admin-main {
+    margin-left: 75px;
+  }
+
   .dashboard-charts {
     grid-template-columns: 1fr;
   }
@@ -239,4 +251,28 @@
   .stats-grid {
     grid-template-columns: 1fr;
   }
+}
+/* Improve dashboard text visibility */
+
+.chart-card h2,
+.dashboard-heading h1,
+.bottom-title h2 {
+  color: #ffffff;
+}
+
+.chart-card p,
+.dashboard-heading p,
+.dashboard-sample-note,
+.chart-labels,
+.vehicle-donut span,
+.vehicle-legend {
+  color: #cbd5e1;
+}
+
+.vehicle-donut strong {
+  color: #ffffff;
+}
+
+.bottom-title {
+  color: #38bdf8;
 }
