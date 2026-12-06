@@ -1,52 +1,53 @@
-import React from "react";
-import "./RecentBookings.css";
+
+import { ArrowUpRight } from 'lucide-react';
+import './RecentBookings.css';
 
 const bookings = [
   {
-    id: "#BK001",
-    customer: "Ali Ahmed",
-    vehicle: "Toyota Corolla",
-    date: "05 Dec 2026",
-    amount: "$120",
-    status: "Completed",
+    id: 'BK-001',
+    customer: 'Ali Ahmed',
+    vehicle: 'Mercedes-Benz C-Class',
+    date: '06 Dec 2026',
+    status: 'Active',
+    amount: 'PKR 75,000',
   },
   {
-    id: "#BK002",
-    customer: "Sara Khan",
-    vehicle: "Honda Civic",
-    date: "04 Dec 2026",
-    amount: "$150",
-    status: "Pending",
+    id: 'BK-002',
+    customer: 'Sara Khan',
+    vehicle: 'Range Rover Sport',
+    date: '05 Dec 2026',
+    status: 'Reserved',
+    amount: 'PKR 150,000',
   },
   {
-    id: "#BK003",
-    customer: "Usman Malik",
-    vehicle: "Suzuki Swift",
-    date: "03 Dec 2026",
-    amount: "$90",
-    status: "Active",
+    id: 'BK-003',
+    customer: 'Hamza Malik',
+    vehicle: 'BMW 5 Series',
+    date: '04 Dec 2026',
+    status: 'Active',
+    amount: 'PKR 105,000',
   },
   {
-    id: "#BK004",
-    customer: "Ayesha Noor",
-    vehicle: "Kia Sportage",
-    date: "02 Dec 2026",
-    amount: "$200",
-    status: "Completed",
+    id: 'BK-004',
+    customer: 'Ayesha Noor',
+    vehicle: 'Toyota Corolla',
+    date: '02 Dec 2026',
+    status: 'Completed',
+    amount: 'PKR 36,000',
   },
 ];
 
 function RecentBookings() {
   return (
-    <div className="recent-bookings">
-      <div className="bookings-heading">
+    <section className="recent-bookings-card">
+      <div className="recent-bookings-header">
         <div>
-          <h2>Recent Bookings</h2>
-          <p>Latest rental transactions</p>
+          <h3>Recent Bookings</h3>
+          <p>Latest rental activity across DriveEase</p>
         </div>
 
-        <button type="button" aria-label="View all bookings">
-          View All
+        <button type="button" className="view-bookings-button">
+          View all <ArrowUpRight size={15} />
         </button>
       </div>
 
@@ -57,20 +58,19 @@ function RecentBookings() {
               <th>Booking ID</th>
               <th>Customer</th>
               <th>Vehicle</th>
-              <th>Date</th>
-              <th>Amount</th>
+              <th>Pickup Date</th>
               <th>Status</th>
+              <th>Amount</th>
             </tr>
           </thead>
 
           <tbody>
             {bookings.map((booking) => (
               <tr key={booking.id}>
-                <td>{booking.id}</td>
+                <td className="booking-id">{booking.id}</td>
                 <td>{booking.customer}</td>
                 <td>{booking.vehicle}</td>
                 <td>{booking.date}</td>
-                <td>{booking.amount}</td>
                 <td>
                   <span
                     className={`booking-status ${booking.status.toLowerCase()}`}
@@ -78,16 +78,13 @@ function RecentBookings() {
                     {booking.status}
                   </span>
                 </td>
+                <td className="booking-amount">{booking.amount}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-
-      <p className="sample-data-note">
-        Note: This is sample booking data for dashboard demonstration.
-      </p>
-    </div>
+    </section>
   );
 }
 

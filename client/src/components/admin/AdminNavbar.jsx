@@ -1,35 +1,42 @@
-import React from "react";
-import { Search, Bell, UserCircle } from "lucide-react";
-import "./AdminNavbar.css";
+
+import { Search, Bell, ChevronDown, UserCircle } from 'lucide-react';
+import './AdminNavbar.css';
 
 function AdminNavbar() {
   return (
     <header className="admin-navbar">
       <div className="navbar-search">
-        <Search size={19} />
+        <Search size={18} />
         <input
-          type="search"
+          type="text"
           placeholder="Search anything..."
-          aria-label="Search anything"
+          aria-label="Search dashboard"
         />
       </div>
 
-      <div className="navbar-profile">
+      <div className="navbar-actions">
         <button
           type="button"
-          className="notification-btn"
+          className="navbar-icon-button"
           aria-label="Notifications"
         >
-          <Bell size={20} />
+          <Bell size={19} />
+          <span className="notification-dot"></span>
         </button>
 
-        <div className="profile-info">
-          <UserCircle size={35} />
+        <div className="navbar-divider"></div>
 
-          <div>
-            <h4>Admin User</h4>
-            <p>Administrator</p>
+        <div className="navbar-profile">
+          <div className="profile-avatar">
+            <UserCircle size={23} />
           </div>
+
+          <div className="profile-details">
+            <strong>Admin User</strong>
+            <span>Administrator</span>
+          </div>
+
+          <ChevronDown size={16} className="profile-chevron" />
         </div>
       </div>
     </header>

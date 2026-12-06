@@ -1,79 +1,88 @@
+
 .admin-sidebar {
+  width: 250px;
+  min-width: 250px;
+  height: 100vh;
   position: fixed;
   top: 0;
   left: 0;
-  width: 250px;
-  height: 100vh;
-  background: #071a35;
-  color: #ffffff;
-  padding: 20px 18px;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  padding: 28px 18px 20px;
+  background: #111d29;
+  border-right: 1px solid #263442;
+  z-index: 100;
   overflow-y: auto;
-  overflow-x: hidden;
-  z-index: 1000;
 }
 
-.sidebar-logo {
+.sidebar-brand {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 35px;
-  min-height: 125px;
+  gap: 12px;
+  padding: 0 8px 32px;
 }
 
-.sidebar-logo img {
-  width: 180px;
-  max-width: 100%;
-  height: 75px;
-  object-fit: contain;
-  object-position: center;
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #8fc5df;
+  background: #203747;
+  border-radius: 12px;
 }
 
-.sidebar-logo p {
-  color: #ffffff;
-  font-size: 14px;
-  margin: 5px 0 0;
+.sidebar-brand h2 {
+  margin: 0;
+  color: #f4f7fa;
+  font-size: 21px;
+  letter-spacing: 0.5px;
 }
 
-.sidebar-heading {
-  color: #b5cbe3;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  margin-bottom: 15px;
+.sidebar-brand span {
+  color: #8496a7;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
-.sidebar-menu {
+.sidebar-section-label {
+  color: #718496;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  padding: 0 12px;
+  margin: 8px 0 12px;
+}
+
+.sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
 }
 
 .sidebar-link {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 13px 14px;
-  color: #d1e1f2;
+  padding: 12px 13px;
+  color: #a5b3c0;
   text-decoration: none;
-  border-radius: 9px;
-  font-size: 14px;
-  transition: 0.2s;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.sidebar-link svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
-.sidebar-link:hover,
-.sidebar-link.active {
-  background: #0759a8;
+.sidebar-link:hover {
   color: #ffffff;
+  background: #1b2b39;
+}
+
+.sidebar-link.active {
+  color: #e8f5fb;
+  background: #203b4c;
+  border-left: 3px solid #82bdd7;
+  padding-left: 10px;
 }
 
 .sidebar-bottom {
@@ -81,30 +90,78 @@
   padding-top: 25px;
 }
 
-@media (max-width: 768px) {
+.sidebar-admin-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 10px;
+  margin: 20px 0 12px;
+  background: #192936;
+  border: 1px solid #293d4b;
+  border-radius: 9px;
+}
+
+.sidebar-admin-icon {
+  color: #91c5d9;
+}
+
+.sidebar-admin-card strong,
+.sidebar-admin-card span {
+  display: block;
+}
+
+.sidebar-admin-card strong {
+  color: #e5edf2;
+  font-size: 12px;
+}
+
+.sidebar-admin-card span {
+  color: #8798a6;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.logout-link {
+  color: #c3a5a5;
+}
+
+.logout-link:hover {
+  color: #f0caca;
+  background: #35282b;
+}
+
+@media (max-width: 900px) {
   .admin-sidebar {
-    width: 75px;
-    padding: 20px 10px;
+    width: 210px;
+    min-width: 210px;
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-sidebar {
+    width: 72px;
+    min-width: 72px;
+    padding: 20px 9px;
   }
 
-  .sidebar-logo {
-    min-height: 80px;
-    margin-bottom: 25px;
+  .sidebar-brand {
+    justify-content: center;
+    padding: 0 0 25px;
   }
 
-  .sidebar-logo img {
-    width: 55px;
-    height: 55px;
-  }
-
-  .sidebar-logo p,
-  .sidebar-heading,
-  .sidebar-link span {
+  .sidebar-brand > div:last-child,
+  .sidebar-section-label,
+  .sidebar-link span,
+  .sidebar-admin-card {
     display: none;
   }
 
   .sidebar-link {
     justify-content: center;
     padding: 13px 8px;
+  }
+
+  .sidebar-link.active {
+    padding-left: 8px;
   }
 }
