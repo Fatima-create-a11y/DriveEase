@@ -8,19 +8,7 @@ function App() {
 
   return (
     <div className="app">
-      <nav className="navbar">
-        <div className="logo">
-          Drive<span>Ease</span>
-        </div>
-
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#cars">Cars</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <button onClick={() => setPage("login")}>Login</button>
-        </div>
-      </nav>
+     
 
       <main className="main-content" id="home">
         <section className="welcome-section">
