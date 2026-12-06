@@ -5,12 +5,13 @@ function Register({ onLogin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
 
   function handleRegister(e) {
     e.preventDefault();
 
-    if (!name || !email || !password) {
+    if (!name || !email || !password || !confirmPassword) {
       setMessage("Please fill in all fields.");
       return;
     }
@@ -25,6 +26,11 @@ function Register({ onLogin }) {
       return;
     }
 
+    if (password !== confirmPassword) {
+      setMessage("Passwords do not match.");
+      return;
+    }
+
     setMessage(
       "Registration form is working! Backend is not connected yet."
     );
@@ -32,10 +38,10 @@ function Register({ onLogin }) {
 
   return (
     <div className="register-card">
-      <h2>Create Account</h2>
+      <h2>Join DriveEase</h2>
 
       <p className="register-subtitle">
-        Join DriveEase today
+        Create your account and start your journey with comfort, luxury and convenience.
       </p>
 
       <form onSubmit={handleRegister}>
@@ -64,6 +70,15 @@ function Register({ onLogin }) {
           placeholder="Create a password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+        />
+
+        <label>Confirm Password</label>
+
+        <input
+          type="password"
+          placeholder="Confirm your password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
         />
 
         <button type="submit" className="register-btn">
