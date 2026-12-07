@@ -1,18 +1,53 @@
+
 import {
   Users,
-  Car,
-  CheckCircle,
-  Key,
+  CarFront,
   CalendarDays,
-  TrendingUp,
-} from "lucide-react";
+  Wallet,
+} from 'lucide-react';
 
-import AdminSidebar from "../../components/admin/AdminSidebar";
-import AdminNavbar from "../../components/admin/AdminNavbar";
-import StatCard from "../../components/admin/StatCard";
-import RecentBookings from "../../components/admin/RecentBookings";
+import {
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  PieChart,
+  Pie,
+  Cell,
+} from 'recharts';
 
-import "./AdminDashboard.css";
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import AdminNavbar from '../../components/admin/AdminNavbar';
+import StatCard from '../../components/admin/StatCard';
+import RecentBookings from '../../components/admin/RecentBookings';
+
+import './AdminDashboard.css';
+
+const bookingData = [
+  { month: 'Jan', bookings: 120 },
+  { month: 'Feb', bookings: 145 },
+  { month: 'Mar', bookings: 180 },
+  { month: 'Apr', bookings: 160 },
+  { month: 'May', bookings: 210 },
+  { month: 'Jun', bookings: 240 },
+  { month: 'Jul', bookings: 220 },
+  { month: 'Aug', bookings: 280 },
+  { month: 'Sep', bookings: 260 },
+  { month: 'Oct', bookings: 310 },
+  { month: 'Nov', bookings: 340 },
+  { month: 'Dec', bookings: 390 },
+];
+
+const vehicleData = [
+  { name: 'Available', value: 185 },
+  { name: 'Rented', value: 110 },
+  { name: 'Maintenance', value: 25 },
+];
+
+const chartColors = ['#91c8e4', '#557d96', '#a9b3bc'];
 
 function AdminDashboard() {
   return (
@@ -23,124 +58,211 @@ function AdminDashboard() {
         <AdminNavbar />
 
         <div className="dashboard-content">
-          <div className="dashboard-heading">
-            <div>
-              <h1>Dashboard Overview</h1>
-              <p>Welcome back! Here is your rental business overview.</p>
-            </div>
 
-            <span className="dashboard-date">December 2026</span>
+          {/* CINEMATIC WELCOME BANNER */}
+          <section className="dashboard-hero">
+
+            <img
+              src="/images/admin-car-banner.png"
+              alt="DriveEase luxury Mercedes-Benz"
+              className="dashboard-hero-bg"
+            />
+
+            <div className="dashboard-hero-overlay"></div>
+
+            <div className="dashboard-hero-content">
+
+              <span className="welcome-label">
+                DRIVEEASE ADMINISTRATION
+              </span>
+
+              <h1>
+                Welcome Back,
+                <br />
+                <span>DriveEase Admin.</span>
+              </h1>
+
+              <p>
+                Every great journey begins with a perfectly managed fleet.
+                Take control, track performance and keep your business moving.
+              </p>
+
+              <div className="welcome-date">
+                <CalendarDays size={17} />
+                <span>December 2026</span>
+              </div>
+
+            </div>
+          </section>
+
+          {/* SAMPLE DATA NOTICE */}
+          <div className="dashboard-sample-note">
+            Dashboard overview · Sample demonstration data
           </div>
 
-          <p className="dashboard-sample-note">
-            Demo Dashboard - All figures shown below are sample data.
-          </p>
-
-          <div className="stats-grid">
-            <StatCard
-              title="Total Customers"
-              value="1,250"
-              icon={Users}
-              color="#38bdf8"
-              change="+12% from last month"
-            />
+          {/* STATISTICS */}
+          <section className="stats-grid">
 
             <StatCard
               title="Total Vehicles"
               value="320"
-              icon={Car}
-              color="#a78bfa"
-              change="+8% from last month"
-            />
-
-            <StatCard
-              title="Available Vehicles"
-              value="185"
-              icon={CheckCircle}
-              color="#4ade80"
-              change="Currently available"
-            />
-
-            <StatCard
-              title="Rented Vehicles"
-              value="135"
-              icon={Key}
-              color="#fbbf24"
-              change="Currently rented"
+              icon={CarFront}
+              change="+12.5%"
             />
 
             <StatCard
               title="Total Bookings"
               value="2,480"
               icon={CalendarDays}
-              color="#fb7185"
-              change="+15% from last month"
+              change="+8.2%"
             />
-          </div>
 
-          <div className="dashboard-charts">
+            <StatCard
+              title="Total Customers"
+              value="1,250"
+              icon={Users}
+              change="+10.4%"
+            />
+
+            <StatCard
+              title="Total Revenue"
+              value="PKR 8.5M"
+              icon={Wallet}
+              change="+15.8%"
+            />
+
+          </section>
+
+          {/* CHARTS */}
+          <section className="dashboard-charts">
+
             <div className="chart-card">
-              <h2>Revenue Overview</h2>
-              <p>Monthly revenue performance (sample data)</p>
-
-              <div className="revenue-chart">
-                {[45, 65, 50, 80, 60, 90, 70, 100, 75, 85, 60, 95].map(
-                  (height, index) => (
-                    <div className="chart-column" key={index}>
-                      <div
-                        className="chart-bar"
-                        style={{ height: `${height}%` }}
-                      />
-                    </div>
-                  ),
-                )}
+              <div className="chart-heading">
+                <div>
+                  <h3>Booking Overview</h3>
+                  <p>Monthly booking performance</p>
+                </div>
+                <span className="chart-period">2026</span>
               </div>
 
-              <div className="chart-labels">
-                <span>Jan</span>
-                <span>Mar</span>
-                <span>May</span>
-                <span>Jul</span>
-                <span>Sep</span>
-                <span>Nov</span>
+              <div className="chart-container">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={bookingData}>
+                    <defs>
+                      <linearGradient
+                        id="bookingGradient"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop
+                          offset="0%"
+                          stopColor="#91c8e4"
+                          stopOpacity={0.3}
+                        />
+                        <stop
+                          offset="95%"
+                          stopColor="#91c8e4"
+                          stopOpacity={0}
+                        />
+                      </linearGradient>
+                    </defs>
+
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="#30414e"
+                    />
+
+                    <XAxis
+                      dataKey="month"
+                      stroke="#8fa0ad"
+                      tick={{ fontSize: 10 }}
+                    />
+
+                    <YAxis
+                      stroke="#8fa0ad"
+                      tick={{ fontSize: 10 }}
+                    />
+
+                    <Tooltip
+                      contentStyle={{
+                        background: '#192733',
+                        border: '1px solid #405464',
+                        borderRadius: '8px',
+                        color: '#fff',
+                      }}
+                    />
+
+                    <Area
+                      type="monotone"
+                      dataKey="bookings"
+                      stroke="#91c8e4"
+                      strokeWidth={2}
+                      fill="url(#bookingGradient)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="chart-card vehicle-chart-card">
-              <h2>Vehicle Status</h2>
-              <p>Current fleet distribution (sample data)</p>
-
-              <div className="vehicle-chart">
-                <div className="vehicle-donut">
-                  <div>
-                    <strong>320</strong>
-                    <span>Vehicles</span>
-                  </div>
+            <div className="chart-card">
+              <div className="chart-heading">
+                <div>
+                  <h3>Vehicle Availability</h3>
+                  <p>Current fleet distribution</p>
                 </div>
               </div>
 
-              <div className="vehicle-legend">
-                <span>
-                  <i className="legend-available" />
-                  Available (185)
-                </span>
+              <div className="vehicle-chart-container">
+                <ResponsiveContainer width="100%" height={210}>
+                  <PieChart>
+                    <Pie
+                      data={vehicleData}
+                      dataKey="value"
+                      nameKey="name"
+                      innerRadius={58}
+                      outerRadius={82}
+                      paddingAngle={4}
+                    >
+                      {vehicleData.map((entry, index) => (
+                        <Cell
+                          key={entry.name}
+                          fill={chartColors[index]}
+                        />
+                      ))}
+                    </Pie>
 
-                <span>
-                  <i className="legend-rented" />
-                  Rented (135)
-                </span>
+                    <Tooltip
+                      contentStyle={{
+                        background: '#192733',
+                        border: '1px solid #405464',
+                        borderRadius: '8px',
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+
+                <div className="vehicle-legend">
+                  {vehicleData.map((item, index) => (
+                    <div className="legend-item" key={item.name}>
+                      <span
+                        className="legend-dot"
+                        style={{ background: chartColors[index] }}
+                      ></span>
+                      <span>{item.name}</span>
+                      <strong>{item.value}</strong>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="dashboard-bottom">
-            <div className="bottom-title">
-              <h2>Booking Management</h2>
-              <TrendingUp size={20} />
-            </div>
+          </section>
 
-            <RecentBookings />
-          </div>
+          {/* RECENT BOOKINGS */}
+          <RecentBookings />
+
         </div>
       </main>
     </div>

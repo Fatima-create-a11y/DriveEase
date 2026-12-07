@@ -1,44 +1,64 @@
+
 .stat-card {
-  background: #172235;
-  border: 1px solid #29374b;
-  border-radius: 13px;
-  padding: 22px;
   min-width: 0;
-  transition: 0.3s;
+  padding: 21px;
+  background: #192733;
+  border: 1px solid #2b3b47;
+  border-radius: 11px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .stat-card:hover {
-  border-color: #38bdf8;
-  transform: translateY(-3px);
+  border-color: #577486;
+  transform: translateY(-2px);
 }
 
 .stat-card-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 22px;
 }
 
-.stat-title {
-  color: #8da2bd;
-  font-size: 13px;
-  margin: 0 0 12px;
+.stat-card-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #9cc8dc;
+  background: #263c4b;
+  border-radius: 10px;
 }
 
-.stat-value {
-  color: #ffffff;
-  font-size: 28px;
-  margin: 0;
+.stat-card-change {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #9ac9b4;
+  font-size: 11px;
+  font-weight: 600;
 }
 
-.stat-icon {
-  background: #203a55;
-  padding: 13px;
-  border-radius: 11px;
-}
-
-.stat-change {
-  color: #38bdf8;
+.stat-card-info p {
+  margin: 0 0 9px;
+  color: #9aabb8;
   font-size: 12px;
-  margin: 18px 0 0;
+}
+
+.stat-card-info h3 {
+  margin: 0;
+  color: #f2f5f8;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 650px) {
+  .stat-card {
+    padding: 15px;
+  }
+
+  .stat-card-info h3 {
+    font-size: 20px;
+  }
 }

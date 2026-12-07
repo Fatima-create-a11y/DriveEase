@@ -1,22 +1,28 @@
-import React from "react";
-import "./StatCard.css";
+
+import { ArrowUpRight } from 'lucide-react';
+import './StatCard.css';
 
 function StatCard({ title, value, icon: Icon, color, change }) {
   return (
-    <div className="stat-card">
+    <article className="stat-card">
       <div className="stat-card-top">
-        <div>
-          <p className="stat-title">{title}</p>
-          <h2 className="stat-value">{value}</h2>
+        <div className="stat-card-icon" style={color ? { color } : {}}>
+          {Icon && <Icon size={21} strokeWidth={1.8} />}
         </div>
 
-        <div className="stat-icon" style={{ color: color }}>
-          {Icon && <Icon size={25} />}
-        </div>
+        {change && (
+          <span className="stat-card-change">
+            <ArrowUpRight size={13} />
+            {change}
+          </span>
+        )}
       </div>
 
-      <p className="stat-change">{change}</p>
-    </div>
+      <div className="stat-card-info">
+        <p>{title}</p>
+        <h3>{value}</h3>
+      </div>
+    </article>
   );
 }
 
