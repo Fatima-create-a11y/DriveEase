@@ -35,7 +35,6 @@ function AdminSidebar() {
           alt="DriveEase Logo"
           className="admin-sidebar-logo"
         />
-        <span>DriveEase</span>
       </div>
 
       <div className="sidebar-section-label">MAIN MENU</div>
