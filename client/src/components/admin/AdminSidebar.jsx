@@ -1,5 +1,5 @@
-
-import { NavLink } from 'react-router-dom';
+import driveEaseLogo from "../../assets/images/driveease-logo.png";
+import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
@@ -12,31 +12,30 @@ import {
   Settings,
   LogOut,
   ShieldCheck,
-} from 'lucide-react';
-import './AdminSidebar.css';
+} from "lucide-react";
+import "./AdminSidebar.css";
 
 const menuItems = [
-  { label: 'Dashboard', path: '/admin', icon: LayoutDashboard },
-  { label: 'Customers', path: '/admin/customers', icon: Users },
-  { label: 'Employees', path: '/admin/employees', icon: UserCog },
-  { label: 'Vehicles', path: '/admin/vehicles', icon: CarFront },
-  { label: 'Bookings', path: '/admin/bookings', icon: CalendarDays },
-  { label: 'Operations', path: '/admin/operations', icon: ClipboardList },
-  { label: 'Messages', path: '/admin/messages', icon: MessageSquare },
-  { label: 'Reports', path: '/admin/reports', icon: BarChart3 },
+  { label: "Dashboard", path: "/admin", icon: LayoutDashboard },
+  { label: "Customers", path: "/admin/customers", icon: Users },
+  { label: "Employees", path: "/admin/employees", icon: UserCog },
+  { label: "Vehicles", path: "/admin/vehicles", icon: CarFront },
+  { label: "Bookings", path: "/admin/bookings", icon: CalendarDays },
+  { label: "Operations", path: "/admin/operations", icon: ClipboardList },
+  { label: "Messages", path: "/admin/messages", icon: MessageSquare },
+  { label: "Reports", path: "/admin/reports", icon: BarChart3 },
 ];
 
 function AdminSidebar() {
   return (
     <aside className="admin-sidebar">
       <div className="sidebar-brand">
-        <div className="brand-icon">
-          <CarFront size={25} />
-        </div>
-        <div>
-          <h2>DriveEase</h2>
-          <span>ADMIN PANEL</span>
-        </div>
+        <img
+          src={driveEaseLogo}
+          alt="DriveEase Logo"
+          className="admin-sidebar-logo"
+        />
+        <span>DriveEase</span>
       </div>
 
       <div className="sidebar-section-label">MAIN MENU</div>
@@ -49,9 +48,9 @@ function AdminSidebar() {
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === '/admin'}
+              end={item.path === "/admin"}
               className={({ isActive }) =>
-                `sidebar-link ${isActive ? 'active' : ''}`
+                `sidebar-link ${isActive ? "active" : ""}`
               }
             >
               <Icon size={19} strokeWidth={1.8} />
