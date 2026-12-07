@@ -1,0 +1,91 @@
+
+.vehicle-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  width: 100%;
+  height: 75px;
+  background: rgba(2, 12, 27, 0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #164b78;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.vehicle-navbar-container {
+  width: 100%;
+  max-width: 1500px;
+  height: 100%;
+  margin: auto;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vehicle-navbar-logo {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.vehicle-navbar-logo span {
+  color: #16baff;
+}
+
+.vehicle-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.vehicle-navbar-links a {
+  color: #c7d7e9;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.vehicle-navbar-links a:hover {
+  color: #16baff;
+}
+
+.vehicle-navbar-btn {
+  padding: 11px 22px;
+  background: linear-gradient(90deg, #087cf5, #08baff);
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.vehicle-navbar-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 174, 255, 0.4);
+}
+
+@media (max-width: 600px) {
+  .vehicle-navbar-container {
+    padding: 0 16px;
+  }
+
+  .vehicle-navbar-logo {
+    font-size: 20px;
+  }
+
+  .vehicle-navbar-links {
+    gap: 14px;
+  }
+
+  .vehicle-navbar-links a {
+    font-size: 12px;
+  }
+
+  .vehicle-navbar-btn {
+    display: none;
+  }
+}
