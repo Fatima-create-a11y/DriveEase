@@ -95,7 +95,7 @@ function VehicleDetails() {
             </p>
 
             <div className="details-price">
-              <strong>${vehicle.price}</strong>
+              <strong>PKR {vehicle.price.toLocaleString()}</strong>
               <span> / Day</span>
             </div>
 
@@ -247,7 +247,7 @@ function VehicleDetails() {
           <div className="booking-price">
             <p>YOUR DAILY RENTAL</p>
             <h2>
-              ${vehicle.price} <span>/ day</span>
+              PKR {vehicle.price.toLocaleString()} <span>/ day</span>
             </h2>
           </div>
 
