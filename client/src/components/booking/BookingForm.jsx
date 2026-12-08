@@ -21,6 +21,7 @@ const today = () => {
 
 const formatDate = (dateString) => {
   if (!dateString) return "";
+
   return new Date(`${dateString}T00:00:00`).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
@@ -55,6 +56,7 @@ function BookingForm({ vehicle, color, customer }) {
     fuelService,
   });
 
+  // STEP 1 VALIDATION
   const validateDates = () => {
     const newErrors = {};
 
@@ -74,6 +76,7 @@ function BookingForm({ vehicle, color, customer }) {
     return Object.keys(newErrors).length === 0;
   };
 
+  // STEP 2 VALIDATION
   const validatePickup = () => {
     const newErrors = {};
 
@@ -85,21 +88,29 @@ function BookingForm({ vehicle, color, customer }) {
     return Object.keys(newErrors).length === 0;
   };
 
+  // MOVE TO NEXT STEP
   const goNext = () => {
     if (currentStep === 0 && !validateDates()) return;
     if (currentStep === 1 && !validatePickup()) return;
 
     setErrors({});
+
     setCurrentStep((previous) => Math.min(previous + 1, 3));
   };
 
+  // MOVE TO PREVIOUS STEP
   const goBack = () => {
     setErrors({});
     setCurrentStep((previous) => Math.max(previous - 1, 0));
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  // FINAL BOOKING SUBMISSION
+  const handleSubmit = () => {
+    // Booking is allowed ONLY on the Payment step.
+    if (currentStep !== 3) {
+      console.warn("Booking blocked: Payment step not reached.");
+      return;
+    }
 
     if (!validateDates()) {
       setCurrentStep(0);
@@ -149,6 +160,7 @@ function BookingForm({ vehicle, color, customer }) {
     setConfirmedBooking(booking);
   };
 
+  // BOOKING CONFIRMATION
   if (confirmedBooking) {
     return (
       <div className="booking-confirmation">
@@ -172,7 +184,8 @@ function BookingForm({ vehicle, color, customer }) {
         </p>
 
         <p>
-          Total amount: <strong>{formatPKR(confirmedBooking.totalAmount)}</strong>
+          Total amount:{" "}
+          <strong>{formatPKR(confirmedBooking.totalAmount)}</strong>
         </p>
 
         <p>
@@ -210,8 +223,7 @@ function BookingForm({ vehicle, color, customer }) {
   ];
 
   return (
-    <form className="booking-form-layout" onSubmit={handleSubmit} noValidate>
-
+    <div className="booking-form-layout">
       {/* STEP PROGRESS */}
       <div className="booking-stepper">
         {steps.map((step, index) => (
@@ -538,14 +550,15 @@ function BookingForm({ vehicle, color, customer }) {
               className="booking-continue-button"
               onClick={goNext}
             >
-              Continue <span> →</span>
+              Continue <span>→</span>
             </button>
           ) : (
             <button
-              type="submit"
+              type="button"
               className="booking-continue-button"
+              onClick={handleSubmit}
             >
-              Confirm Booking <span> ✓</span>
+              Confirm Booking <span>✓</span>
             </button>
           )}
         </div>
@@ -555,7 +568,7 @@ function BookingForm({ vehicle, color, customer }) {
           Secure demo booking. No hidden charges.
         </p>
       </div>
-    </form>
+    </div>
   );
 }
 
