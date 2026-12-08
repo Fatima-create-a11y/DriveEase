@@ -1,8 +1,8 @@
 const STORAGE_KEY = "driveease_bookings";
 
 // Sample testing charges (frontend demo only)
-export const HOME_DELIVERY_CHARGE = 2000;
-export const FUEL_SERVICE_CHARGE = 1500;
+export const HOME_DELIVERY_CHARGE = 3000;
+export const FUEL_SERVICE_CHARGE = 4000;
 export const PICKUP_LOCATION = "DriveEase Main Office";
 
 const sampleBookings = [

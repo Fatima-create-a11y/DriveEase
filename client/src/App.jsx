@@ -1,6 +1,6 @@
 
 import Navbar from './components/layout/Navbar'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import './App.css'
 import FeaturedCars from './components/home/FeaturedCars'
 import WhyChooseUs from './components/home/WhyChooseUs'
@@ -69,16 +69,28 @@ function Home() {
   )
 }
 
-function App() {
+
+function AppContent() {
+  const location = useLocation();
+
   return (
-    <BrowserRouter>
-      <Navbar />
+    <>
+      {location.pathname !== "/booking" && <Navbar />}
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/booking" element={<BookingPage />} />
       </Routes>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
-  )
+  );
 }
 
 export default App

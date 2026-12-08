@@ -1,78 +1,173 @@
+
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import BookingForm from "../../components/booking/BookingForm";
 import { vehicles } from "../../data/vehicles";
+import logo from "../../assets/images/driveease-logo.png";
+import "./BookingPage.css";
 
-/* ------------------------------------------------------------------
-   TEMPORARY CUSTOMER, delete when Malaika's auth is merged.
-   Replace with: const { user } = useAuth();
-   and build the customer from user (id, name, email).
-------------------------------------------------------------------- */
 const TEMP_CUSTOMER = {
   id: "CUST-001",
   name: "Ali Ahmed",
   email: "ali@example.com",
 };
 
+const vehicleColors = [
+  { name: "Black", value: "#07111f" },
+  { name: "Blue", value: "#1265d8" },
+  { name: "Red", value: "#bd2939" },
+  { name: "Silver", value: "#9ba8b8" },
+];
+
 function BookingPage() {
   const [searchParams] = useSearchParams();
+
   const vehicleId = searchParams.get("vehicleId");
   const requestedColor = searchParams.get("color");
 
-  const vehicle = vehicles.find((v) => String(v.id) === vehicleId);
+  const vehicle = vehicles.find(
+    (item) => String(item.id) === String(vehicleId)
+  );
+
+  const [selectedColor, setSelectedColor] = useState(
+    requestedColor || "Black"
+  );
 
   if (!vehicle) {
     return (
       <div className="booking-page">
-        <div className="booking-page-inner">
-          <h1>Vehicle not found</h1>
-          <p className="booking-page-sub">
-            Please choose a vehicle first, then click Book This Car.
-          </p>
-          <Link to="/cars" className="booking-link-btn">
-            Browse Cars
-          </Link>
+        <div className="booking-content-panel">
+          <main className="booking-main-content">
+            <div className="booking-confirmation">
+              <h2>Vehicle not found</h2>
+              <p>
+                Please select a vehicle from our catalogue before
+                starting your booking.
+              </p>
+              <Link to="/#cars" className="booking-link-btn">
+                Browse all cars
+              </Link>
+            </div>
+          </main>
         </div>
       </div>
     );
   }
 
-  // Colour comes from the URL sent by the vehicle details page
-  const color = requestedColor || "Not specified";
+  const formattedPrice = Number(vehicle.price).toLocaleString("en-PK");
+
+  const bookingVehicle = {
+    ...vehicle,
+    dailyPrice: Number(vehicle.price),
+  };
 
   return (
     <div className="booking-page">
-      <div className="booking-page-inner">
-        <p className="booking-page-label">Book Your Drive</p>
-        <h1>Complete Your Booking</h1>
 
-        <div className="selected-vehicle-card">
-          <img
-            className="selected-vehicle-image"
-            src={vehicle.image}
-            alt={vehicle.name}
-          />
-          <div className="selected-vehicle-info">
-            <h2>{vehicle.name}</h2>
-            <p>{vehicle.brand}</p>
-          </div>
-          <ul>
-            <li><span>Colour</span> {color}</li>
-            <li><span>Daily price</span> PKR {vehicle.price.toLocaleString()}</li>
-            <li><span>Transmission</span> {vehicle.transmission}</li>
-            <li><span>Seats</span> {vehicle.seats}</li>
-          </ul>
+      {/* LEFT PANEL: SELECTED VEHICLE */}
+      <aside className="booking-vehicle-panel">
+
+        <img
+          className="booking-vehicle-image"
+          src={vehicle.image}
+          alt={vehicle.name}
+        />
+
+        <div className="booking-vehicle-overlay" />
+
+        <div className="booking-brand-row">
+          <Link to="/" aria-label="DriveEase home">
+            <img
+              src={logo}
+              alt="DriveEase"
+              className="booking-brand-logo"
+            />
+          </Link>
+
+          <Link to="/#cars" className="booking-change-car">
+            <span className="booking-change-icon">⟳</span>
+            Change car
+          </Link>
         </div>
 
-        <BookingForm
-          vehicle={{
-            id: vehicle.id,
-            name: vehicle.name,
-            dailyPrice: vehicle.price,
-          }}
-          color={color}
-          customer={TEMP_CUSTOMER}
-        />
-      </div>
+        <div className="booking-vehicle-details">
+          <p className="booking-vehicle-brand">{vehicle.brand}</p>
+
+          <h1>{vehicle.name}</h1>
+
+          <p className="booking-vehicle-price">
+            PKR {formattedPrice}
+            <span> / day</span>
+          </p>
+
+          <div className="booking-vehicle-specs">
+            <div className="booking-spec">
+              <span className="booking-spec-icon">♟</span>
+              <span>{vehicle.seats} Seats</span>
+            </div>
+
+            <div className="booking-spec">
+              <span className="booking-spec-icon">⚙</span>
+              <span>{vehicle.transmission}</span>
+            </div>
+
+            <div className="booking-spec">
+              <span className="booking-spec-icon">⛽</span>
+              <span>{vehicle.fuel}</span>
+            </div>
+
+            <div className="booking-color-options">
+              {vehicleColors.map((item) => (
+                <button
+                  key={item.name}
+                  type="button"
+                  title={item.name}
+                  aria-label={`Select ${item.name} colour`}
+                  aria-pressed={selectedColor === item.name}
+                  className={`booking-color-swatch ${
+                    selectedColor === item.name ? "active" : ""
+                  }`}
+                  style={{ backgroundColor: item.value }}
+                  onClick={() => setSelectedColor(item.name)}
+                />
+              ))}
+            </div>
+          </div>
+
+          <p className="booking-step-note">
+            Selected colour: {selectedColor}
+          </p>
+        </div>
+      </aside>
+
+      {/* RIGHT PANEL: BOOKING FORM */}
+      <section className="booking-content-panel">
+
+        <header className="booking-topbar">
+          <Link to="/">Home</Link>
+
+          <span className="booking-topbar-divider" />
+
+          <a href="/#cars">Discover Cars</a>
+
+          <span className="booking-topbar-divider" />
+
+          <a href="/#contact">Contact</a>
+
+          <Link to="/login" className="booking-login-link">
+            <span>♙</span>
+            Login
+          </Link>
+        </header>
+
+        <main className="booking-main-content">
+          <BookingForm
+            vehicle={bookingVehicle}
+            color={selectedColor}
+            customer={TEMP_CUSTOMER}
+          />
+        </main>
+      </section>
     </div>
   );
 }

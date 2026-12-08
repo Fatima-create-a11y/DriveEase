@@ -1,3 +1,4 @@
+
 export const vehicles = [
   {
     id: 1,
@@ -118,5 +119,34 @@ export const vehicles = [
     fuel: "Petrol",
     image: "/images/cars/kia-sportage.jpg",
     description: "A modern SUV offering comfort and practicality.",
+  },
+
+  {
+    id: 11,
+    name: "Lexus ES 350",
+    brand: "Lexus",
+    category: "Luxury",
+    price: 30000,
+    transmission: "Automatic",
+    seats: 5,
+    fuel: "Petrol",
+    image: "/images/cars/lexus-es-350.jpg",
+    video: "",
+    available: true,
+    description: "Experience refined luxury, comfort and elegance with the Lexus ES 350.",
+  },
+  {
+    id: 12,
+    name: "Nissan Altima",
+    brand: "Nissan",
+    category: "Sedan",
+    price: 18000,
+    transmission: "Automatic",
+    seats: 5,
+    fuel: "Petrol",
+    image: "/images/cars/nissan-altima.jpg",
+    video: "",
+    available: true,
+    description: "Enjoy a stylish and comfortable driving experience with the Nissan Altima.",
   },
 ];

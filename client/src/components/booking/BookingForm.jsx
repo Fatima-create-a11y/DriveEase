@@ -1,6 +1,6 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import PriceSummary from "./PriceSummary";
 import {
   calculateRentalDays,
   calculatePricing,
@@ -9,82 +9,138 @@ import {
 } from "../../services/bookingService";
 import "./BookingForm.css";
 
-// Local date as YYYY-MM-DD
-const today = () => new Date().toLocaleDateString("en-CA");
+const steps = ["Dates", "Pickup", "Services", "Payment"];
+
+const today = () => {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+const formatDate = (dateString) => {
+  if (!dateString) return "";
+  return new Date(`${dateString}T00:00:00`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const formatPKR = (amount) =>
+  `PKR ${Number(amount || 0).toLocaleString("en-PK")}`;
 
 function BookingForm({ vehicle, color, customer }) {
+  const [currentStep, setCurrentStep] = useState(0);
+
   const [pickupDate, setPickupDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
+
   const [homeDelivery, setHomeDelivery] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState("");
+
   const [fuelService, setFuelService] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("Cash");
+
   const [errors, setErrors] = useState({});
   const [confirmedBooking, setConfirmedBooking] = useState(null);
 
   const rentalDays = calculateRentalDays(pickupDate, returnDate);
 
-  const validate = () => {
+  const pricing = calculatePricing({
+    dailyPrice: vehicle.dailyPrice,
+    rentalDays,
+    homeDelivery,
+    fuelService,
+  });
+
+  const validateDates = () => {
     const newErrors = {};
 
-    if (!vehicle) newErrors.vehicle = "Selected vehicle was not found.";
-
     if (!pickupDate) {
-      newErrors.pickupDate = "Pickup date is required.";
+      newErrors.pickupDate = "Please select your pickup date.";
     } else if (pickupDate < today()) {
       newErrors.pickupDate = "Pickup date cannot be in the past.";
     }
 
     if (!returnDate) {
-      newErrors.returnDate = "Return date is required.";
+      newErrors.returnDate = "Please select your return date.";
     } else if (pickupDate && returnDate <= pickupDate) {
-      newErrors.returnDate = "Return date must be after the pickup date.";
+      newErrors.returnDate = "Return date must be after pickup date.";
     }
 
-    if (homeDelivery && !deliveryAddress.trim()) {
-      newErrors.deliveryAddress = "Please enter a delivery address.";
-    }
-
-    if (paymentMethod !== "Cash" && paymentMethod !== "Online") {
-      newErrors.paymentMethod = "Please select a payment method.";
-    }
-
-    return newErrors;
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const validatePickup = () => {
+    const newErrors = {};
 
-    const newErrors = validate();
+    if (homeDelivery && !deliveryAddress.trim()) {
+      newErrors.deliveryAddress = "Please enter your delivery address.";
+    }
+
     setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
+    return Object.keys(newErrors).length === 0;
+  };
 
-    const pricing = calculatePricing({
-      dailyPrice: vehicle.dailyPrice,
-      rentalDays,
-      homeDelivery,
-      fuelService,
-    });
+  const goNext = () => {
+    if (currentStep === 0 && !validateDates()) return;
+    if (currentStep === 1 && !validatePickup()) return;
+
+    setErrors({});
+    setCurrentStep((previous) => Math.min(previous + 1, 3));
+  };
+
+  const goBack = () => {
+    setErrors({});
+    setCurrentStep((previous) => Math.max(previous - 1, 0));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (!validateDates()) {
+      setCurrentStep(0);
+      return;
+    }
+
+    if (!validatePickup()) {
+      setCurrentStep(1);
+      return;
+    }
+
+    if (!vehicle || !customer) {
+      setErrors({ general: "Booking information is incomplete." });
+      return;
+    }
 
     const booking = createBooking({
       customerId: customer.id,
       customerName: customer.name,
       customerEmail: customer.email,
+
       vehicleId: vehicle.id,
       vehicleName: vehicle.name,
       color,
+
       pickupDate,
       returnDate,
       rentalDays,
+
       pickupLocation: PICKUP_LOCATION,
       homeDelivery,
       deliveryAddress: homeDelivery ? deliveryAddress.trim() : "",
       deliveryCharge: pricing.deliveryCharge,
+
       fuelService,
       fuelCharge: pricing.fuelCharge,
+
       dailyPrice: vehicle.dailyPrice,
       baseRentalCost: pricing.baseRentalCost,
       totalAmount: pricing.totalAmount,
+
       paymentMethod,
       paymentStatus: "Pending",
       bookingStatus: "Reserved",
@@ -96,152 +152,408 @@ function BookingForm({ vehicle, color, customer }) {
   if (confirmedBooking) {
     return (
       <div className="booking-confirmation">
-        <h2>Booking Confirmed (Demo)</h2>
+        <h2>Booking Confirmed!</h2>
+
         <p>
-          Your demonstration booking <strong>{confirmedBooking.bookingId}</strong>{" "}
-          has been saved.
+          Your DriveEase demonstration booking has been saved.
         </p>
+
         <p>
-          {confirmedBooking.vehicleName} ({confirmedBooking.color}) from{" "}
-          {confirmedBooking.pickupDate} to {confirmedBooking.returnDate}
+          Booking ID: <strong>{confirmedBooking.bookingId}</strong>
         </p>
+
         <p>
-          Total: PKR {confirmedBooking.totalAmount.toLocaleString()} — pay by{" "}
-          {confirmedBooking.paymentMethod === "Cash"
-            ? "cash"
-            : "online payment (demo)"}
+          Vehicle: {confirmedBooking.vehicleName} ({confirmedBooking.color})
         </p>
-        <p className="booking-note">
-          This is a frontend demonstration. No real reservation or payment has
-          been made.
+
+        <p>
+          Rental period: {formatDate(confirmedBooking.pickupDate)} –{" "}
+          {formatDate(confirmedBooking.returnDate)}
         </p>
-        <Link to="/customer/dashboard" className="booking-link-btn">
-          View My Bookings
+
+        <p>
+          Total amount: <strong>{formatPKR(confirmedBooking.totalAmount)}</strong>
+        </p>
+
+        <p>
+          Payment method: {confirmedBooking.paymentMethod}
+        </p>
+
+        <p className="booking-step-note">
+          Demo booking only. No real reservation or payment has been processed.
+        </p>
+
+        <Link to="/" className="booking-link-btn">
+          Return to Home
         </Link>
       </div>
     );
   }
 
+  const stepHeadings = [
+    {
+      title: "When would you like your drive?",
+      subtitle: "Select your preferred pickup and return dates.",
+    },
+    {
+      title: "How would you like to receive your car?",
+      subtitle: "Choose your preferred pickup option.",
+    },
+    {
+      title: "Make your journey even better.",
+      subtitle: "Choose any additional services you need.",
+    },
+    {
+      title: "Choose your payment method.",
+      subtitle: "Select how you would like to pay for your booking.",
+    },
+  ];
+
   return (
     <form className="booking-form-layout" onSubmit={handleSubmit} noValidate>
-      <div className="booking-form-fields">
-        {errors.vehicle && <p className="field-error">{errors.vehicle}</p>}
 
-        <h3>Rental Dates</h3>
-        <div className="booking-date-grid">
-          <div className="form-group">
-            <label htmlFor="pickupDate">Pickup date</label>
-            <input
-              id="pickupDate"
-              type="date"
-              min={today()}
-              value={pickupDate}
-              onChange={(e) => setPickupDate(e.target.value)}
-            />
-            {errors.pickupDate && (
-              <span className="field-error">{errors.pickupDate}</span>
+      {/* STEP PROGRESS */}
+      <div className="booking-stepper">
+        {steps.map((step, index) => (
+          <div className="booking-step-group" key={step}>
+            <div
+              className={`booking-step ${
+                currentStep === index
+                  ? "active"
+                  : currentStep > index
+                  ? "completed"
+                  : ""
+              }`}
+            >
+              <span className="booking-step-number">
+                {currentStep > index ? "✓" : index + 1}
+              </span>
+
+              <span className="booking-step-label">{step}</span>
+            </div>
+
+            {index < steps.length - 1 && (
+              <span
+                className={`booking-step-line ${
+                  currentStep > index ? "completed" : ""
+                }`}
+              />
             )}
           </div>
-          <div className="form-group">
-            <label htmlFor="returnDate">Return date</label>
-            <input
-              id="returnDate"
-              type="date"
-              min={pickupDate || today()}
-              value={returnDate}
-              onChange={(e) => setReturnDate(e.target.value)}
-            />
-            {errors.returnDate && (
-              <span className="field-error">{errors.returnDate}</span>
-            )}
-          </div>
-        </div>
-        <p className="rental-days-note">
-          Rental days: <strong>{rentalDays}</strong>
-        </p>
-        <p className="availability-note">
-          Availability check: sample result only. The real check will be
-          connected later.
-        </p>
-
-        <h3>Pickup and Return Location</h3>
-        <p className="location-box">{PICKUP_LOCATION}</p>
-
-        <h3>Optional Services</h3>
-        <label className="check-row">
-          <input
-            type="checkbox"
-            checked={homeDelivery}
-            onChange={(e) => setHomeDelivery(e.target.checked)}
-          />
-          Home delivery (extra charge)
-        </label>
-        {homeDelivery && (
-          <div className="form-group">
-            <label htmlFor="deliveryAddress">Delivery address</label>
-            <textarea
-              id="deliveryAddress"
-              rows="3"
-              value={deliveryAddress}
-              onChange={(e) => setDeliveryAddress(e.target.value)}
-              placeholder="Enter your delivery address"
-            />
-            {errors.deliveryAddress && (
-              <span className="field-error">{errors.deliveryAddress}</span>
-            )}
-          </div>
-        )}
-        <label className="check-row">
-          <input
-            type="checkbox"
-            checked={fuelService}
-            onChange={(e) => setFuelService(e.target.checked)}
-          />
-          Fuel filling service (extra charge)
-        </label>
-
-        <h3>Payment Method</h3>
-        <label className="check-row">
-          <input
-            type="radio"
-            name="paymentMethod"
-            value="Cash"
-            checked={paymentMethod === "Cash"}
-            onChange={(e) => setPaymentMethod(e.target.value)}
-          />
-          Cash
-        </label>
-        <label className="check-row">
-          <input
-            type="radio"
-            name="paymentMethod"
-            value="Online"
-            checked={paymentMethod === "Online"}
-            onChange={(e) => setPaymentMethod(e.target.value)}
-          />
-          Online Payment (Demo)
-        </label>
-        {paymentMethod === "Online" && (
-          <p className="booking-note">
-            Demo only: no card details are collected and no real payment is
-            processed.
-          </p>
-        )}
-        {errors.paymentMethod && (
-          <span className="field-error">{errors.paymentMethod}</span>
-        )}
+        ))}
       </div>
 
-      <div className="booking-form-side">
-        <PriceSummary
-          dailyPrice={vehicle?.dailyPrice}
-          rentalDays={rentalDays}
-          homeDelivery={homeDelivery}
-          fuelService={fuelService}
-        />
-        <button type="submit" className="confirm-booking-btn">
-          Confirm Booking
-        </button>
+      {/* STEP HEADING */}
+      <div className="booking-heading">
+        <h2>{stepHeadings[currentStep].title}</h2>
+        <p>{stepHeadings[currentStep].subtitle}</p>
+      </div>
+
+      {/* STEP 1: DATES */}
+      {currentStep === 0 && (
+        <div className="booking-step-content">
+          <div className="booking-date-fields">
+            <div className="booking-input-group">
+              <label htmlFor="pickupDate">Pickup date</label>
+
+              <input
+                id="pickupDate"
+                type="date"
+                value={pickupDate}
+                min={today()}
+                onClick={(e) => e.currentTarget.showPicker?.()}
+                onChange={(e) => {
+                  setPickupDate(e.target.value);
+                  setErrors((prev) => ({ ...prev, pickupDate: "" }));
+                }}
+              />
+
+              {errors.pickupDate && (
+                <span className="booking-field-error">
+                  {errors.pickupDate}
+                </span>
+              )}
+            </div>
+
+            <div className="booking-input-group">
+              <label htmlFor="returnDate">Return date</label>
+
+              <input
+                id="returnDate"
+                type="date"
+                value={returnDate}
+                min={pickupDate || today()}
+                onClick={(e) => e.currentTarget.showPicker?.()}
+                onChange={(e) => {
+                  setReturnDate(e.target.value);
+                  setErrors((prev) => ({ ...prev, returnDate: "" }));
+                }}
+              />
+
+              {errors.returnDate && (
+                <span className="booking-field-error">
+                  {errors.returnDate}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="booking-date-summary">
+            <span className="booking-date-summary-icon">▦</span>
+
+            {pickupDate && returnDate && rentalDays > 0 ? (
+              <span>
+                {formatDate(pickupDate)} to {formatDate(returnDate)}
+                {" · "}
+                {rentalDays} {rentalDays === 1 ? "day" : "days"}
+              </span>
+            ) : (
+              <span>Select your dates to see the rental duration.</span>
+            )}
+          </div>
+
+          <p className="booking-step-note">
+            Your rental price is calculated automatically based on the
+            number of days selected.
+          </p>
+        </div>
+      )}
+
+      {/* STEP 2: PICKUP */}
+      {currentStep === 1 && (
+        <div className="booking-step-content">
+          <button
+            type="button"
+            className={`booking-option-card ${
+              !homeDelivery ? "selected" : ""
+            }`}
+            onClick={() => {
+              setHomeDelivery(false);
+              setDeliveryAddress("");
+              setErrors({});
+            }}
+          >
+            <span className="booking-option-icon">📍</span>
+
+            <span className="booking-option-copy">
+              <strong>Pick up from our office</strong>
+              <small>{PICKUP_LOCATION}</small>
+            </span>
+
+            <span className="booking-option-price free">Free</span>
+
+            <span className="booking-option-check">
+              {!homeDelivery ? "●" : "○"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={`booking-option-card ${
+              homeDelivery ? "selected" : ""
+            }`}
+            onClick={() => {
+              setHomeDelivery(true);
+              setErrors({});
+            }}
+          >
+            <span className="booking-option-icon">⌂</span>
+
+            <span className="booking-option-copy">
+              <strong>Deliver to my home</strong>
+              <small>We'll deliver your car to your address.</small>
+            </span>
+
+            <span className="booking-option-price">
+              + PKR 3,000
+            </span>
+
+            <span className="booking-option-check">
+              {homeDelivery ? "●" : "○"}
+            </span>
+          </button>
+
+          {homeDelivery && (
+            <div className="booking-input-group booking-address-field">
+              <label htmlFor="deliveryAddress">Delivery address</label>
+
+              <textarea
+                id="deliveryAddress"
+                rows="3"
+                placeholder="Enter your complete delivery address"
+                value={deliveryAddress}
+                onChange={(event) => {
+                  setDeliveryAddress(event.target.value);
+                  setErrors({});
+                }}
+              />
+
+              {errors.deliveryAddress && (
+                <span className="booking-field-error">
+                  {errors.deliveryAddress}
+                </span>
+              )}
+            </div>
+          )}
+
+          <div className="booking-date-summary">
+            <span className="booking-date-summary-icon">▦</span>
+            <span>
+              {formatDate(pickupDate)} to {formatDate(returnDate)}
+              {" · "}
+              {rentalDays} {rentalDays === 1 ? "day" : "days"}
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* STEP 3: OPTIONAL SERVICES */}
+      {currentStep === 2 && (
+        <div className="booking-step-content">
+          <button
+            type="button"
+            className={`booking-option-card ${
+              fuelService ? "selected" : ""
+            }`}
+            onClick={() => setFuelService((previous) => !previous)}
+          >
+            <span className="booking-option-icon">⛽</span>
+
+            <span className="booking-option-copy">
+              <strong>Fuel filling service</strong>
+              <small>
+                Request fuel filling before your vehicle handover.
+              </small>
+            </span>
+
+            <span className="booking-option-price">
+              + PKR 4,000
+            </span>
+
+            <span className="booking-option-check">
+              {fuelService ? "●" : "○"}
+            </span>
+          </button>
+
+          <p className="booking-step-note">
+            This service is optional. You can continue without selecting it.
+          </p>
+
+          <div className="booking-date-summary">
+            <span className="booking-date-summary-icon">▦</span>
+            <span>
+              {formatDate(pickupDate)} to {formatDate(returnDate)}
+              {" · "}
+              {rentalDays} {rentalDays === 1 ? "day" : "days"}
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* STEP 4: PAYMENT */}
+      {currentStep === 3 && (
+        <div className="booking-step-content">
+          <button
+            type="button"
+            className={`booking-option-card ${
+              paymentMethod === "Cash" ? "selected" : ""
+            }`}
+            onClick={() => setPaymentMethod("Cash")}
+          >
+            <span className="booking-option-icon">💵</span>
+
+            <span className="booking-option-copy">
+              <strong>Cash payment</strong>
+              <small>Pay when you receive your vehicle.</small>
+            </span>
+
+            <span className="booking-option-check">
+              {paymentMethod === "Cash" ? "●" : "○"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={`booking-option-card ${
+              paymentMethod === "Online" ? "selected" : ""
+            }`}
+            onClick={() => setPaymentMethod("Online")}
+          >
+            <span className="booking-option-icon">▣</span>
+
+            <span className="booking-option-copy">
+              <strong>Online payment</strong>
+              <small>Demo option. No real payment will be processed.</small>
+            </span>
+
+            <span className="booking-option-check">
+              {paymentMethod === "Online" ? "●" : "○"}
+            </span>
+          </button>
+
+          <div className="booking-date-summary">
+            <span className="booking-date-summary-icon">▦</span>
+            <span>
+              {formatDate(pickupDate)} to {formatDate(returnDate)}
+              {" · "}
+              {rentalDays} {rentalDays === 1 ? "day" : "days"}
+            </span>
+          </div>
+        </div>
+      )}
+
+      {errors.general && (
+        <p className="booking-field-error">{errors.general}</p>
+      )}
+
+      {/* PRICE BAR AND NAVIGATION */}
+      <div className="booking-bottom-area">
+        <div className="booking-bottom-bar">
+          <div className="booking-total">
+            <span className="booking-total-label">Total</span>
+
+            <strong className="booking-total-amount">
+              {formatPKR(pricing.totalAmount)}
+            </strong>
+
+            <span className="booking-total-note">
+              Updates as you choose
+            </span>
+          </div>
+
+          <div className="booking-bottom-divider" />
+
+          <button
+            type="button"
+            className="booking-back-button"
+            onClick={goBack}
+            disabled={currentStep === 0}
+          >
+            Back
+          </button>
+
+          {currentStep < 3 ? (
+            <button
+              type="button"
+              className="booking-continue-button"
+              onClick={goNext}
+            >
+              Continue <span> →</span>
+            </button>
+          ) : (
+            <button
+              type="submit"
+              className="booking-continue-button"
+            >
+              Confirm Booking <span> ✓</span>
+            </button>
+          )}
+        </div>
+
+        <p className="booking-secure-note">
+          <span>♢</span>
+          Secure demo booking. No hidden charges.
+        </p>
       </div>
     </form>
   );
