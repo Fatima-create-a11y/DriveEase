@@ -1,0 +1,408 @@
+
+/* =========================================
+   DRIVE EASE - BOOKING PAGE
+========================================= */
+
+.booking-page {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 46.5% 53.5%;
+  background: #f3f7ff;
+  color: #101b3b;
+  overflow: hidden;
+}
+
+/* LEFT VEHICLE PANEL */
+
+.booking-vehicle-panel {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #061226;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 30px 40px;
+  isolation: isolate;
+}
+
+.booking-vehicle-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.booking-vehicle-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(3, 10, 25, .55), transparent 35%),
+    linear-gradient(0deg, rgba(3, 10, 25, .96), transparent 62%),
+    linear-gradient(90deg, rgba(3, 10, 25, .12), transparent);
+}
+
+.booking-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.booking-brand-logo {
+  width: 210px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+.booking-change-car {
+  color: #f4f8ff;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: .25s ease;
+}
+
+.booking-change-car:hover {
+  color: #42c8ff;
+}
+
+.booking-change-icon {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.booking-vehicle-details {
+  position: relative;
+  z-index: 2;
+  padding: 22px 25px;
+  border: 1px solid rgba(150, 205, 255, .25);
+  border-radius: 24px;
+  background: rgba(3, 15, 35, .72);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, .3);
+  color: #fff;
+}
+
+.booking-vehicle-brand {
+  color: #9eb8d9;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.booking-vehicle-details h1 {
+  color: #fff;
+  font-size: clamp(23px, 2.4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.booking-vehicle-price {
+  color: #18baff;
+  font-size: clamp(23px, 2.3vw, 31px);
+  font-weight: 800;
+  margin-top: 3px;
+}
+
+.booking-vehicle-price span {
+  color: #d4e4f8;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.booking-vehicle-specs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+  margin-top: 18px;
+  padding-top: 17px;
+}
+
+.booking-spec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e8f1ff;
+  font-size: 12px;
+  padding: 0 13px;
+  border-right: 1px solid rgba(255, 255, 255, .2);
+}
+
+.booking-spec:first-child {
+  padding-left: 0;
+}
+
+.booking-spec-icon {
+  font-size: 17px;
+  color: #c5e8ff;
+}
+
+.booking-color-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+}
+
+.booking-color-swatch {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .35);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.booking-color-swatch:hover {
+  transform: scale(1.15);
+}
+
+.booking-color-swatch.active {
+  outline: 2px solid #28c8ff;
+  outline-offset: 4px;
+}
+
+.booking-step-note {
+  color: #72809a;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+.booking-vehicle-details .booking-step-note {
+  color: #a9c3e1;
+}
+
+/* RIGHT CONTENT PANEL */
+
+.booking-content-panel {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(177, 213, 255, .25), transparent 35%),
+    #f3f7ff;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 42px 0 0 42px;
+  margin-left: -1px;
+  z-index: 1;
+}
+
+.booking-topbar {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 18px 5.5%;
+  color: #101b3b;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.booking-topbar a {
+  color: #101b3b;
+  transition: color .2s ease;
+}
+
+.booking-topbar a:hover {
+  color: #087ee8;
+}
+
+.booking-topbar-divider {
+  width: 1px;
+  height: 22px;
+  background: #b7c3d5;
+}
+
+.booking-login-link {
+  border: 1.5px solid #172344;
+  border-radius: 30px;
+  padding: 9px 17px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.booking-login-link span {
+  font-size: 18px;
+}
+
+.booking-main-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 35px 6% 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* VEHICLE NOT FOUND / CONFIRMATION */
+
+.booking-confirmation {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 35px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid #dce6f4;
+  box-shadow: 0 12px 35px rgba(30, 67, 120, .08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #152345;
+}
+
+.booking-confirmation h2 {
+  color: #087ee8;
+  font-size: 28px;
+}
+
+.booking-confirmation p {
+  color: #596780;
+}
+
+.booking-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: #087ee8;
+  color: white;
+  font-weight: 700;
+  transition: .25s ease;
+}
+
+.booking-link-btn:hover {
+  background: #075fc7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .booking-page {
+    grid-template-columns: 42% 58%;
+  }
+
+  .booking-vehicle-panel {
+    padding: 22px 20px 28px;
+  }
+
+  .booking-brand-logo {
+    width: 165px;
+  }
+
+  .booking-topbar {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .booking-spec {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .booking-color-options {
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .booking-page {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .booking-vehicle-panel {
+    min-height: 480px;
+    padding: 20px;
+  }
+
+  .booking-brand-logo {
+    width: 165px;
+  }
+
+  .booking-vehicle-details {
+    padding: 18px;
+  }
+
+  .booking-content-panel {
+    min-height: auto;
+    border-radius: 25px 25px 0 0;
+    margin: -20px 0 0;
+    padding-bottom: 20px;
+  }
+
+  .booking-topbar {
+    min-height: 70px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 15px 12px;
+    gap: 10px;
+  }
+
+  .booking-main-content {
+    padding: 25px 20px 30px;
+  }
+}
+
+@media (max-width: 430px) {
+  .booking-vehicle-panel {
+    min-height: 410px;
+    padding: 16px;
+  }
+
+  .booking-brand-logo {
+    width: 135px;
+  }
+
+  .booking-change-car {
+    font-size: 12px;
+  }
+
+  .booking-spec {
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  .booking-color-options {
+    padding-left: 10px;
+    gap: 8px;
+  }
+
+  .booking-color-swatch {
+    width: 16px;
+    height: 16px;
+  }
+
+  .booking-topbar {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .booking-login-link {
+    padding: 7px 10px;
+  }
+}

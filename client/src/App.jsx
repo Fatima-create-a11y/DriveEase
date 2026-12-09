@@ -1,12 +1,13 @@
+
 import Navbar from './components/layout/Navbar'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import './App.css'
 import FeaturedCars from './components/home/FeaturedCars'
 import WhyChooseUs from './components/home/WhyChooseUs'
 import AboutSection from './components/home/AboutSection'
 import ContactSection from './components/home/ContactSection'
 import Footer from './components/layout/Footer'
-
+import BookingPage from "./pages/customer/BookingPage";
 function Home() {
   return (
     <main>
@@ -58,6 +59,7 @@ function Home() {
           <span>01 / 04</span>
         </div>
       </section>
+
       <FeaturedCars />
       <WhyChooseUs />
       <AboutSection />
@@ -67,15 +69,28 @@ function Home() {
   )
 }
 
+
+function AppContent() {
+  const location = useLocation();
+
+  return (
+    <>
+      {location.pathname !== "/booking" && <Navbar />}
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/booking" element={<BookingPage />} />
+      </Routes>
+    </>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-      </Routes>
+      <AppContent />
     </BrowserRouter>
-  )
+  );
 }
 
 export default App
