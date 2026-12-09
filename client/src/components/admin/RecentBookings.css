@@ -1,0 +1,132 @@
+
+.recent-bookings-card {
+  width: 100%;
+  margin-top: 26px;
+  padding: 24px;
+  background: #192733;
+  border: 1px solid #2b3b47;
+  border-radius: 11px;
+}
+
+.recent-bookings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.recent-bookings-header h3 {
+  margin: 0;
+  color: #edf2f6;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.recent-bookings-header p {
+  margin: 6px 0 0;
+  color: #91a1ae;
+  font-size: 11px;
+}
+
+.view-bookings-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  color: #a8cfdf;
+  background: #243947;
+  border: 1px solid #344c5b;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.view-bookings-button:hover {
+  background: #2c4656;
+}
+
+.bookings-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bookings-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.bookings-table th {
+  padding: 13px 12px;
+  color: #8fa0ad;
+  background: #1e303d;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bookings-table td {
+  padding: 16px 12px;
+  color: #c4ced6;
+  border-bottom: 1px solid #2a3a46;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.bookings-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bookings-table tbody tr:hover {
+  background: #1e303d;
+}
+
+.bookings-table .booking-id {
+  color: #a8cfdf;
+  font-weight: 600;
+}
+
+.bookings-table .booking-amount {
+  color: #e6edf2;
+  font-weight: 600;
+}
+
+.booking-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.booking-status.active {
+  color: #a9d4c0;
+  background: #263e37;
+}
+
+.booking-status.reserved {
+  color: #c8b995;
+  background: #403b2b;
+}
+
+.booking-status.completed {
+  color: #a9c4d8;
+  background: #293d4d;
+}
+
+.booking-status.cancelled {
+  color: #d4a8a8;
+  background: #432f32;
+}
+
+@media (max-width: 650px) {
+  .recent-bookings-card {
+    padding: 16px;
+  }
+
+  .recent-bookings-header {
+    align-items: flex-start;
+  }
+}

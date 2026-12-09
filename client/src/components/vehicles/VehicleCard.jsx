@@ -1,0 +1,67 @@
+
+import { useState } from "react";
+import "./VehicleCard.css";
+
+function VehicleCard({ vehicle }) {
+  const [favorite, setFavorite] = useState(false);
+
+  return (
+    <article className="vehicle-card">
+      <div className="vehicle-image-wrap">
+        <img
+          src={vehicle.image}
+          alt={vehicle.name}
+          className="vehicle-image"
+        />
+
+        <span className="availability-badge">
+          <span className="availability-dot"></span>
+          Available
+        </span>
+
+        <button
+          className={`favorite-btn ${favorite ? "active" : ""}`}
+          onClick={() => setFavorite(!favorite)}
+          aria-label="Add to favorites"
+        >
+          {favorite ? "♥" : "♡"}
+        </button>
+
+        <span className="vehicle-category">
+          {vehicle.category}
+        </span>
+      </div>
+
+      <div className="vehicle-card-content">
+        <div className="vehicle-title-row">
+          <div>
+            <p className="vehicle-brand">{vehicle.brand}</p>
+            <h3>{vehicle.name}</h3>
+          </div>
+        </div>
+
+        <div className="vehicle-specs">
+          <span>♙ {vehicle.seats} Seats</span>
+          <span>⚙ {vehicle.transmission}</span>
+          <span>⛽ {vehicle.fuel}</span>
+        </div>
+
+        <div className="vehicle-card-bottom">
+          <div className="vehicle-price">
+            <strong>PKR {vehicle.price.toLocaleString()}</strong>
+            <span>/ day</span>
+          </div>
+
+          <button
+            className="view-details-btn"
+            onClick={() => alert(`Selected: ${vehicle.name}`)}
+          >
+            View Details →
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default VehicleCard;

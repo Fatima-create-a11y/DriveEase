@@ -1,121 +1,122 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+
+import Navbar from './components/layout/Navbar'
+import FeaturedCars from './components/home/FeaturedCars'
+import WhyChooseUs from './components/home/WhyChooseUs'
+import AboutSection from './components/home/AboutSection'
+import ContactSection from './components/home/ContactSection'
+import Footer from './components/layout/Footer'
+
+import Login from './pages/auth/Login'
+import Register from './pages/auth/Register'
+
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+function Home() {
+  return (
+    <main>
+      <section className="hero-section">
+        <div className="hero-overlay"></div>
+
+        <div className="hero-content">
+          <p className="hero-tagline">
+            PREMIUM CAR RENTAL EXPERIENCE
+          </p>
+
+          <h1>
+            DRIVE BEYOND
+            <span> LIMITS.</span>
+          </h1>
+
+          <p className="hero-description">
+            Discover extraordinary journeys with exceptional cars.
+            Your next adventure starts with DriveEase.
+          </p>
+
+          <div className="hero-buttons">
+            <button
+              className="btn-primary"
+              onClick={() =>
+                document.getElementById('cars')?.scrollIntoView({
+                  behavior: 'smooth',
+                })
+              }
+            >
+              Explore Cars
+            </button>
+
+            <button
+              className="btn-outline"
+              onClick={() =>
+                document.getElementById('about')?.scrollIntoView({
+                  behavior: 'smooth',
+                })
+              }
+            >
+              Discover More
+            </button>
+          </div>
+        </div>
+
+        <div className="hero-bottom">
+          <span>EXPERIENCE THE EXTRAORDINARY</span>
+          <span>01 / 04</span>
+        </div>
+      </section>
+
+      <FeaturedCars />
+      <WhyChooseUs />
+      <AboutSection />
+      <ContactSection />
+      <Footer />
+    </main>
+  )
+}
+
+function AuthPage({ mode }) {
+  const navigate = useNavigate()
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="auth-page">
+      <div className="auth-welcome">
+        <p className="hero-tagline">THE DRIVE BEGINS HERE</p>
 
-      <div className="ticks"></div>
+        <h1>
+          YOUR JOURNEY.
+          <span> YOUR DRIVE.</span>
+        </h1>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <p>
+          Experience premium car rentals with comfort, confidence,
+          and convenience.
+        </p>
+      </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <div className="auth-section">
+        {mode === 'register' ? (
+          <Register onLogin={() => navigate('/login')} />
+        ) : (
+          <Login onRegister={() => navigate('/register')} />
+        )}
+      </div>
+    </main>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<AuthPage mode="login" />} />
+        <Route path="/register" element={<AuthPage mode="register" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

@@ -1,9 +1,11 @@
+
 import React, { useState } from "react";
 import "./Register.css";
 
 function Register({ onLogin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -11,13 +13,18 @@ function Register({ onLogin }) {
   function handleRegister(e) {
     e.preventDefault();
 
-    if (!name || !email || !password || !confirmPassword) {
+    if (!name || !email || !phone || !password || !confirmPassword) {
       setMessage("Please fill in all fields.");
       return;
     }
 
     if (!/\S+@\S+\.\S+/.test(email)) {
       setMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (!/^3\d{9}$/.test(phone)) {
+      setMessage("Enter a valid Pakistani mobile number (e.g. 3001234567).");
       return;
     }
 
@@ -62,6 +69,21 @@ function Register({ onLogin }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
+
+        <label>Phone Number</label>
+
+        <div className="phone-input-group">
+          <span className="phone-code">+92</span>
+          <input
+            type="tel"
+            placeholder="3001234567"
+            value={phone}
+            maxLength={10}
+            onChange={(e) =>
+              setPhone(e.target.value.replace(/\D/g, ""))
+            }
+          />
+        </div>
 
         <label>Password</label>
 

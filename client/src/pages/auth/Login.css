@@ -1,115 +1,149 @@
+
 .login-card {
   width: 100%;
-  padding: 32px;
-  border-radius: 15px;
-  background: rgba(0, 0, 0, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+  height: 620px;
+  box-sizing: border-box;
+  padding: 30px;
+  border-radius: 18px;
+  background: rgba(10, 17, 40, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.45) transparent;
 }
 
-.login-card h2 {
+.login-card h2,
+.register-card h2 {
   text-align: center;
   font-size: 28px;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
+  color: #ffffff;
 }
 
 .login-subtitle {
   text-align: center;
-  color: #dddddd;
-  margin-bottom: 25px;
+  color: #c6d0df;
+  margin: 0 0 25px;
   font-size: 14px;
 }
 
 .login-card form > label {
   display: block;
   margin: 15px 0 8px;
-  font-size: 14px;
-  font-weight: bold;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e7edf7;
 }
 
 .login-card input:not([type="checkbox"]) {
+  display: block;
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
   outline: none;
-  background: rgba(255, 255, 255, 0.12);
-  color: white;
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
   font-size: 14px;
+  transition: border-color 0.2s, background 0.2s;
 }
 
 .login-card input::placeholder {
-  color: #cccccc;
+  color: #aeb9ca;
 }
 
 .login-card input:focus {
-  border-color: #08a9f5;
+  border-color: #00e5ff;
+  background: rgba(255, 255, 255, 0.13);
 }
 
 .password-box {
   position: relative;
+  width: 100%;
+  min-width: 0;
 }
 
 .password-box input {
-  padding-right: 65px !important;
+  padding-right: 68px !important;
 }
 
 .show-btn {
   position: absolute;
-  right: 10px;
   top: 50%;
+  right: 10px;
   transform: translateY(-50%);
-  background: none;
-  border: none;
-  color: #08a9f5;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #00e5ff;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .login-options {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 10px;
   margin: 17px 0;
 }
 
 .remember-label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 12px;
+  color: #d5deeb;
 }
 
-.forgot-btn {
-  background: none;
-  border: none;
-  color: #08a9f5;
+.remember-label input {
+  accent-color: #1e90ff;
+}
+
+.forgot-btn,
+.register-text button {
+  border: 0;
+  background: transparent;
+  color: #00e5ff;
   font-size: 12px;
   cursor: pointer;
 }
 
-.login-btn {
+.login-btn,
+.register-btn {
   width: 100%;
-  padding: 13px;
-  background: #08a9f5;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
-  font-weight: bold;
+  padding: 14px;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  border-radius: 8px;
+  background: linear-gradient(110deg, #1678df, #08a9f5);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.login-btn:hover {
-  background: #0786c4;
+.login-btn:hover,
+.register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30, 144, 255, 0.28);
 }
 
-.form-message {
-  margin-top: 12px;
+.form-message,
+.register-message {
+  margin: 12px 0 0;
   text-align: center;
-  font-size: 13px;
-  color: #8edbff;
+  font-size: 12px;
+  color: #8deaff;
   line-height: 1.5;
 }
 
@@ -118,7 +152,7 @@
   align-items: center;
   gap: 12px;
   margin: 22px 0;
-  color: #dddddd;
+  color: #b9c5d6;
   font-size: 12px;
 }
 
@@ -127,7 +161,7 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .social-buttons {
@@ -138,38 +172,42 @@
 .social-buttons button {
   flex: 1;
   padding: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
   cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .social-buttons button:hover {
-  background: rgba(8, 169, 245, 0.3);
+  background: rgba(30, 144, 255, 0.18);
+  border-color: rgba(0, 229, 255, 0.5);
 }
 
-.register-text {
-  margin-top: 22px;
+.register-text,
+.login-text {
+  margin: 22px 0 0;
   text-align: center;
   font-size: 13px;
-  color: #dddddd;
+  color: #c6d0df;
 }
 
 .register-text button {
-  background: none;
-  border: none;
-  color: #08a9f5;
-  font-weight: bold;
-  cursor: pointer;
+  font-weight: 700;
 }
 
 @media (max-width: 480px) {
   .login-card {
-    padding: 22px 18px;
+    height: 620px;
+    padding: 25px 20px;
   }
 
   .login-card h2 {
-    font-size: 24px;
+    font-size: 25px;
+  }
+
+  .login-options {
+    align-items: flex-start;
   }
 }
