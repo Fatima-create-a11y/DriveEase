@@ -1,6 +1,5 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 
 import Navbar from './components/layout/Navbar'
 import FeaturedCars from './components/home/FeaturedCars'
