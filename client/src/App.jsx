@@ -1,10 +1,15 @@
 
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+  useLocation,
+} from 'react-router-dom'
 
 import Navbar from './components/layout/Navbar'
-import Navbar from './components/layout/Navbar'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import './App.css'
+
 import FeaturedCars from './components/home/FeaturedCars'
 import WhyChooseUs from './components/home/WhyChooseUs'
 import AboutSection from './components/home/AboutSection'
@@ -13,10 +18,11 @@ import Footer from './components/layout/Footer'
 
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
+import BookingPage from './pages/customer/BookingPage'
 
 import './App.css'
 
-import BookingPage from "./pages/customer/BookingPage";
+// Homepage
 function Home() {
   return (
     <main>
@@ -78,6 +84,7 @@ function Home() {
   )
 }
 
+// Login and Register pages
 function AuthPage({ mode }) {
   const navigate = useNavigate()
 
@@ -108,38 +115,48 @@ function AuthPage({ mode }) {
   )
 }
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Navbar />
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<AuthPage mode="login" />} />
-        <Route path="/register" element={<AuthPage mode="register" />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-
+// Main application routing
 function AppContent() {
-  const location = useLocation();
+  const location = useLocation()
 
   return (
     <>
-      {location.pathname !== "/booking" && <Navbar />}
+      {location.pathname !== '/booking' && <Navbar />}
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/booking" element={<BookingPage />} />
+
+        <Route
+          path="/login"
+          element={<AuthPage mode="login" />}
+        />
+
+        <Route
+          path="/register"
+          element={<AuthPage mode="register" />}
+        />
+
+        <Route
+          path="/booking"
+          element={<BookingPage />}
+        />
+
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
       </Routes>
     </>
-  );
+  )
 }
 
+// Application entry component
 function App() {
   return (
     <BrowserRouter>
       <AppContent />
     </BrowserRouter>
-  );
+  )
 }
 
 export default App
