@@ -2,6 +2,9 @@
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 
 import Navbar from './components/layout/Navbar'
+import Navbar from './components/layout/Navbar'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import './App.css'
 import FeaturedCars from './components/home/FeaturedCars'
 import WhyChooseUs from './components/home/WhyChooseUs'
 import AboutSection from './components/home/AboutSection'
@@ -13,6 +16,7 @@ import Register from './pages/auth/Register'
 
 import './App.css'
 
+import BookingPage from "./pages/customer/BookingPage";
 function Home() {
   return (
     <main>
@@ -114,9 +118,28 @@ function App() {
         <Route path="/login" element={<AuthPage mode="login" />} />
         <Route path="/register" element={<AuthPage mode="register" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+
+function AppContent() {
+  const location = useLocation();
+
+  return (
+    <>
+      {location.pathname !== "/booking" && <Navbar />}
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/booking" element={<BookingPage />} />
       </Routes>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
-  )
+  );
 }
 
 export default App
