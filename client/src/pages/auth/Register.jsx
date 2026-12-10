@@ -9,38 +9,159 @@ function Register({ onLogin }) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
+
+  function clearMessage() {
+    setMessage("");
+    setMessageType("");
+  }
 
   function handleRegister(e) {
     e.preventDefault();
 
-    if (!name || !email || !phone || !password || !confirmPassword) {
+    clearMessage();
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+    const trimmedPhone = phone.trim();
+
+    // Check if all fields are empty
+    if (
+      !trimmedName &&
+      !trimmedEmail &&
+      !trimmedPhone &&
+      !password &&
+      !confirmPassword
+    ) {
       setMessage("Please fill in all fields.");
+      setMessageType("error");
       return;
     }
 
-    if (!/\S+@\S+\.\S+/.test(email)) {
+    // Name validation
+    if (!trimmedName) {
+      setMessage("Please enter your full name.");
+      setMessageType("error");
+      return;
+    }
+
+    if (trimmedName.length < 3) {
+      setMessage("Full name must contain at least 3 characters.");
+      setMessageType("error");
+      return;
+    }
+
+    if (!/^[\p{L}][\p{L}\s'-]*$/u.test(trimmedName)) {
+      setMessage("Name can only contain letters, spaces, hyphens and apostrophes.");
+      setMessageType("error");
+      return;
+    }
+
+    // Email validation
+    if (!trimmedEmail) {
+      setMessage("Please enter your email address.");
+      setMessageType("error");
+      return;
+    }
+
+    // Check for missing @
+    if (!trimmedEmail.includes("@")) {
+      setMessage("Please include @ in your email address.");
+      setMessageType("error");
+      return;
+    }
+
+    const emailParts = trimmedEmail.split("@");
+
+    if (emailParts.length > 2 || !emailParts[0]) {
+      setMessage("Please enter a valid email address before @.");
+      setMessageType("error");
+      return;
+    }
+
+    const domain = emailParts[1];
+
+    // Check for missing domain
+    if (!domain) {
+      setMessage("Please add the domain after @, such as gmail.com.");
+      setMessageType("error");
+      return;
+    }
+
+    // Check for missing domain extension
+    if (!domain.includes(".")) {
+      setMessage("Please add the complete email domain, such as gmail.com.");
+      setMessageType("error");
+      return;
+    }
+
+    // Check for incomplete domain
+    if (
+      domain.startsWith(".") ||
+      domain.endsWith(".") ||
+      !/^[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/.test(domain)
+    ) {
+      setMessage("Your email domain is incomplete. Please enter it correctly, such as gmail.com.");
+      setMessageType("error");
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/;
+
+    if (!emailPattern.test(trimmedEmail)) {
       setMessage("Please enter a valid email address.");
+      setMessageType("error");
       return;
     }
 
-    if (!/^3\d{9}$/.test(phone)) {
+    // Pakistani phone validation
+    if (!trimmedPhone) {
+      setMessage("Please enter your phone number.");
+      setMessageType("error");
+      return;
+    }
+
+    if (!/^3\d{9}$/.test(trimmedPhone)) {
       setMessage("Enter a valid Pakistani mobile number (e.g. 3001234567).");
+      setMessageType("error");
       return;
     }
 
-    if (password.length < 6) {
-      setMessage("Password must be at least 6 characters.");
+    // Password validation
+    if (!password) {
+      setMessage("Please create a password.");
+      setMessageType("error");
+      return;
+    }
+
+    const passwordPattern =
+      /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*()_+\-=\[\]{};:'",.<>/?\\|~]).{8,}$/;
+
+    if (!passwordPattern.test(password)) {
+      setMessage(
+        "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number, and one special character."
+      );
+      setMessageType("error");
+      return;
+    }
+
+    // Confirm password validation
+    if (!confirmPassword) {
+      setMessage("Please confirm your password.");
+      setMessageType("error");
       return;
     }
 
     if (password !== confirmPassword) {
-      setMessage("Passwords do not match.");
+      setMessage("Passwords do not match. Please try again.");
+      setMessageType("error");
       return;
     }
 
     setMessage(
-      "Registration form is working! Backend is not connected yet."
+      "Customer registration form completed successfully! Backend account creation is not connected yet."
     );
+    setMessageType("success");
   }
 
   return (
@@ -51,65 +172,104 @@ function Register({ onLogin }) {
         Create your account and start your journey with comfort, luxury and convenience.
       </p>
 
-      <form onSubmit={handleRegister}>
-        <label>Full Name</label>
+      <form onSubmit={handleRegister} noValidate>
+        <label htmlFor="register-name">Full Name</label>
 
         <input
+          id="register-name"
           type="text"
           placeholder="Enter your full name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          autoComplete="name"
+          onChange={(e) => {
+            setName(e.target.value);
+            clearMessage();
+          }}
         />
 
-        <label>Email Address</label>
+        <label htmlFor="register-email">Email Address</label>
 
         <input
-          type="email"
+          id="register-email"
+          type="text"
           placeholder="Enter your email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          autoComplete="email"
+          onChange={(e) => {
+            setEmail(e.target.value);
+            clearMessage();
+          }}
         />
 
-        <label>Phone Number</label>
+        <label htmlFor="register-phone">Phone Number</label>
 
         <div className="phone-input-group">
           <span className="phone-code">+92</span>
+
           <input
+            id="register-phone"
             type="tel"
             placeholder="3001234567"
             value={phone}
             maxLength={10}
-            onChange={(e) =>
-              setPhone(e.target.value.replace(/\D/g, ""))
-            }
+            autoComplete="tel-national"
+            inputMode="numeric"
+            onChange={(e) => {
+              setPhone(e.target.value.replace(/\D/g, ""));
+              clearMessage();
+            }}
           />
         </div>
 
-        <label>Password</label>
+        <label htmlFor="register-password">Password</label>
 
         <input
+          id="register-password"
           type="password"
           placeholder="Create a password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          autoComplete="new-password"
+          onChange={(e) => {
+            setPassword(e.target.value);
+            clearMessage();
+          }}
         />
 
-        <label>Confirm Password</label>
+        <p className="password-hint">
+          Use at least 8 characters, including uppercase, lowercase,
+          a number and a special character.
+          <br />
+          Accepted special characters: ! @ # $ % ^ & * ( ) _ + - = [ ] {"{"} {"}"} ; : ' " , . &lt; &gt; / ? \ | ~
+        </p>
+
+        <label htmlFor="register-confirm-password">
+          Confirm Password
+        </label>
 
         <input
+          id="register-confirm-password"
           type="password"
           placeholder="Confirm your password"
           value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
+          autoComplete="new-password"
+          onChange={(e) => {
+            setConfirmPassword(e.target.value);
+            clearMessage();
+          }}
         />
 
         <button type="submit" className="register-btn">
-          Create Account
+          Create Customer Account
         </button>
       </form>
 
       {message && (
-        <p className="register-message">{message}</p>
+        <p
+          className={`register-message ${messageType}`}
+          role="alert"
+        >
+          {message}
+        </p>
       )}
 
       <p className="login-text">
