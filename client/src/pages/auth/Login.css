@@ -1,7 +1,7 @@
 
 .login-card {
   width: 100%;
-  height: 620px;
+  min-height: 620px;
   box-sizing: border-box;
   padding: 30px;
   border-radius: 18px;
@@ -27,11 +27,71 @@
 .login-subtitle {
   text-align: center;
   color: #c6d0df;
-  margin: 0 0 25px;
+  margin: 0 0 22px;
   font-size: 14px;
 }
 
-.login-card form > label {
+/* Account Role Selection */
+
+.login-card form > .role-heading {
+  display: block;
+  margin: 12px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e7edf7;
+}
+
+.role-selection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d5deeb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.role-option:hover {
+  border-color: rgba(0, 229, 255, 0.55);
+  background: rgba(30, 144, 255, 0.12);
+}
+
+.role-option.active {
+  border-color: #00e5ff;
+  background: rgba(30, 144, 255, 0.2);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.12);
+}
+
+.role-icon {
+  font-size: 17px;
+}
+
+.admin-notice {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 184, 77, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 184, 77, 0.09);
+  color: #ffd28a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.login-card form > label:not(.remember-label):not(.role-heading) {
   display: block;
   margin: 15px 0 8px;
   font-size: 13px;
@@ -141,10 +201,28 @@
 .form-message,
 .register-message {
   margin: 12px 0 0;
+  padding: 10px;
+  border-radius: 7px;
   text-align: center;
   font-size: 12px;
-  color: #8deaff;
   line-height: 1.5;
+}
+
+.form-message.error {
+  color: #ffaaaa;
+  background: rgba(255, 70, 70, 0.1);
+  border: 1px solid rgba(255, 100, 100, 0.25);
+}
+
+.form-message.success {
+  color: #8deaff;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.form-message.info {
+  color: #c6d0df;
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .or-divider {
@@ -199,7 +277,7 @@
 
 @media (max-width: 480px) {
   .login-card {
-    height: 620px;
+    min-height: 620px;
     padding: 25px 20px;
   }
 
@@ -209,5 +287,10 @@
 
   .login-options {
     align-items: flex-start;
+  }
+
+  .role-option {
+    padding: 12px 7px;
+    font-size: 12px;
   }
 }
