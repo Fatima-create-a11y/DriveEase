@@ -1,38 +1,44 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { registerUser } from '../../services/authService';
+
+import { Link, useNavigate } from 'react-router-dom';
+
+import useAuth from '../../hooks/useAuth';
+
 import './Register.css';
 
 function Register() {
+
   const [form, setForm] = useState({
     name: '',
     email: '',
     password: '',
     confirmPassword: ''
   });
+
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const { register } = useAuth();
+
+  const navigate = useNavigate();
+
   const handleChange = (e) => {
+
     setForm({
       ...form,
       [e.target.name]: e.target.value
     });
+
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setSuccess('');
 
-    if (!form.name.trim()) {
-      setError('Please enter your full name.');
-      return;
-    }
+    e.preventDefault();
+
+    setError('');
 
     if (form.name.trim().length < 3) {
-      setError('Name must be at least 3 characters long.');
+      setError('Name must contain at least 3 characters.');
       return;
     }
 
@@ -42,7 +48,7 @@ function Register() {
     }
 
     if (form.password.length < 6) {
-      setError('Password must be at least 6 characters long.');
+      setError('Password must be at least 6 characters.');
       return;
     }
 
@@ -52,38 +58,51 @@ function Register() {
     }
 
     try {
+
       setLoading(true);
-      const result = await registerUser(form);
-      if (result.success) {
-        setSuccess(result.message);
-        setForm({
-          name: '',
-          email: '',
-          password: '',
-          confirmPassword: ''
-        });
-      }
+
+      await register({
+        name: form.name,
+        email: form.email,
+        password: form.password
+      });
+
+      navigate('/');
+
     } catch (err) {
+
       setError(err.message);
+
     } finally {
+
       setLoading(false);
+
     }
+
   };
 
   return (
+
     <main className="auth-page">
+
       <section className="auth-card">
+
         <p className="auth-eyebrow">
-          CREATE ACCOUNT
+          DRIVEEASE ACCOUNT
         </p>
+
         <h1>Create Your Account</h1>
+
         <p className="auth-subtitle">
-          Join DriveEase to start your journey.
+          Join DriveEase and drive beyond limits.
         </p>
+
         <form onSubmit={handleSubmit}>
+
           <label htmlFor="name">
             Full Name
           </label>
+
           <input
             type="text"
             id="name"
@@ -91,50 +110,57 @@ function Register() {
             placeholder="Enter your full name"
             value={form.name}
             onChange={handleChange}
+            required
           />
-          <label htmlFor="email">
+
+          <label htmlFor="register-email">
             Email Address
           </label>
+
           <input
             type="email"
-            id="email"
+            id="register-email"
             name="email"
             placeholder="Enter your email"
             value={form.email}
             onChange={handleChange}
+            required
           />
-          <label htmlFor="password">
+
+          <label htmlFor="register-password">
             Password
           </label>
+
           <input
             type="password"
-            id="password"
+            id="register-password"
             name="password"
-            placeholder="Enter your password"
+            placeholder="At least 6 characters"
             value={form.password}
             onChange={handleChange}
+            required
           />
+
           <label htmlFor="confirmPassword">
             Confirm Password
           </label>
+
           <input
             type="password"
             id="confirmPassword"
             name="confirmPassword"
-            placeholder="Confirm your password"
+            placeholder="Re-enter your password"
             value={form.confirmPassword}
             onChange={handleChange}
+            required
           />
+
           {error && (
             <p className="auth-error">
               {error}
             </p>
           )}
-          {success && (
-            <p className="auth-success">
-              {success}
-            </p>
-          )}
+
           <button
             type="submit"
             className="auth-submit"
@@ -142,16 +168,23 @@ function Register() {
           >
             {loading ? 'Creating Account...' : 'Create Account'}
           </button>
+
         </form>
+
         <p className="auth-switch">
           Already have an account?
+
           <Link to="/login">
             Login
           </Link>
         </p>
+
       </section>
+
     </main>
+
   );
+
 }
 
 export default Register;
