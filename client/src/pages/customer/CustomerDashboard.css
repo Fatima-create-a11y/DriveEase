@@ -182,3 +182,28 @@
     height: 32px;
   }
 }
+/* Premium dashboard refinement */
+.customer-dashboard-main {
+  background:
+    radial-gradient(ellipse at 85% 5%, rgba(30, 144, 255, 0.07), transparent 35%),
+    #081729;
+}
+
+.customer-dashboard-header {
+  border-bottom-color: rgba(85, 160, 230, 0.16);
+}
+
+.customer-dashboard-content {
+  animation: dashboardFadeIn 0.45s ease both;
+}
+
+@keyframes dashboardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -329,3 +329,33 @@
     padding: 18px;
   }
 }
+
+/* Premium booking cards */
+.booking-card {
+  border: 1px solid rgba(85, 160, 230, 0.17);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.booking-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(30, 144, 255, 0.6);
+  box-shadow: 0 10px 28px rgba(30, 144, 255, 0.13);
+}
+
+.booking-details-button {
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.booking-details-button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 229, 255, 0.6);
+}
+
+.bookings-empty-state {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bookings-empty-state:hover {
+  border-color: rgba(30, 144, 255, 0.5);
+  box-shadow: 0 8px 25px rgba(30, 144, 255, 0.1);
+}

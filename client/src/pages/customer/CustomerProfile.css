@@ -286,3 +286,19 @@
     width: 100%;
   }
 }
+
+/* Premium profile card */
+.profile-card {
+  border: 1px solid rgba(85, 160, 230, 0.2);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+  border-color: rgba(30, 144, 255, 0.5);
+  box-shadow: 0 10px 28px rgba(30, 144, 255, 0.1);
+}
+
+.profile-card input:focus {
+  border-color: #1e90ff;
+  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.1);
+}
