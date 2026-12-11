@@ -1,4 +1,5 @@
 
+
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/layout/Navbar';
 import {
@@ -175,3 +176,4 @@ function App() {
 }
 
 export default App;
+
