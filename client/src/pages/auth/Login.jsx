@@ -1,21 +1,28 @@
+
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { loginUser } from '../../services/authService';
 import './Login.css';
 
 function Login() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [form, setForm] = useState({
     email: '',
-    password: ''
+    password: '',
   });
+
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const returnTo = location.state?.from || '/';
+
   const handleChange = (e) => {
     setForm({
       ...form,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -36,13 +43,13 @@ function Login() {
 
     try {
       setLoading(true);
+
       const result = await loginUser(form);
+
       if (result.success) {
         setSuccess(result.message);
-        setForm({
-          email: '',
-          password: ''
-        });
+
+        navigate(returnTo, { replace: true });
       }
     } catch (err) {
       setError(err.message);
@@ -54,17 +61,17 @@ function Login() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <p className="auth-eyebrow">
-          WELCOME BACK
-        </p>
+        <p className="auth-eyebrow">WELCOME BACK</p>
+
         <h1>Login to DriveEase</h1>
+
         <p className="auth-subtitle">
           Your next drive starts here.
         </p>
+
         <form onSubmit={handleSubmit}>
-          <label htmlFor="email">
-            Email Address
-          </label>
+          <label htmlFor="email">Email Address</label>
+
           <input
             type="email"
             id="email"
@@ -73,9 +80,9 @@ function Login() {
             value={form.email}
             onChange={handleChange}
           />
-          <label htmlFor="password">
-            Password
-          </label>
+
+          <label htmlFor="password">Password</label>
+
           <input
             type="password"
             id="password"
@@ -84,16 +91,15 @@ function Login() {
             value={form.password}
             onChange={handleChange}
           />
+
           {error && (
-            <p className="auth-error">
-              {error}
-            </p>
+            <p className="auth-error">{error}</p>
           )}
+
           {success && (
-            <p className="auth-success">
-              {success}
-            </p>
+            <p className="auth-success">{success}</p>
           )}
+
           <button
             type="submit"
             disabled={loading}
@@ -102,9 +108,13 @@ function Login() {
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
+
         <p className="auth-switch">
           Don't have an account?
-          <Link to="/register">
+          <Link
+            to="/register"
+            state={{ from: returnTo }}
+          >
             Create Account
           </Link>
         </p>

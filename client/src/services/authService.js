@@ -1,12 +1,24 @@
+
 const USERS_KEY = 'driveeaseDemoUsers';
+const CURRENT_USER_KEY = 'driveeaseDemoUser';
 
 const getUsers = () => {
   return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
 };
 
+export const getCurrentUser = () => {
+  const user = localStorage.getItem(CURRENT_USER_KEY);
+  return user ? JSON.parse(user) : null;
+};
+
+export const isAuthenticated = () => {
+  return Boolean(getCurrentUser());
+};
+
 export const registerUser = async (formData) => {
   const users = getUsers();
   const email = formData.email.trim().toLowerCase();
+
   const existingUser = users.find(
     (user) => user.email === email
   );
@@ -17,25 +29,39 @@ export const registerUser = async (formData) => {
 
   const newUser = {
     name: formData.name.trim(),
-    email: email,
-    password: formData.password
+    email,
+    phone: formData.phone,
+    password: formData.password,
+    role: 'customer',
   };
 
   users.push(newUser);
+
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+  const sessionUser = {
+    name: newUser.name,
+    email: newUser.email,
+    phone: newUser.phone,
+    role: newUser.role,
+  };
+
   localStorage.setItem(
-    USERS_KEY,
-    JSON.stringify(users)
+    CURRENT_USER_KEY,
+    JSON.stringify(sessionUser)
   );
 
   return {
     success: true,
-    message: 'Demo account created successfully.'
+    message: `Welcome to DriveEase, ${newUser.name}!`,
+    user: sessionUser,
   };
 };
 
 export const loginUser = async (formData) => {
   const users = getUsers();
   const email = formData.email.trim().toLowerCase();
+
   const user = users.find(
     (user) =>
       user.email === email &&
@@ -46,24 +72,30 @@ export const loginUser = async (formData) => {
     throw new Error('Invalid email or password.');
   }
 
+  const sessionUser = {
+    name: user.name,
+    email: user.email,
+    phone: user.phone,
+    role: user.role || 'customer',
+  };
+
   localStorage.setItem(
-    'driveeaseDemoUser',
-    JSON.stringify({
-      name: user.name,
-      email: user.email
-    })
+    CURRENT_USER_KEY,
+    JSON.stringify(sessionUser)
   );
 
   return {
     success: true,
-    message: `Welcome back, ${user.name}!`
+    message: `Welcome back, ${user.name}!`,
+    user: sessionUser,
   };
 };
 
 export const logoutUser = () => {
-  localStorage.removeItem('driveeaseDemoUser');
+  localStorage.removeItem(CURRENT_USER_KEY);
+
   return {
     success: true,
-    message: 'You have logged out successfully.'
+    message: 'You have logged out successfully.',
   };
 };
