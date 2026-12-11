@@ -73,7 +73,6 @@ function Home() {
           <span>EXPERIENCE THE EXTRAORDINARY</span>
           <span>01 / 04</span>
         </div>
-      </section>
 
       <FeaturedCars />
       <WhyChooseUs />
