@@ -17,6 +17,19 @@ export const isAuthenticated = () => {
 
 export const registerUser = async (formData) => {
   const users = getUsers();
+const USERS_KEY = 'diveaseDemoUsers';
+const CURRENT_USER_KEY = 'diveaseDemoUser';
+
+const getUsers = () => {
+  return JSON.parse(
+    localStorage.getItem(USERS_KEY) || '[]'
+  );
+};
+
+// Registration
+export const registerUser = async (formData) => {
+  const users = getUsers();
+
   const email = formData.email.trim().toLowerCase();
 
   const existingUser = users.find(
@@ -25,6 +38,9 @@ export const registerUser = async (formData) => {
 
   if (existingUser) {
     throw new Error('An account with this email already exists.');
+    throw new Error(
+      'An account with this email already exists.'
+    );
   }
 
   const newUser = {
@@ -33,6 +49,8 @@ export const registerUser = async (formData) => {
     phone: formData.phone,
     password: formData.password,
     role: 'customer',
+    password: formData.password,
+    role: 'customer'
   };
 
   users.push(newUser);
@@ -49,6 +67,9 @@ export const registerUser = async (formData) => {
   localStorage.setItem(
     CURRENT_USER_KEY,
     JSON.stringify(sessionUser)
+  localStorage.setItem(
+    USERS_KEY,
+    JSON.stringify(users)
   );
 
   return {
@@ -66,6 +87,20 @@ export const loginUser = async (formData) => {
     (user) =>
       user.email === email &&
       user.password === formData.password
+    message: 'Demo account created successfully.'
+  };
+};
+
+// Login
+export const loginUser = async (formData) => {
+  const users = getUsers();
+
+  const email = formData.email.trim().toLowerCase();
+
+  const user = users.find(
+    (item) =>
+      item.email === email &&
+      item.password === formData.password
   );
 
   if (!user) {
@@ -77,11 +112,16 @@ export const loginUser = async (formData) => {
     email: user.email,
     phone: user.phone,
     role: user.role || 'customer',
+  const safeUser = {
+    name: user.name,
+    email: user.email,
+    role: user.role
   };
 
   localStorage.setItem(
     CURRENT_USER_KEY,
     JSON.stringify(sessionUser)
+    JSON.stringify(safeUser)
   );
 
   return {
@@ -91,11 +131,19 @@ export const loginUser = async (formData) => {
   };
 };
 
+    user: safeUser
+  };
+};
+
+// Logout
 export const logoutUser = () => {
   localStorage.removeItem(CURRENT_USER_KEY);
 
   return {
     success: true,
     message: 'You have logged out successfully.',
+  };
+};
+    message: 'Logged out successfully.'
   };
 };
