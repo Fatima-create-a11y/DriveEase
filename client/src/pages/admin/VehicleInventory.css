@@ -1,0 +1,366 @@
+
+/* MAIN PAGE LAYOUT */
+
+.vehicle-inventory-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #0c1428;
+}
+
+.vehicle-inventory-main {
+  width: calc(100% - 250px);
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 250px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: #0c1428;
+}
+
+/* INVENTORY CONTENT */
+
+.vehicle-inventory-page {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 76px);
+  padding: 30px;
+  box-sizing: border-box;
+  background: #0c1428;
+  color: #f0f3f7;
+  overflow-x: hidden;
+}
+
+/* PAGE HEADING */
+
+.inventory-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.inventory-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #28c5ce;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.inventory-page-heading h1 {
+  margin: 0 0 9px;
+  color: #f0f3f7;
+  font-size: 30px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.inventory-page-heading p {
+  margin: 0;
+  color: #aab8c8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ADD VEHICLE BUTTON */
+
+.inventory-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 19px;
+  border: 1px solid #288eee;
+  border-radius: 7px;
+  background: #288eee;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.inventory-add-button span {
+  font-size: 20px;
+  line-height: 14px;
+}
+
+.inventory-add-button:hover {
+  background: #167bd5;
+  border-color: #167bd5;
+  box-shadow: 0 5px 18px rgba(40, 142, 238, 0.22);
+  transform: translateY(-2px);
+}
+
+/* STATISTICS GRID */
+
+.inventory-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+/* STATISTIC CARD */
+
+.inventory-stat-card {
+  position: relative;
+  min-width: 0;
+  min-height: 125px;
+  padding: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid #2a3b50;
+  border-radius: 11px;
+  background: #1b2a3c;
+  transition: all 0.25s ease;
+}
+
+.inventory-stat-card:hover {
+  border-color: #47617d;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.inventory-stat-label {
+  display: block;
+  margin-bottom: 13px;
+  color: #aab8c8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.inventory-stat-card strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #f0f3f7;
+  font-size: 29px;
+  font-weight: 700;
+}
+
+.inventory-stat-card small {
+  color: #8294a9;
+  font-size: 11px;
+}
+
+/* INDIVIDUAL CARD ACCENTS */
+
+.total-card {
+  border-top: 3px solid #288eee;
+}
+
+.total-card strong {
+  color: #69b6ff;
+}
+
+.available-card {
+  border-top: 3px solid #29a99a;
+}
+
+.available-card strong {
+  color: #55d6b8;
+}
+
+.rented-card {
+  border-top: 3px solid #6578e8;
+}
+
+.rented-card strong {
+  color: #9ba9ff;
+}
+
+.maintenance-card {
+  border-top: 3px solid #e38d6f;
+}
+
+.maintenance-card strong {
+  color: #f0a184;
+}
+
+/* SEARCH AND FILTERS */
+
+.inventory-filter-panel {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) repeat(4, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 27px;
+}
+
+.inventory-filter-panel input,
+.inventory-filter-panel select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 13px;
+  box-sizing: border-box;
+  border: 1px solid #30435e;
+  border-radius: 7px;
+  outline: none;
+  background: #1b2a3c;
+  color: #e6edf5;
+  font-size: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.inventory-filter-panel input::placeholder {
+  color: #8192a7;
+}
+
+.inventory-filter-panel select {
+  cursor: pointer;
+}
+
+.inventory-filter-panel input:focus,
+.inventory-filter-panel select:focus {
+  border-color: #288eee;
+}
+
+.inventory-filter-panel select option {
+  background: #1b2a3c;
+  color: #f0f3f7;
+}
+
+/* RESULTS HEADING */
+
+.inventory-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.inventory-results-heading h2 {
+  margin: 0 0 5px;
+  color: #f0f3f7;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.inventory-results-heading p {
+  margin: 0;
+  color: #8496aa;
+  font-size: 12px;
+}
+
+.inventory-results-heading > span {
+  color: #aab8c8;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* TABLE WIDTH SAFETY */
+
+.vehicle-inventory-page .inventory-table-wrapper {
+  max-width: 100%;
+}
+
+/* MEDIUM SCREENS */
+
+@media (max-width: 1250px) {
+  .vehicle-inventory-page {
+    padding: 25px 22px;
+  }
+
+  .inventory-stat-grid {
+    gap: 12px;
+  }
+
+  .inventory-stat-card {
+    padding: 17px;
+  }
+
+  .inventory-filter-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inventory-filter-panel input {
+    grid-column: 1 / -1;
+  }
+}
+
+/* TABLET SCREENS */
+
+@media (max-width: 900px) {
+  .inventory-page-heading h1 {
+    font-size: 26px;
+  }
+
+  .inventory-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE SCREENS */
+
+@media (max-width: 650px) {
+  .vehicle-inventory-page {
+    padding: 20px 14px;
+  }
+
+  .inventory-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .inventory-page-heading h1 {
+    font-size: 23px;
+  }
+
+  .inventory-add-button {
+    width: 100%;
+  }
+
+  .inventory-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .inventory-stat-card {
+    min-height: 112px;
+    padding: 14px;
+  }
+
+  .inventory-stat-card strong {
+    font-size: 25px;
+  }
+
+  .inventory-stat-label {
+    font-size: 11px;
+  }
+
+  .inventory-stat-card small {
+    font-size: 10px;
+  }
+
+  .inventory-filter-panel {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .inventory-filter-panel input {
+    grid-column: auto;
+  }
+
+  .inventory-results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 380px) {
+  .inventory-stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
