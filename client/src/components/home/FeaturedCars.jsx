@@ -1,5 +1,7 @@
 
-import './FeaturedCars.css'
+import { Link } from 'react-router-dom';
+import './FeaturedCars.css';
+
 
 const cars = [
   {
@@ -10,8 +12,7 @@ const cars = [
     seats: '2 Seats',
     fuel: 'Petrol',
     price: '45,000',
-    image:
-      '/images/cars/porsche-911.jpg',
+    image: '/images/cars/porsche-911.jpg',
     color: 'Silver',
   },
   {
@@ -22,8 +23,7 @@ const cars = [
     seats: '5 Seats',
     fuel: 'Petrol',
     price: '28,000',
-    image:
-      '/images/cars/mercedes-c-class.jpg',
+    image: '/images/cars/mercedes-c-class.jpg',
     color: 'Black',
   },
   {
@@ -34,18 +34,16 @@ const cars = [
     seats: '4 Seats',
     fuel: 'Petrol',
     price: '35,000',
-    image:
-      '/images/cars/mustang-gt.jpg',
+    image: '/images/cars/mustang-gt.jpg',
     color: 'Red',
   },
-]
+];
 
 function FeaturedCars() {
   return (
     <section className="featured-section" id="cars">
       <div className="featured-container">
 
-        {/* Section heading */}
         <div className="featured-heading">
           <div>
             <p className="section-label">
@@ -60,14 +58,9 @@ function FeaturedCars() {
               From elegant luxury sedans to powerful sports cars,
               discover a vehicle that matches your journey.
             </p>
-          </div>
-
-          <a href="/cars" className="view-all-btn">
-            View All Cars <span>↗</span>
-          </a>
+          </div> 
         </div>
 
-        {/* Car cards */}
         <div className="cars-grid">
           {cars.map((car) => (
             <article className="car-card" key={car.id}>
@@ -89,7 +82,6 @@ function FeaturedCars() {
               </div>
 
               <div className="car-details">
-
                 <h3>{car.name}</h3>
 
                 <div className="car-features">
@@ -104,11 +96,13 @@ function FeaturedCars() {
                     <span>/ day</span>
                   </div>
 
-                  <a href="/cars" className="car-details-btn">
-                    Details <span>→</span>
-                  </a>
+                  <Link
+                    to={`/booking?vehicleId=${car.id}`}
+                    className="car-details-btn"
+                  >
+                    Book Now <span>→</span>
+                  </Link>
                 </div>
-
               </div>
             </article>
           ))}
@@ -120,7 +114,7 @@ function FeaturedCars() {
 
       </div>
     </section>
-  )
+  );
 }
 
-export default FeaturedCars
+export default FeaturedCars;

@@ -124,23 +124,26 @@
   letter-spacing: 2px;
 }
 
-/* Authentication Pages */
+
+/* =========================================
+   DRIVE EASE - LOGIN & REGISTER PAGE
+========================================= */
 
 .auth-page {
-  min-height: calc(100vh - var(--navbar-height, 80px));
+  min-height: calc(100vh - 80px);
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 60px;
-  padding: 55px 8%;
+  padding: 45px 8%;
   color: #ffffff;
   background:
     linear-gradient(
-      rgba(5, 15, 35, 0.48),
-      rgba(5, 15, 35, 0.68)
+      rgba(5, 15, 35, 0.12),
+      rgba(5, 15, 35, 0.28)
     ),
-    url('/driveease-bg.png') center / cover no-repeat;
+    url('/driveease-bg.png') center center / cover no-repeat;
 }
 
 .auth-welcome {
@@ -148,10 +151,18 @@
   max-width: 560px;
 }
 
+.auth-welcome .hero-tagline {
+  color: #00e5ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
 .auth-welcome h1 {
+  margin: 18px 0;
+  color: #ffffff;
   font-size: clamp(38px, 5vw, 65px);
   line-height: 1.12;
-  margin: 18px 0;
   font-weight: 800;
 }
 
@@ -160,11 +171,11 @@
   color: #1e90ff;
 }
 
-.auth-welcome p:last-child {
-  color: #c6d0df;
-  line-height: 1.8;
-  font-size: 16px;
+.auth-welcome > p:last-child {
   max-width: 450px;
+  color: #c6d0df;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
 .auth-section {
@@ -174,12 +185,10 @@
   flex-shrink: 0;
 }
 
-/* Responsive layout */
-
 @media (max-width: 900px) {
   .auth-page {
     gap: 35px;
-    padding: 45px 5%;
+    padding: 40px 5%;
   }
 
   .auth-section {
@@ -189,10 +198,11 @@
 
 @media (max-width: 760px) {
   .auth-page {
+    min-height: calc(100vh - 80px);
     flex-direction: column;
     justify-content: center;
     gap: 30px;
-    padding: 45px 20px;
+    padding: 40px 20px;
   }
 
   .auth-welcome {
@@ -200,7 +210,7 @@
     text-align: center;
   }
 
-  .auth-welcome p:last-child {
+  .auth-welcome > p:last-child {
     margin-left: auto;
     margin-right: auto;
   }
@@ -210,38 +220,13 @@
   }
 }
 
-@media (max-width: 600px) {
-  .hero-content {
-    padding: 60px 22px;
-  }
-
-  .hero-content h1 {
-    letter-spacing: -1.5px;
-  }
-
-  .hero-description {
-    font-size: 15px;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-bottom {
-    font-size: 9px;
-    left: 22px;
-    right: 22px;
-  }
-}
-
 @media (max-width: 480px) {
   .auth-page {
-    padding: 35px 14px;
+    padding: 30px 14px;
   }
 
   .auth-welcome h1 {
     font-size: 36px;
   }
 }
-}
+

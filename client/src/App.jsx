@@ -1,28 +1,34 @@
 
+
+import { AuthProvider } from './context/AuthContext';
+import Navbar from './components/layout/Navbar';
 import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate,
-  useNavigate,
   useLocation,
-} from 'react-router-dom'
+  Navigate,
+} from 'react-router-dom';
 
-import Navbar from './components/layout/Navbar'
+import './App.css';
 
-import FeaturedCars from './components/home/FeaturedCars'
-import WhyChooseUs from './components/home/WhyChooseUs'
-import AboutSection from './components/home/AboutSection'
-import ContactSection from './components/home/ContactSection'
-import Footer from './components/layout/Footer'
+import FeaturedCars from './components/home/FeaturedCars';
+import WhyChooseUs from './components/home/WhyChooseUs';
+import AboutSection from './components/home/AboutSection';
+import ContactSection from './components/home/ContactSection';
+import Footer from './components/layout/Footer';
 
-import Login from './pages/auth/Login'
-import Register from './pages/auth/Register'
-import BookingPage from './pages/customer/BookingPage'
+import BookingPage from './pages/customer/BookingPage';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
 
-import './App.css'
+import AdminDashboard from './pages/admin/AdminDashboard';
+import Customers from './pages/admin/Customers';
+import Messages from './pages/admin/Messages';
+import Operations from './pages/admin/Operations';
 
-// Homepage
+import { getCurrentUser } from './services/authService';
+
 function Home() {
   return (
     <main>
@@ -73,6 +79,7 @@ function Home() {
           <span>EXPERIENCE THE EXTRAORDINARY</span>
           <span>01 / 04</span>
         </div>
+      </section>
 
       <FeaturedCars />
       <WhyChooseUs />
@@ -80,16 +87,13 @@ function Home() {
       <ContactSection />
       <Footer />
     </main>
-  )
+  );
 }
 
-// Login and Register pages
 function AuthPage({ mode }) {
-  const navigate = useNavigate()
-
   return (
     <main className="auth-page">
-      <div className="auth-welcome">
+      <section className="auth-welcome">
         <p className="hero-tagline">THE DRIVE BEGINS HERE</p>
 
         <h1>
@@ -98,64 +102,78 @@ function AuthPage({ mode }) {
         </h1>
 
         <p>
-          Experience premium car rentals with comfort, confidence,
-          and convenience.
+          Experience premium car rentals with comfort,
+          confidence, and convenience.
         </p>
-      </div>
+      </section>
 
-      <div className="auth-section">
-        {mode === 'register' ? (
-          <Register onLogin={() => navigate('/login')} />
-        ) : (
-          <Login onRegister={() => navigate('/register')} />
-        )}
-      </div>
+      <section className="auth-section">
+        {mode === 'register' ? <Register /> : <Login />}
+      </section>
     </main>
-  )
+  );
 }
 
-// Main application routing
+function ProtectedBookingRoute() {
+  const location = useLocation();
+  const currentUser = getCurrentUser();
+
+  if (!currentUser) {
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{
+          from: location.pathname + location.search,
+        }}
+      />
+    );
+  }
+
+  if (currentUser.role === 'admin') {
+    return <Navigate to="/admin" replace />;
+  }
+
+  return <BookingPage />;
+}
+
 function AppContent() {
-  const location = useLocation()
+  const location = useLocation();
+
+  const isAdminPage = location.pathname.startsWith('/admin');
+  const hideNavbar =
+    isAdminPage || location.pathname === '/booking';
 
   return (
     <>
-      {location.pathname !== '/booking' && <Navbar />}
+      {!hideNavbar && <Navbar />}
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/booking" element={<ProtectedBookingRoute />} />
+        <Route path="/login" element={<AuthPage mode="login" />} />
+        <Route path="/register" element={<AuthPage mode="register" />} />
 
-        <Route
-          path="/login"
-          element={<AuthPage mode="login" />}
-        />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/customers" element={<Customers />} />
+        <Route path="/admin/messages" element={<Messages />} />
+        <Route path="/admin/operations" element={<Operations />} />
 
-        <Route
-          path="/register"
-          element={<AuthPage mode="register" />}
-        />
-
-        <Route
-          path="/booking"
-          element={<BookingPage />}
-        />
-
-        <Route
-          path="*"
-          element={<Navigate to="/" replace />}
-        />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
-  )
+  );
 }
 
-// Application entry component
 function App() {
   return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
-  )
+    <AuthProvider>
+      <BrowserRouter>
+        <AppContent />
+      </BrowserRouter>
+    </AuthProvider>
+  );
 }
 
-export default App
+export default App;
+

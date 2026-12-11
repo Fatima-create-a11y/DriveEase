@@ -9,12 +9,12 @@ export function AuthProvider({ children }) {
 
   // Restore the demo login when the application opens.
   useEffect(() => {
-    const savedUser = localStorage.getItem("diveaseDemoUser");
+    const savedUser = localStorage.getItem("driveeaseDemoUser");
     if (savedUser) {
       try {
         setUser(JSON.parse(savedUser));
       } catch {
-        localStorage.removeItem("diveaseDemoUser");
+        localStorage.removeItem("driveeaseDemoUser");
       }
     }
     setLoading(false);
