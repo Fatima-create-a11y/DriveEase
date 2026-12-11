@@ -1,88 +1,190 @@
-import React, { useState } from "react";
-import "./Register.css";
+import { useState } from 'react';
 
-function Register({ onLogin }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+import { Link, useNavigate } from 'react-router-dom';
 
-  function handleRegister(e) {
+import useAuth from '../../hooks/useAuth';
+
+import './Register.css';
+
+function Register() {
+
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: ''
+  });
+
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const { register } = useAuth();
+
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
+
+  };
+
+  const handleSubmit = async (e) => {
+
     e.preventDefault();
 
-    if (!name || !email || !password) {
-      setMessage("Please fill in all fields.");
+    setError('');
+
+    if (form.name.trim().length < 3) {
+      setError('Name must contain at least 3 characters.');
       return;
     }
 
-    if (!/\S+@\S+\.\S+/.test(email)) {
-      setMessage("Please enter a valid email address.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      setError('Please enter a valid email address.');
       return;
     }
 
-    if (password.length < 6) {
-      setMessage("Password must be at least 6 characters.");
+    if (form.password.length < 6) {
+      setError('Password must be at least 6 characters.');
       return;
     }
 
-    setMessage(
-      "Registration form is working! Backend is not connected yet."
-    );
-  }
+    if (form.password !== form.confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+
+    try {
+
+      setLoading(true);
+
+      await register({
+        name: form.name,
+        email: form.email,
+        password: form.password
+      });
+
+      navigate('/');
+
+    } catch (err) {
+
+      setError(err.message);
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  };
 
   return (
-    <div className="register-card">
-      <h2>Create Account</h2>
 
-      <p className="register-subtitle">
-        Join DriveEase today
-      </p>
+    <main className="auth-page">
 
-      <form onSubmit={handleRegister}>
-        <label>Full Name</label>
+      <section className="auth-card">
 
-        <input
-          type="text"
-          placeholder="Enter your full name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+        <p className="auth-eyebrow">
+          DRIVEEASE ACCOUNT
+        </p>
 
-        <label>Email Address</label>
+        <h1>Create Your Account</h1>
 
-        <input
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <p className="auth-subtitle">
+          Join DriveEase and drive beyond limits.
+        </p>
 
-        <label>Password</label>
+        <form onSubmit={handleSubmit}>
 
-        <input
-          type="password"
-          placeholder="Create a password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+          <label htmlFor="name">
+            Full Name
+          </label>
 
-        <button type="submit" className="register-btn">
-          Create Account
-        </button>
-      </form>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            value={form.name}
+            onChange={handleChange}
+            required
+          />
 
-      {message && (
-        <p className="register-message">{message}</p>
-      )}
+          <label htmlFor="register-email">
+            Email Address
+          </label>
 
-      <p className="login-text">
-        Already have an account?{" "}
-        <button type="button" onClick={onLogin}>
-          Login Now
-        </button>
-      </p>
-    </div>
+          <input
+            type="email"
+            id="register-email"
+            name="email"
+            placeholder="Enter your email"
+            value={form.email}
+            onChange={handleChange}
+            required
+          />
+
+          <label htmlFor="register-password">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="register-password"
+            name="password"
+            placeholder="At least 6 characters"
+            value={form.password}
+            onChange={handleChange}
+            required
+          />
+
+          <label htmlFor="confirmPassword">
+            Confirm Password
+          </label>
+
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Re-enter your password"
+            value={form.confirmPassword}
+            onChange={handleChange}
+            required
+          />
+
+          {error && (
+            <p className="auth-error">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="auth-submit"
+            disabled={loading}
+          >
+            {loading ? 'Creating Account...' : 'Create Account'}
+          </button>
+
+        </form>
+
+        <p className="auth-switch">
+          Already have an account?
+
+          <Link to="/login">
+            Login
+          </Link>
+        </p>
+
+      </section>
+
+    </main>
+
   );
+
 }
 
 export default Register;

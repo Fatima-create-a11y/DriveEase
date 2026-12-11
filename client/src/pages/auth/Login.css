@@ -1,4 +1,10 @@
-.login-card {
+.auth-page {
+  min-height: auto;
+  display: block;
+  background: transparent;
+  padding: 0;
+}
+.auth-card {
   width: 100%;
   padding: 32px;
   border-radius: 15px;
@@ -6,29 +12,29 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(12px);
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+  color: white;
+  box-sizing: border-box;
 }
-
-.login-card h2 {
+.auth-card h1 {
   text-align: center;
   font-size: 28px;
   margin-bottom: 8px;
+  color: white;
 }
-
-.login-subtitle {
+.auth-subtitle {
   text-align: center;
   color: #dddddd;
   margin-bottom: 25px;
   font-size: 14px;
 }
-
-.login-card form > label {
+.auth-card label {
   display: block;
   margin: 15px 0 8px;
   font-size: 14px;
   font-weight: bold;
+  color: white;
 }
-
-.login-card input:not([type="checkbox"]) {
+.auth-card input {
   width: 100%;
   padding: 13px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -37,59 +43,15 @@
   background: rgba(255, 255, 255, 0.12);
   color: white;
   font-size: 14px;
+  box-sizing: border-box;
 }
-
-.login-card input::placeholder {
+.auth-card input::placeholder {
   color: #cccccc;
 }
-
-.login-card input:focus {
+.auth-card input:focus {
   border-color: #08a9f5;
 }
-
-.password-box {
-  position: relative;
-}
-
-.password-box input {
-  padding-right: 65px !important;
-}
-
-.show-btn {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  color: #08a9f5;
-  cursor: pointer;
-}
-
-.login-options {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin: 17px 0;
-}
-
-.remember-label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-}
-
-.forgot-btn {
-  background: none;
-  border: none;
-  color: #08a9f5;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.login-btn {
+.auth-submit {
   width: 100%;
   padding: 13px;
   background: #08a9f5;
@@ -99,77 +61,25 @@
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  margin-top: 20px;
 }
-
-.login-btn:hover {
+.auth-submit:hover {
   background: #0786c4;
 }
-
-.form-message {
-  margin-top: 12px;
-  text-align: center;
-  font-size: 13px;
-  color: #8edbff;
-  line-height: 1.5;
-}
-
-.or-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 22px 0;
-  color: #dddddd;
-  font-size: 12px;
-}
-
-.or-divider::before,
-.or-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.social-buttons {
-  display: flex;
-  gap: 12px;
-}
-
-.social-buttons button {
-  flex: 1;
-  padding: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  cursor: pointer;
-}
-
-.social-buttons button:hover {
-  background: rgba(8, 169, 245, 0.3);
-}
-
-.register-text {
+.auth-switch {
   margin-top: 22px;
   text-align: center;
   font-size: 13px;
   color: #dddddd;
 }
-
-.register-text button {
-  background: none;
-  border: none;
+.auth-switch a {
   color: #08a9f5;
   font-weight: bold;
-  cursor: pointer;
+  text-decoration: none;
 }
-
-@media (max-width: 480px) {
-  .login-card {
-    padding: 22px 18px;
-  }
-
-  .login-card h2 {
-    font-size: 24px;
-  }
+.auth-error {
+  color: #ff8a8a;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
 }

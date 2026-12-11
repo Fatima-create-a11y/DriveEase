@@ -1,130 +1,145 @@
-import React, { useState } from "react";
-import "./Login.css";
+import { useState } from 'react';
 
-function Login({ onRegister }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [remember, setRemember] = useState(false);
-  const [message, setMessage] = useState("");
+import { Link, useNavigate } from 'react-router-dom';
 
-  function handleLogin(e) {
+import useAuth from '../../hooks/useAuth';
+
+import './Login.css';
+
+function Login() {
+
+  const [form, setForm] = useState({
+    email: '',
+    password: ''
+  });
+
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const { login } = useAuth();
+
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
+
+  };
+
+  const handleSubmit = async (e) => {
+
     e.preventDefault();
 
-    if (!email || !password) {
-      setMessage("Please enter your email and password.");
+    setError('');
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      setError('Please enter a valid email address');
       return;
     }
 
-    if (!/\S+@\S+\.\S+/.test(email)) {
-      setMessage("Please enter a valid email address.");
+    if (!form.password) {
+      setError('Please enter your password');
       return;
     }
 
-    setMessage(
-      "Login form is working! Backend authentication is not connected yet."
-    );
-  }
+    try {
+
+      setLoading(true);
+
+      const result = await login(form);
+
+      if (result.success) {
+        navigate('/');
+      }
+
+    } catch (err) {
+
+      setError(err.message);
+
+    } finally {
+      setLoading(false);
+    }
+
+  };
 
   return (
-    <div className="login-card">
-      <h2>Welcome Back</h2>
 
-      <p className="login-subtitle">
-        Login to your DriveEase account
-      </p>
+    <main className="auth-page">
 
-      <form onSubmit={handleLogin}>
-        <label>Email Address</label>
+      <section className="auth-card">
 
-        <input
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <p className="auth-eyebrow">
+          WELCOME BACK
+        </p>
 
-        <label>Password</label>
+        <h1>Login to DriveEase</h1>
 
-        <div className="password-box">
-          <input
-            type={showPassword ? "text" : "password"}
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+        <p className="auth-subtitle">
+          Your next drive starts here.
+        </p>
 
-          <button
-            type="button"
-            className="show-btn"
-            onClick={() => setShowPassword(!showPassword)}
-          >
-            {showPassword ? "Hide" : "Show"}
-          </button>
-        </div>
+        <form onSubmit={handleSubmit}>
 
-        <div className="login-options">
-          <label className="remember-label">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(e) => setRemember(e.target.checked)}
-            />
-            Remember me
+          <label htmlFor="email">
+            Email Address
           </label>
 
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            value={form.email}
+            onChange={handleChange}
+            required
+          />
+
+          <label htmlFor="password">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            value={form.password}
+            onChange={handleChange}
+            required
+          />
+
+          {error && (
+            <p className="auth-error">
+              {error}
+            </p>
+          )}
+
           <button
-            type="button"
-            className="forgot-btn"
-            onClick={() =>
-              setMessage("Password recovery is not connected yet.")
-            }
+            type="submit"
+            className="auth-submit"
+            disabled={loading}
           >
-            Forgot Password?
+            {loading ? 'Logging in...' : 'Login'}
           </button>
-        </div>
 
-        <button type="submit" className="login-btn">
-          Login
-        </button>
-      </form>
+        </form>
 
-      {message && (
-        <p className="form-message">{message}</p>
-      )}
+        <p className="auth-switch">
+          Don't have an account?
+          <Link to="/register">
+            Create Account
+          </Link>
+        </p>
 
-      <div className="or-divider">
-        <span>Or continue with</span>
-      </div>
+      </section>
 
-      <div className="social-buttons">
-        <button
-          type="button"
-          onClick={() =>
-            setMessage("Google login is not connected yet.")
-          }
-        >
-          Google
-        </button>
+    </main>
 
-        <button
-          type="button"
-          onClick={() =>
-            setMessage("Apple login is not connected yet.")
-          }
-        >
-          Apple
-        </button>
-      </div>
-
-      <p className="register-text">
-        Don't have an account?{" "}
-        <button type="button" onClick={onRegister}>
-          Register Now
-        </button>
-      </p>
-    </div>
   );
+
 }
 
 export default Login;
