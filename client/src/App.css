@@ -7,7 +7,6 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-
   background:
     linear-gradient(
       90deg,
@@ -16,7 +15,6 @@
       rgba(5, 10, 20, 0.25) 100%
     ),
     url('/images/hero-car.jpg');
-
   background-size: cover;
   background-position: center;
 }
@@ -126,7 +124,91 @@
   letter-spacing: 2px;
 }
 
-/* Mobile layout */
+/* Authentication Pages */
+
+.auth-page {
+  min-height: calc(100vh - var(--navbar-height, 80px));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  padding: 55px 8%;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      rgba(5, 15, 35, 0.48),
+      rgba(5, 15, 35, 0.68)
+    ),
+    url('/driveease-bg.png') center / cover no-repeat;
+}
+
+.auth-welcome {
+  flex: 1;
+  max-width: 560px;
+}
+
+.auth-welcome h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.12;
+  margin: 18px 0;
+  font-weight: 800;
+}
+
+.auth-welcome h1 span {
+  display: block;
+  color: #1e90ff;
+}
+
+.auth-welcome p:last-child {
+  color: #c6d0df;
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 450px;
+}
+
+.auth-section {
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .auth-page {
+    gap: 35px;
+    padding: 45px 5%;
+  }
+
+  .auth-section {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 760px) {
+  .auth-page {
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    padding: 45px 20px;
+  }
+
+  .auth-welcome {
+    width: 100%;
+    text-align: center;
+  }
+
+  .auth-welcome p:last-child {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .auth-section {
+    max-width: 440px;
+  }
+}
 
 @media (max-width: 600px) {
   .hero-content {
@@ -151,4 +233,15 @@
     left: 22px;
     right: 22px;
   }
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 35px 14px;
+  }
+
+  .auth-welcome h1 {
+    font-size: 36px;
+  }
+}
 }

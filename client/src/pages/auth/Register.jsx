@@ -42,8 +42,10 @@ function Register() {
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      setError('Please enter a valid email address.');
+    // Pakistani phone validation
+    if (!trimmedPhone) {
+      setMessage("Please enter your phone number.");
+      setMessageType("error");
       return;
     }
 
@@ -52,8 +54,21 @@ function Register() {
       return;
     }
 
-    if (form.password !== form.confirmPassword) {
-      setError('Passwords do not match.');
+    // Password validation
+    if (!password) {
+      setMessage("Please create a password.");
+      setMessageType("error");
+      return;
+    }
+
+    const passwordPattern =
+      /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*()_+\-=\[\]{};:'",.<>/?\\|~]).{8,}$/;
+
+    if (!passwordPattern.test(password)) {
+      setMessage(
+        "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number, and one special character."
+      );
+      setMessageType("error");
       return;
     }
 

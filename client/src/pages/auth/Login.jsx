@@ -102,9 +102,8 @@ function Login() {
           </label>
 
           <input
-            type="password"
-            id="password"
-            name="password"
+            id="login-password"
+            type={showPassword ? "text" : "password"}
             placeholder="Enter your password"
             value={form.password}
             onChange={handleChange}
@@ -122,7 +121,7 @@ function Login() {
             className="auth-submit"
             disabled={loading}
           >
-            {loading ? 'Logging in...' : 'Login'}
+            Forgot Password?
           </button>
 
         </form>
