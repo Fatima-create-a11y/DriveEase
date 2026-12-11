@@ -7,7 +7,6 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-
   background:
     linear-gradient(
       90deg,
@@ -16,7 +15,6 @@
       rgba(5, 10, 20, 0.25) 100%
     ),
     url('/images/hero-car.jpg');
-
   background-size: cover;
   background-position: center;
 }
@@ -126,33 +124,6 @@
   letter-spacing: 2px;
 }
 
-/* Mobile layout */
-
-@media (max-width: 600px) {
-  .hero-content {
-    padding: 60px 22px;
-  }
-
-  .hero-content h1 {
-    letter-spacing: -1.5px;
-  }
-
-  .hero-description {
-    font-size: 15px;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-bottom {
-    font-size: 9px;
-    left: 22px;
-    right: 22px;
-  }
-}
-
 
 /* =========================================
    DRIVE EASE - LOGIN & REGISTER PAGE
@@ -167,13 +138,12 @@
   gap: 60px;
   padding: 45px 8%;
   color: #ffffff;
-
-   background:
+  background:
     linear-gradient(
       rgba(5, 15, 35, 0.12),
       rgba(5, 15, 35, 0.28)
     ),
-    url('/driveease-bg.png') center / cover no-repeat;
+    url('/driveease-bg.png') center center / cover no-repeat;
 }
 
 .auth-welcome {
@@ -259,3 +229,4 @@
     font-size: 36px;
   }
 }
+

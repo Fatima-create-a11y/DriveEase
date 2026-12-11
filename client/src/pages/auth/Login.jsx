@@ -15,6 +15,7 @@ function Login() {
     email: '',
     password: '',
   });
+
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -116,10 +117,7 @@ function Login() {
 
       <p className="register-text">
         Don't have an account?{' '}
-        <Link
-          to="/register"
-          state={{ from: returnTo }}
-        >
+        <Link to="/register" state={{ from: returnTo }}>
           Create Account
         </Link>
       </p>

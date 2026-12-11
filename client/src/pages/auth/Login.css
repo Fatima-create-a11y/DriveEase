@@ -1,9 +1,9 @@
 
 .login-card {
   width: 100%;
-  min-height: 500px;
-  padding: 38px 34px;
+  min-height: 620px;
   box-sizing: border-box;
+  padding: 30px;
   border-radius: 18px;
   background: rgba(10, 17, 40, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -11,6 +11,288 @@
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
   color: #ffffff;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.45) transparent;
+}
+
+.login-card h2,
+.register-card h2 {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.login-subtitle {
+  text-align: center;
+  color: #c6d0df;
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+
+/* Account Role Selection */
+
+.login-card form > .role-heading {
+  display: block;
+  margin: 12px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e7edf7;
+}
+
+.role-selection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d5deeb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.role-option:hover {
+  border-color: rgba(0, 229, 255, 0.55);
+  background: rgba(30, 144, 255, 0.12);
+}
+
+.role-option.active {
+  border-color: #00e5ff;
+  background: rgba(30, 144, 255, 0.2);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.12);
+}
+
+.role-icon {
+  font-size: 17px;
+}
+
+.admin-notice {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 184, 77, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 184, 77, 0.09);
+  color: #ffd28a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.login-card form > label:not(.remember-label):not(.role-heading) {
+  display: block;
+  margin: 15px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e7edf7;
+}
+
+.login-card input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  font-size: 14px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.login-card input::placeholder {
+  color: #aeb9ca;
+}
+
+.login-card input:focus {
+  border-color: #00e5ff;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.password-box {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.password-box input {
+  padding-right: 68px !important;
+}
+
+.show-btn {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #00e5ff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 17px 0;
+}
+
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #d5deeb;
+}
+
+.remember-label input {
+  accent-color: #1e90ff;
+}
+
+.forgot-btn,
+.register-text button {
+  border: 0;
+  background: transparent;
+  color: #00e5ff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.login-btn,
+.register-btn {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  border-radius: 8px;
+  background: linear-gradient(110deg, #1678df, #08a9f5);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-btn:hover,
+.register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30, 144, 255, 0.28);
+}
+
+.form-message,
+.register-message {
+  margin: 12px 0 0;
+  padding: 10px;
+  border-radius: 7px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.form-message.error {
+  color: #ffaaaa;
+  background: rgba(255, 70, 70, 0.1);
+  border: 1px solid rgba(255, 100, 100, 0.25);
+}
+
+.form-message.success {
+  color: #8deaff;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.form-message.info {
+  color: #c6d0df;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: #b9c5d6;
+  font-size: 12px;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.social-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-buttons button {
+  flex: 1;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.social-buttons button:hover {
+  background: rgba(30, 144, 255, 0.18);
+  border-color: rgba(0, 229, 255, 0.5);
+}
+
+.register-text,
+.login-text {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #c6d0df;
+}
+
+.register-text button {
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    min-height: 620px;
+    padding: 25px 20px;
+  }
+
+  .login-card h2 {
+    font-size: 25px;
+  }
+
+  .login-options {
+    align-items: flex-start;
+  }
+
+  .role-option {
+    padding: 12px 7px;
+    font-size: 12px;
+  }
 }
 
 .login-eyebrow {

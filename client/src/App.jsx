@@ -6,7 +6,6 @@ import {
   Routes,
   Route,
   useLocation,
-  useNavigate,
   Navigate,
 } from 'react-router-dom';
 
@@ -90,10 +89,7 @@ function Home() {
   );
 }
 
-
 function AuthPage({ mode }) {
-  const navigate = useNavigate();
-
   return (
     <main className="auth-page">
       <section className="auth-welcome">
@@ -111,16 +107,11 @@ function AuthPage({ mode }) {
       </section>
 
       <section className="auth-section">
-        {mode === 'register' ? (
-          <Register />
-        ) : (
-          <Login />
-        )}
+        {mode === 'register' ? <Register /> : <Login />}
       </section>
     </main>
   );
 }
-
 
 function ProtectedBookingRoute() {
   const location = useLocation();
@@ -145,12 +136,10 @@ function ProtectedBookingRoute() {
   return <BookingPage />;
 }
 
-
 function AppContent() {
   const location = useLocation();
 
   const isAdminPage = location.pathname.startsWith('/admin');
-
   const hideNavbar =
     isAdminPage || location.pathname === '/booking';
 
@@ -160,22 +149,20 @@ function AppContent() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-
         <Route path="/booking" element={<ProtectedBookingRoute />} />
-
         <Route path="/login" element={<AuthPage mode="login" />} />
-
         <Route path="/register" element={<AuthPage mode="register" />} />
 
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/customers" element={<Customers />} />
         <Route path="/admin/messages" element={<Messages />} />
         <Route path="/admin/operations" element={<Operations />} />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
   );
 }
-
 
 function App() {
   return (

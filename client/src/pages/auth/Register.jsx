@@ -16,7 +16,6 @@ function Register() {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState('');
   const [loading, setLoading] = useState(false);
@@ -34,8 +33,13 @@ function Register() {
     const trimmedEmail = email.trim().toLowerCase();
     const trimmedPhone = phone.trim();
 
-    if (!trimmedName || !trimmedEmail || !trimmedPhone ||
-        !password || !confirmPassword) {
+    if (
+      !trimmedName ||
+      !trimmedEmail ||
+      !trimmedPhone ||
+      !password ||
+      !confirmPassword
+    ) {
       setMessage('Please fill in all fields.');
       setMessageType('error');
       return;
@@ -110,6 +114,8 @@ function Register() {
 
   return (
     <div className="register-card">
+      <p className="login-eyebrow">START YOUR JOURNEY</p>
+
       <h2>Join DriveEase</h2>
 
       <p className="register-subtitle">
@@ -183,8 +189,6 @@ function Register() {
         <p className="password-hint">
           Use at least 8 characters, including uppercase, lowercase,
           a number and a special character.
-          <br />
-          Accepted special characters: ! @ # $ % ^ &amp; * ( ) _ + - = {'{'} {'}'} ; : ' " , . &lt; &gt; / ? \ | ~
         </p>
 
         <label htmlFor="register-confirm-password">
