@@ -1,9 +1,12 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./VehicleCard.css";
 
 function VehicleCard({ vehicle }) {
   const [favorite, setFavorite] = useState(false);
+
+  const navigate = useNavigate();
 
   return (
     <article className="vehicle-card">
@@ -48,13 +51,15 @@ function VehicleCard({ vehicle }) {
 
         <div className="vehicle-card-bottom">
           <div className="vehicle-price">
-            <strong>PKR {vehicle.price.toLocaleString()}</strong>
+            <strong>
+              PKR {vehicle.price.toLocaleString()}
+            </strong>
             <span>/ day</span>
           </div>
 
           <button
             className="view-details-btn"
-            onClick={() => alert(`Selected: ${vehicle.name}`)}
+            onClick={() => navigate(`/vehicles/${vehicle.id}`)}
           >
             View Details →
           </button>

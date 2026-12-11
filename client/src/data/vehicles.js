@@ -1,4 +1,3 @@
-
 export const vehicles = [
   {
     id: 1,
@@ -10,8 +9,28 @@ export const vehicles = [
     seats: 2,
     fuel: "Petrol",
     image: "/images/cars/porsche-911.jpg",
-    description: "Experience a premium sports car with the Porsche 911 Carrera.",
+    video: "/videos/porsche-911.mp4",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/porsche-911-black.png",
+      },
+      {
+        name: "Red",
+        code: "#C1121F",
+        image: "/images/cars/variants/porsche-911-red.png",
+      },
+      {
+        name: "White",
+        code: "#F5F5F5",
+        image: "/images/cars/variants/porsche-911-white.png",
+      },
+    ],
+    description:
+      "Experience a premium sports car with the Porsche 911 Carrera.",
   },
+
   {
     id: 2,
     name: "Mercedes-Benz C-Class",
@@ -22,8 +41,28 @@ export const vehicles = [
     seats: 5,
     fuel: "Petrol",
     image: "/images/cars/mercedes-c-class.jpg",
-    description: "Enjoy comfort and luxury with the Mercedes-Benz C-Class.",
+    video: "/videos/mercedes-c-class.mp4",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/mercedes-c-class-black.png",
+      },
+      {
+        name: "Silver",
+        code: "#C0C0C0",
+        image: "/images/cars/variants/mercedes-c-class-silver.png",
+      },
+      {
+        name: "White",
+        code: "#F5F5F5",
+        image: "/images/cars/variants/mercedes-c-class-white.png",
+      },
+    ],
+    description:
+      "Enjoy comfort and luxury with the Mercedes-Benz C-Class.",
   },
+
   {
     id: 3,
     name: "Ford Mustang GT",
@@ -34,8 +73,28 @@ export const vehicles = [
     seats: 4,
     fuel: "Petrol",
     image: "/images/cars/mustang-gt.jpg",
-    description: "Experience powerful performance with the Ford Mustang GT.",
+    video: "/videos/mustang-gt.mp4",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/mustang-gt-black.png",
+      },
+      {
+        name: "Blue",
+        code: "#174EA6",
+        image: "/images/cars/variants/mustang-gt-blue.png",
+      },
+      {
+        name: "Red",
+        code: "#C1121F",
+        image: "/images/cars/variants/mustang-gt-red.png",
+      },
+    ],
+    description:
+      "Experience powerful performance with the Ford Mustang GT.",
   },
+
   {
     id: 4,
     name: "Range Rover Sport",
@@ -46,8 +105,28 @@ export const vehicles = [
     seats: 5,
     fuel: "Diesel",
     image: "/images/cars/range-rover-sport.jpg",
-    description: "Enjoy a spacious and comfortable luxury SUV.",
+    video: "/videos/range-rover-sport.mp4",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/range-rover-sport-black.png",
+      },
+      {
+        name: "Grey",
+        code: "#808080",
+        image: "/images/cars/variants/range-rover-sport-grey.png",
+      },
+      {
+        name: "White",
+        code: "#F5F5F5",
+        image: "/images/cars/variants/range-rover-sport-white.png",
+      },
+    ],
+    description:
+      "Enjoy a spacious and comfortable luxury SUV.",
   },
+
   {
     id: 5,
     name: "Toyota Corolla",
@@ -58,8 +137,28 @@ export const vehicles = [
     seats: 5,
     fuel: "Petrol",
     image: "/images/cars/toyota-corolla.jpg",
-    description: "A comfortable and practical car for everyday travel.",
+    video: "/videos/toyota-corolla.mp4",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/toyota-corolla-black.png",
+      },
+      {
+        name: "Silver",
+        code: "#C0C0C0",
+        image: "/images/cars/variants/toyota-corolla-silver.png",
+      },
+      {
+        name: "White",
+        code: "#F5F5F5",
+        image: "/images/cars/variants/toyota-corolla-white.png",
+      },
+    ],
+    description:
+      "A comfortable and practical car for everyday travel.",
   },
+
   {
     id: 6,
     name: "BMW 5 Series",
@@ -70,8 +169,28 @@ export const vehicles = [
     seats: 5,
     fuel: "Petrol",
     image: "/images/cars/bmw-5-series.jpg",
-    description: "Experience premium comfort with the BMW 5 Series.",
+    video: "/videos/bmw-5-series.mp4",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/bmw-5-series-black.png",
+      },
+      {
+        name: "Blue",
+        code: "#174EA6",
+        image: "/images/cars/variants/bmw-5-series-blue.png",
+      },
+      {
+        name: "Silver",
+        code: "#C0C0C0",
+        image: "/images/cars/variants/bmw-5-series-silver.png",
+      },
+    ],
+    description:
+      "Experience premium comfort with the BMW 5 Series.",
   },
+
   {
     id: 7,
     name: "Honda Civic",
@@ -82,8 +201,28 @@ export const vehicles = [
     seats: 5,
     fuel: "Petrol",
     image: "/images/cars/honda-civic.jpg",
-    description: "A stylish and comfortable sedan for everyday driving.",
+    video: "/videos/honda-civic.mp4",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/honda-civic-black.png",
+      },
+      {
+        name: "Red",
+        code: "#C1121F",
+        image: "/images/cars/variants/honda-civic-red.png",
+      },
+      {
+        name: "White",
+        code: "#F5F5F5",
+        image: "/images/cars/variants/honda-civic-white.png",
+      },
+    ],
+    description:
+      "A stylish and comfortable sedan for everyday driving.",
   },
+
   {
     id: 8,
     name: "Audi A4",
@@ -94,8 +233,28 @@ export const vehicles = [
     seats: 5,
     fuel: "Petrol",
     image: "/images/cars/audi-a4.jpg",
-    description: "Enjoy luxury, comfort and performance with the Audi A4.",
+    video: "/videos/audi-a4.mp4",
+    colors: [
+      {
+        name: "Blue",
+        code: "#174EA6",
+        image: "/images/cars/variants/audi-a4-blue.png",
+      },
+      {
+        name: "Grey",
+        code: "#808080",
+        image: "/images/cars/variants/audi-a4-grey.png",
+      },
+      {
+        name: "Red",
+        code: "#C1121F",
+        image: "/images/cars/variants/audi-a4-red.png",
+      },
+    ],
+    description:
+      "Enjoy luxury, comfort and performance with the Audi A4.",
   },
+
   {
     id: 9,
     name: "Hyundai Tucson",
@@ -106,8 +265,28 @@ export const vehicles = [
     seats: 5,
     fuel: "Petrol",
     image: "/images/cars/hyundai-tucson.jpg",
-    description: "A spacious SUV designed for comfortable family journeys.",
+    video: "/videos/hyundai-tucson.mp4",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/hyundai-tucson-black.jpg",
+      },
+      {
+        name: "Grey",
+        code: "#808080",
+        image: "/images/cars/variants/hyundai-tucson-grey.jpg",
+      },
+      {
+        name: "White",
+        code: "#F5F5F5",
+        image: "/images/cars/variants/hyundai-tucson-white.jpg",
+      },
+    ],
+    description:
+      "A spacious SUV designed for comfortable family journeys.",
   },
+
   {
     id: 10,
     name: "Kia Sportage",
@@ -118,7 +297,26 @@ export const vehicles = [
     seats: 5,
     fuel: "Petrol",
     image: "/images/cars/kia-sportage.jpg",
-    description: "A modern SUV offering comfort and practicality.",
+    video: "/videos/kia-sportage.mp4",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/kia-sportage-black.jpg",
+      },
+      {
+        name: "Grey",
+        code: "#808080",
+        image: "/images/cars/variants/kia-sportage-grey.jpg",
+      },
+      {
+        name: "White",
+        code: "#F5F5F5",
+        image: "/images/cars/variants/kia-sportage-white.jpg",
+      },
+    ],
+    description:
+      "A modern SUV offering comfort and practicality.",
   },
 
   {
@@ -131,10 +329,29 @@ export const vehicles = [
     seats: 5,
     fuel: "Petrol",
     image: "/images/cars/lexus-es-350.jpg",
-    video: "",
+    video: "/videos/lexus-es-350.mp4",
     available: true,
-    description: "Experience refined luxury, comfort and elegance with the Lexus ES 350.",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/lexus-es-350-black.jpg",
+      },
+      {
+        name: "Silver",
+        code: "#C0C0C0",
+        image: "/images/cars/variants/lexus-es-350-silver.jpg",
+      },
+      {
+        name: "White",
+        code: "#F5F5F5",
+        image: "/images/cars/variants/lexus-es-350-white.jpg",
+      },
+    ],
+    description:
+      "Experience refined luxury, comfort and elegance with the Lexus ES 350.",
   },
+
   {
     id: 12,
     name: "Nissan Altima",
@@ -145,8 +362,26 @@ export const vehicles = [
     seats: 5,
     fuel: "Petrol",
     image: "/images/cars/nissan-altima.jpg",
-    video: "",
+    video: "/videos/nissan-altima.mp4",
     available: true,
-    description: "Enjoy a stylish and comfortable driving experience with the Nissan Altima.",
+    colors: [
+      {
+        name: "Black",
+        code: "#171717",
+        image: "/images/cars/variants/nissan-altima-black.jpg",
+      },
+      {
+        name: "Silver",
+        code: "#C0C0C0",
+        image: "/images/cars/variants/nissan-altima-silver.jpg",
+      },
+      {
+        name: "White",
+        code: "#F5F5F5",
+        image: "/images/cars/variants/nissan-altima-white.jpg",
+      },
+    ],
+    description:
+      "Enjoy a stylish and comfortable driving experience with the Nissan Altima.",
   },
 ];
