@@ -1,52 +1,95 @@
-import React, { useState } from "react";
-import Login from "./pages/auth/Login";
-import Register from "./pages/auth/Register";
-import "./App.css";
 
-function App() {
-  const [page, setPage] = useState("login");
+import Navbar from './components/layout/Navbar'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import './App.css'
+import FeaturedCars from './components/home/FeaturedCars'
+import WhyChooseUs from './components/home/WhyChooseUs'
+import AboutSection from './components/home/AboutSection'
+import ContactSection from './components/home/ContactSection'
+import Footer from './components/layout/Footer'
+import BookingPage from "./pages/customer/BookingPage";
+function Home() {
+  return (
+    <main>
+      <section className="hero-section">
+        <div className="hero-overlay"></div>
+
+        <div className="hero-content">
+          <p className="hero-tagline">
+            PREMIUM CAR RENTAL EXPERIENCE
+          </p>
+
+          <h1>
+            DRIVE BEYOND
+            <span> LIMITS.</span>
+          </h1>
+
+          <p className="hero-description">
+            Discover extraordinary journeys with exceptional cars.
+            Your next adventure starts with DriveEase.
+          </p>
+
+          <div className="hero-buttons">
+            <button
+              className="btn-primary"
+              onClick={() =>
+                document.getElementById('cars')?.scrollIntoView({
+                  behavior: 'smooth',
+                })
+              }
+            >
+              Explore Cars
+            </button>
+
+            <button
+              className="btn-outline"
+              onClick={() =>
+                document.getElementById('about')?.scrollIntoView({
+                  behavior: 'smooth',
+                })
+              }
+            >
+              Discover More
+            </button>
+          </div>
+        </div>
+
+        <div className="hero-bottom">
+          <span>EXPERIENCE THE EXTRAORDINARY</span>
+          <span>01 / 04</span>
+        </div>
+
+      <FeaturedCars />
+      <WhyChooseUs />
+      <AboutSection />
+      <ContactSection />
+      <Footer />
+    </main>
+  )
+}
+
+
+function AppContent() {
+  const location = useLocation();
 
   return (
-    <div className="app">
-     
+    <>
+      {location.pathname !== "/booking" && <Navbar />}
 
-      <main className="main-content" id="home">
-        <section className="welcome-section">
-          <h1>Welcome <span>Back!</span></h1>
-          <h2>Sign in to your account</h2>
-          <p>
-            Continue your journey with DriveEase.
-            Discover comfort, luxury and convenience.
-          </p>
-        </section>
-
-        <section className="auth-section">
-          {page === "login" ? (
-            <Login onRegister={() => setPage("register")} />
-          ) : (
-            <Register onLogin={() => setPage("login")} />
-          )}
-        </section>
-      </main>
-
-      <footer className="footer">
-        <div>
-          <h3>Secure & Trusted</h3>
-          <p>Your journey is safe with us.</p>
-        </div>
-
-        <div>
-          <h3>24/7 Support</h3>
-          <p>We are always here to help.</p>
-        </div>
-
-        <div>
-          <h3>Premium Fleet</h3>
-          <p>Enjoy comfortable rides.</p>
-        </div>
-      </footer>
-    </div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/booking" element={<BookingPage />} />
+      </Routes>
+    </>
   );
 }
 
-export default App;
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
+}
+
+export default App

@@ -1,0 +1,51 @@
+
+:root {
+  /* Brand colors */
+  --primary-bg: #080d18;
+  --secondary-bg: #0d1525;
+  --card-bg: #111d30;
+
+  /* Accent colors */
+  --electric-blue: #1677ff;
+  --cyan: #00d4ff;
+  --blue-glow: rgba(22, 119, 255, 0.35);
+
+  /* Text colors */
+  --text-primary: #ffffff;
+  --text-secondary: #b5c0d0;
+  --text-muted: #78869b;
+
+  /* Borders and effects */
+  --border-color: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(13, 21, 37, 0.75);
+
+  /* Gradients */
+  --primary-gradient: linear-gradient(
+    135deg,
+    #1677ff,
+    #00d4ff
+  );
+
+  --dark-gradient: linear-gradient(
+    135deg,
+    #080d18,
+    #111d30
+  );
+
+  /* Typography */
+  --font-primary: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  /* Layout */
+  --container-width: 1200px;
+  --navbar-height: 80px;
+
+  /* Border radius */
+  --radius-small: 8px;
+  --radius-medium: 14px;
+  --radius-large: 22px;
+
+  /* Transitions */
+  --transition-fast: 0.3s ease;
+  --transition-smooth: 0.5s ease;
+}
