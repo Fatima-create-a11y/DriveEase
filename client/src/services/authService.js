@@ -2,31 +2,31 @@
 const USERS_KEY = 'driveeaseDemoUsers';
 const CURRENT_USER_KEY = 'driveeaseDemoUser';
 
+// Get all registered demo users.
 const getUsers = () => {
-  return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+  try {
+    return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+  } catch {
+    return [];
+  }
 };
 
+// Get the currently logged-in user.
 export const getCurrentUser = () => {
-  const user = localStorage.getItem(CURRENT_USER_KEY);
-  return user ? JSON.parse(user) : null;
+  try {
+    const user = localStorage.getItem(CURRENT_USER_KEY);
+    return user ? JSON.parse(user) : null;
+  } catch {
+    localStorage.removeItem(CURRENT_USER_KEY);
+    return null;
+  }
 };
 
 export const isAuthenticated = () => {
   return Boolean(getCurrentUser());
 };
 
-export const registerUser = async (formData) => {
-  const users = getUsers();
-const USERS_KEY = 'diveaseDemoUsers';
-const CURRENT_USER_KEY = 'diveaseDemoUser';
-
-const getUsers = () => {
-  return JSON.parse(
-    localStorage.getItem(USERS_KEY) || '[]'
-  );
-};
-
-// Registration
+// Register a new customer.
 export const registerUser = async (formData) => {
   const users = getUsers();
 
@@ -38,9 +38,6 @@ export const registerUser = async (formData) => {
 
   if (existingUser) {
     throw new Error('An account with this email already exists.');
-    throw new Error(
-      'An account with this email already exists.'
-    );
   }
 
   const newUser = {
@@ -49,49 +46,19 @@ export const registerUser = async (formData) => {
     phone: formData.phone,
     password: formData.password,
     role: 'customer',
-    password: formData.password,
-    role: 'customer'
   };
 
   users.push(newUser);
 
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
 
-  const sessionUser = {
-    name: newUser.name,
-    email: newUser.email,
-    phone: newUser.phone,
-    role: newUser.role,
-  };
-
-  localStorage.setItem(
-    CURRENT_USER_KEY,
-    JSON.stringify(sessionUser)
-  localStorage.setItem(
-    USERS_KEY,
-    JSON.stringify(users)
-  );
-
   return {
     success: true,
-    message: `Welcome to DriveEase, ${newUser.name}!`,
-    user: sessionUser,
+    message: 'Your account has been created successfully.',
   };
 };
 
-export const loginUser = async (formData) => {
-  const users = getUsers();
-  const email = formData.email.trim().toLowerCase();
-
-  const user = users.find(
-    (user) =>
-      user.email === email &&
-      user.password === formData.password
-    message: 'Demo account created successfully.'
-  };
-};
-
-// Login
+// Log in an existing user.
 export const loginUser = async (formData) => {
   const users = getUsers();
 
@@ -107,21 +74,17 @@ export const loginUser = async (formData) => {
     throw new Error('Invalid email or password.');
   }
 
+  // Do not expose the password in the active session.
   const sessionUser = {
     name: user.name,
     email: user.email,
     phone: user.phone,
     role: user.role || 'customer',
-  const safeUser = {
-    name: user.name,
-    email: user.email,
-    role: user.role
   };
 
   localStorage.setItem(
     CURRENT_USER_KEY,
     JSON.stringify(sessionUser)
-    JSON.stringify(safeUser)
   );
 
   return {
@@ -131,19 +94,12 @@ export const loginUser = async (formData) => {
   };
 };
 
-    user: safeUser
-  };
-};
-
-// Logout
+// Log out the current user.
 export const logoutUser = () => {
   localStorage.removeItem(CURRENT_USER_KEY);
 
   return {
     success: true,
     message: 'You have logged out successfully.',
-  };
-};
-    message: 'Logged out successfully.'
   };
 };

@@ -1,168 +1,130 @@
 
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { loginUser } from '../../services/authService';
+import useAuth from '../../hooks/useAuth';
 import './Login.css';
 
 function Login() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { login } = useAuth();
 
-import { Link, useNavigate } from 'react-router-dom';
-
-import useAuth from '../../hooks/useAuth';
-
-import './Login.css';
-
-function Login() {
+  const returnTo = location.state?.from || '/';
 
   const [form, setForm] = useState({
     email: '',
     password: '',
   });
-
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-
-  const returnTo = location.state?.from || '/';
-  const { login } = useAuth();
-
-  const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
-
     setForm({
       ...form,
       [e.target.name]: e.target.value,
     });
-
+    setError('');
   };
 
   const handleSubmit = async (e) => {
-
     e.preventDefault();
-
     setError('');
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      setError('Please enter a valid email address');
+      setError('Please enter a valid email address.');
       return;
     }
 
     if (!form.password) {
-      setError('Please enter your password');
+      setError('Please enter your password.');
       return;
     }
 
     try {
-
       setLoading(true);
-
-      const result = await loginUser(form);
-
-      if (result.success) {
-        setSuccess(result.message);
-
-        navigate(returnTo, { replace: true });
-      const result = await login(form);
-
-      if (result.success) {
-        navigate('/');
-      }
-
+      await login(form);
+      navigate(returnTo, { replace: true });
     } catch (err) {
-
-      setError(err.message);
-
+      setError(err.message || 'Unable to log in. Please try again.');
     } finally {
       setLoading(false);
     }
-
   };
 
   return (
+    <div className="login-card">
+      <p className="login-eyebrow">WELCOME BACK</p>
 
-    <main className="auth-page">
+      <h2>Login to DriveEase</h2>
 
-      <section className="auth-card">
-        <p className="auth-eyebrow">WELCOME BACK</p>
+      <p className="login-subtitle">
+        Your next drive starts here.
+      </p>
 
-        <p className="auth-eyebrow">
-          WELCOME BACK
-        </p>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="email">Email Address</label>
 
-        <h1>Login to DriveEase</h1>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          value={form.email}
+          onChange={handleChange}
+          autoComplete="email"
+          required
+        />
 
-        <p className="auth-subtitle">
-          Your next drive starts here.
-        </p>
+        <label htmlFor="password">Password</label>
 
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="email">Email Address</label>
-
-          <label htmlFor="email">
-            Email Address
-          </label>
-
+        <div className="login-password-wrapper">
           <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Enter your email"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
-
-          <label htmlFor="password">Password</label>
-          <label htmlFor="password">
-            Password
-          </label>
-
-          <input
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             id="password"
             name="password"
             placeholder="Enter your password"
             value={form.password}
             onChange={handleChange}
+            autoComplete="current-password"
             required
           />
 
-          {error && (
-            <p className="auth-error">{error}</p>
-          )}
-
-          {success && (
-            <p className="auth-success">{success}</p>
-          )}
-
           <button
-            type="submit"
-            className="auth-submit"
-            disabled={loading}
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
           >
-            {loading ? 'Logging in...' : 'Login'}
+            {showPassword ? 'Hide' : 'Show'}
           </button>
+        </div>
 
-        </form>
+        {error && (
+          <p className="auth-error" role="alert">
+            {error}
+          </p>
+        )}
 
-        <p className="auth-switch">
-          Don't have an account?
-          <Link
-            to="/register"
-            state={{ from: returnTo }}
-          >
-            Create Account
-          </Link>
-        </p>
+        <button
+          type="submit"
+          className="login-btn"
+          disabled={loading}
+        >
+          {loading ? 'Logging in...' : 'Login'}
+        </button>
+      </form>
 
-      </section>
-
-    </main>
-
+      <p className="register-text">
+        Don't have an account?{' '}
+        <Link
+          to="/register"
+          state={{ from: returnTo }}
+        >
+          Create Account
+        </Link>
+      </p>
+    </div>
   );
-
 }
 
 export default Login;

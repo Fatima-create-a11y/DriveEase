@@ -1,10 +1,12 @@
 
+import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/layout/Navbar';
 import {
   BrowserRouter,
   Routes,
   Route,
   useLocation,
+  useNavigate,
   Navigate,
 } from 'react-router-dom';
 
@@ -77,6 +79,7 @@ function Home() {
           <span>EXPERIENCE THE EXTRAORDINARY</span>
           <span>01 / 04</span>
         </div>
+      </section>
 
       <FeaturedCars />
       <WhyChooseUs />
@@ -86,6 +89,38 @@ function Home() {
     </main>
   );
 }
+
+
+function AuthPage({ mode }) {
+  const navigate = useNavigate();
+
+  return (
+    <main className="auth-page">
+      <section className="auth-welcome">
+        <p className="hero-tagline">THE DRIVE BEGINS HERE</p>
+
+        <h1>
+          YOUR JOURNEY.
+          <span> YOUR DRIVE.</span>
+        </h1>
+
+        <p>
+          Experience premium car rentals with comfort,
+          confidence, and convenience.
+        </p>
+      </section>
+
+      <section className="auth-section">
+        {mode === 'register' ? (
+          <Register />
+        ) : (
+          <Login />
+        )}
+      </section>
+    </main>
+  );
+}
+
 
 function ProtectedBookingRoute() {
   const location = useLocation();
@@ -110,19 +145,14 @@ function ProtectedBookingRoute() {
   return <BookingPage />;
 }
 
+
 function AppContent() {
   const location = useLocation();
 
   const isAdminPage = location.pathname.startsWith('/admin');
 
-  const isAuthPage =
-    location.pathname === '/login' ||
-    location.pathname === '/register';
-
   const hideNavbar =
-    isAdminPage ||
-    isAuthPage ||
-    location.pathname === '/booking';
+    isAdminPage || location.pathname === '/booking';
 
   return (
     <>
@@ -131,13 +161,11 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<Home />} />
 
-        <Route
-          path="/booking"
-          element={<ProtectedBookingRoute />}
-        />
+        <Route path="/booking" element={<ProtectedBookingRoute />} />
 
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<AuthPage mode="login" />} />
+
+        <Route path="/register" element={<AuthPage mode="register" />} />
 
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/customers" element={<Customers />} />
@@ -148,11 +176,14 @@ function AppContent() {
   );
 }
 
+
 function App() {
   return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <AppContent />
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
