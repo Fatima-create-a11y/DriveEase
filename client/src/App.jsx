@@ -7,25 +7,27 @@ import AboutSection from './components/home/AboutSection'
 import ContactSection from './components/home/ContactSection'
 import Footer from './components/layout/Footer'
 import BookingPage from "./pages/customer/BookingPage";
-import VehicleManagement from "./pages/admin/vehicles/VehicleManagement";
-
 function Home() {
   return (
     <main>
       <section className="hero-section">
         <div className="hero-overlay"></div>
+
         <div className="hero-content">
           <p className="hero-tagline">
             PREMIUM CAR RENTAL EXPERIENCE
           </p>
+
           <h1>
             DRIVE BEYOND
             <span> LIMITS.</span>
           </h1>
+
           <p className="hero-description">
             Discover extraordinary journeys with exceptional cars.
             Your next adventure starts with DriveEase.
           </p>
+
           <div className="hero-buttons">
             <button
               className="btn-primary"
@@ -37,6 +39,7 @@ function Home() {
             >
               Explore Cars
             </button>
+
             <button
               className="btn-outline"
               onClick={() =>
@@ -48,10 +51,11 @@ function Home() {
               Discover More
             </button>
           </div>
-          <div className="hero-bottom">
-            <span>EXPERIENCE THE EXTRAORDINARY</span>
-            <span>01 / 04</span>
-          </div>
+        </div>
+
+        <div className="hero-bottom">
+          <span>EXPERIENCE THE EXTRAORDINARY</span>
+          <span>01 / 04</span>
         </div>
       </section>
 
@@ -64,17 +68,17 @@ function Home() {
   )
 }
 
+
 function AppContent() {
   const location = useLocation();
 
   return (
     <>
-      {location.pathname !== "/booking" && !location.pathname.startsWith("/admin") && <Navbar />}
+      {location.pathname !== "/booking" && <Navbar />}
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/booking" element={<BookingPage />} />
-        <Route path="/admin/vehicles" element={<VehicleManagement />} />
       </Routes>
     </>
   );
@@ -88,4 +92,4 @@ function App() {
   );
 }
 
-export default App;
+export default App
