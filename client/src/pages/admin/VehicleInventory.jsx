@@ -27,8 +27,29 @@ function VehicleInventory() {
   const [showForm, setShowForm] = useState(false);
   const [editingVehicle, setEditingVehicle] = useState(null);
 
+  // LOAD VEHICLES AND LISTEN FOR UPDATES
   useEffect(() => {
-    setVehicles(getVehicles());
+    const loadVehicles = () => {
+      setVehicles(getVehicles());
+    };
+
+    loadVehicles();
+
+    window.addEventListener(
+      "driveeaseInventoryUpdated",
+      loadVehicles
+    );
+
+    window.addEventListener("storage", loadVehicles);
+
+    return () => {
+      window.removeEventListener(
+        "driveeaseInventoryUpdated",
+        loadVehicles
+      );
+
+      window.removeEventListener("storage", loadVehicles);
+    };
   }, []);
 
   // GET UNIQUE BRANDS
@@ -96,8 +117,7 @@ function VehicleInventory() {
 
   // INVENTORY STATISTICS
   const availableCount = vehicles.filter(
-    (vehicle) =>
-      (vehicle.availability || "Available") === "Available"
+    (vehicle) => vehicle.availability === "Available"
   ).length;
 
   const rentedCount = vehicles.filter(

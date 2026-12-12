@@ -10,42 +10,95 @@ const defaultStatuses = [
   "Maintenance",
 ];
 
-export const getVehicles = () => {
-  const savedVehicles = localStorage.getItem(STORAGE_KEY);
+// CHECK VEHICLE STATUS USING ITS COLOURS
+const getUpdatedAvailability = (vehicle) => {
+  const currentStatus = vehicle.availability || "Available";
 
-  if (savedVehicles) {
-    return JSON.parse(savedVehicles).map((vehicle) => ({
-      ...vehicle,
-      unavailableColors: vehicle.unavailableColors || [],
-    }));
+  // Do not override these manually assigned statuses
+  if (
+    currentStatus === "Rented" ||
+    currentStatus === "Maintenance"
+  ) {
+    return currentStatus;
   }
 
-  const initialVehicles = vehicles.map((vehicle) => ({
-    ...vehicle,
-    availability: defaultStatuses.includes(vehicle.availability)
-      ? vehicle.availability
-      : "Available",
-    unavailableColors: [],
-  }));
+  const colors = vehicle.colors || [];
+  const unavailableColors = vehicle.unavailableColors || [];
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(initialVehicles));
+  if (colors.length === 0) {
+    return currentStatus;
+  }
+
+  const allColorsReserved = colors.every((color) =>
+    unavailableColors.includes(color.name)
+  );
+
+  return allColorsReserved ? "Reserved" : "Available";
+};
+
+// GET ALL VEHICLES
+export const getVehicles = () => {
+  try {
+    const savedVehicles = localStorage.getItem(STORAGE_KEY);
+
+    if (savedVehicles) {
+      return JSON.parse(savedVehicles).map((vehicle) => {
+        const updatedVehicle = {
+          ...vehicle,
+          unavailableColors: vehicle.unavailableColors || [],
+        };
+
+        updatedVehicle.availability =
+          getUpdatedAvailability(updatedVehicle);
+
+        return updatedVehicle;
+      });
+    }
+  } catch (error) {
+    console.error("Could not read vehicle inventory:", error);
+  }
+
+  const initialVehicles = vehicles.map((vehicle) => {
+    const initialVehicle = {
+      ...vehicle,
+      availability: defaultStatuses.includes(vehicle.availability)
+        ? vehicle.availability
+        : "Available",
+      unavailableColors: [],
+    };
+
+    return initialVehicle;
+  });
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(initialVehicles)
+  );
 
   return initialVehicles;
 };
 
+// SAVE VEHICLES
 export const saveVehicles = (vehicleList) => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(vehicleList));
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(vehicleList)
+  );
 
-  // Notify other pages in this tab that inventory has changed.
-  window.dispatchEvent(new Event("driveeaseInventoryUpdated"));
+  window.dispatchEvent(
+    new Event("driveeaseInventoryUpdated")
+  );
 };
 
+// ADD VEHICLE
 export const addVehicle = (vehicle) => {
   const vehicleList = getVehicles();
 
   const newId =
     vehicleList.length > 0
-      ? Math.max(...vehicleList.map((item) => Number(item.id))) + 1
+      ? Math.max(
+          ...vehicleList.map((item) => Number(item.id) || 0)
+        ) + 1
       : 1;
 
   const newVehicle = {
@@ -55,6 +108,7 @@ export const addVehicle = (vehicle) => {
       ? vehicle.availability
       : "Available",
     colors: vehicle.colors || [],
+    unavailableColors: vehicle.unavailableColors || [],
   };
 
   const updatedList = [...vehicleList, newVehicle];
@@ -64,27 +118,36 @@ export const addVehicle = (vehicle) => {
   return updatedList;
 };
 
+// UPDATE VEHICLE
 export const updateVehicle = (id, updatedVehicle) => {
   const vehicleList = getVehicles();
 
-  const updatedList = vehicleList.map((vehicle) =>
-    String(vehicle.id) === String(id)
-      ? {
-          ...vehicle,
-          ...updatedVehicle,
-          id: vehicle.id,
-          availability: defaultStatuses.includes(updatedVehicle.availability)
-            ? updatedVehicle.availability
-            : vehicle.availability,
-        }
-      : vehicle
-  );
+  const updatedList = vehicleList.map((vehicle) => {
+    if (String(vehicle.id) !== String(id)) {
+      return vehicle;
+    }
+
+    const updated = {
+      ...vehicle,
+      ...updatedVehicle,
+      id: vehicle.id,
+      unavailableColors:
+        updatedVehicle.unavailableColors ||
+        vehicle.unavailableColors ||
+        [],
+    };
+
+    updated.availability = getUpdatedAvailability(updated);
+
+    return updated;
+  });
 
   saveVehicles(updatedList);
 
   return updatedList;
 };
 
+// DELETE VEHICLE
 export const deleteVehicle = (id) => {
   const vehicleList = getVehicles();
 
@@ -97,6 +160,7 @@ export const deleteVehicle = (id) => {
   return updatedList;
 };
 
+// RESERVE A VEHICLE COLOUR AFTER BOOKING
 export const reserveVehicleColor = (id, colorName) => {
   const vehicleList = getVehicles();
 
@@ -112,17 +176,15 @@ export const reserveVehicleColor = (id, colorName) => {
       ]),
     ];
 
-    const allColorsBooked =
-      vehicle.colors?.length > 0 &&
-      vehicle.colors.every((color) =>
-        unavailableColors.includes(color.name)
-      );
-
-    return {
+    const updatedVehicle = {
       ...vehicle,
       unavailableColors,
-      availability: allColorsBooked ? "Reserved" : "Available",
     };
+
+    updatedVehicle.availability =
+      getUpdatedAvailability(updatedVehicle);
+
+    return updatedVehicle;
   });
 
   saveVehicles(updatedList);

@@ -66,7 +66,7 @@
 
 .inventory-table {
   width: 100%;
-  min-width: 850px;
+  min-width: 1200px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -170,6 +170,43 @@
 .inventory-price {
   color: #28c5ce !important;
   font-weight: 700;
+}
+
+/* AVAILABLE AND RESERVED COLOURS */
+
+.inventory-colour-list {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 100px;
+  max-width: 170px;
+}
+
+.inventory-colour {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.available-colour {
+  background: rgba(41, 169, 154, 0.12);
+  border-color: rgba(85, 214, 184, 0.3);
+  color: #55d6b8;
+}
+
+.reserved-colour {
+  background: rgba(232, 169, 78, 0.12);
+  border-color: rgba(232, 169, 78, 0.3);
+  color: #e8b45e;
+}
+
+.inventory-no-colour {
+  color: #91a3b7;
+  font-size: 12px;
 }
 
 /* AVAILABILITY STATUS */
