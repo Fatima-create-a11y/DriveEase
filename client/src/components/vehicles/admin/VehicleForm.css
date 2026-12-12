@@ -1,0 +1,252 @@
+
+/* FORM OVERLAY */
+
+.vehicle-form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(3, 9, 20, 0.82);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+}
+
+/* MAIN FORM */
+
+.vehicle-form {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  padding: 28px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  border: 1px solid #30445b;
+  border-radius: 14px;
+  background: #142236;
+  color: #f0f3f7;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* FORM HEADING */
+
+.vehicle-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #30445b;
+}
+
+.vehicle-form-heading span {
+  color: #28c5ce;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.vehicle-form-heading h2 {
+  margin: 8px 0;
+  color: #f0f3f7;
+  font-size: 24px;
+}
+
+.vehicle-form-heading p {
+  margin: 0;
+  color: #91a3b7;
+  font-size: 12px;
+}
+
+.vehicle-form-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid #40546b;
+  border-radius: 7px;
+  background: #213349;
+  color: #ffffff;
+  font-size: 23px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.vehicle-form-close:hover {
+  background: #a94c59;
+  border-color: #a94c59;
+}
+
+/* FORM SECTIONS */
+
+.vehicle-form-section {
+  margin-bottom: 24px;
+  padding: 19px;
+  border: 1px solid #2a3b50;
+  border-radius: 10px;
+  background: #1b2a3c;
+}
+
+.vehicle-form-section h3 {
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #30445b;
+  color: #dce7f2;
+  font-size: 14px;
+}
+
+/* FORM GRID */
+
+.vehicle-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+/* FORM FIELDS */
+
+.vehicle-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vehicle-form-field label {
+  color: #b8c7d7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vehicle-form-field input,
+.vehicle-form-field select,
+.vehicle-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #354b64;
+  border-radius: 7px;
+  outline: none;
+  background: #101b2d;
+  color: #f0f3f7;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.vehicle-form-field input,
+.vehicle-form-field select {
+  height: 43px;
+}
+
+.vehicle-form-field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.vehicle-form-field input::placeholder,
+.vehicle-form-field textarea::placeholder {
+  color: #71849a;
+}
+
+.vehicle-form-field input:focus,
+.vehicle-form-field select:focus,
+.vehicle-form-field textarea:focus {
+  border-color: #288eee;
+}
+
+.vehicle-form-field select option {
+  background: #142236;
+  color: #ffffff;
+}
+
+.vehicle-form-field input[type="date"] {
+  color-scheme: dark;
+}
+
+/* DESCRIPTION */
+
+.vehicle-description-field {
+  margin-top: 18px;
+}
+
+/* FORM BUTTONS */
+
+.vehicle-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #30445b;
+}
+
+.vehicle-form-actions button {
+  min-width: 115px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.vehicle-form-actions button[type="button"] {
+  border-color: #40546b;
+  background: #213349;
+  color: #c5d2df;
+}
+
+.vehicle-form-actions button[type="button"]:hover {
+  background: #30445b;
+  color: #ffffff;
+}
+
+.vehicle-form-actions button[type="submit"] {
+  border-color: #288eee;
+  background: #288eee;
+  color: #ffffff;
+}
+
+.vehicle-form-actions button[type="submit"]:hover {
+  background: #167bd5;
+  box-shadow: 0 5px 15px rgba(40, 142, 238, 0.2);
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 600px) {
+  .vehicle-form-overlay {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .vehicle-form {
+    max-height: 95vh;
+    padding: 19px;
+  }
+
+  .vehicle-form-heading h2 {
+    font-size: 20px;
+  }
+
+  .vehicle-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-form-section {
+    padding: 15px;
+  }
+
+  .vehicle-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .vehicle-form-actions button {
+    width: 100%;
+  }
+}

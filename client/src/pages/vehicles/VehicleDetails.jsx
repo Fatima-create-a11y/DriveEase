@@ -1,16 +1,37 @@
 
-import { useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { vehicles } from "../../data/vehicles";
+import { useEffect, useRef, useState } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import { getVehicles } from "../../services/vehicleInventoryService";
 import VehicleNavbar from "../../components/vehicles/VehicleNavbar";
 import "./VehicleDetails.css";
 
 function VehicleDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
-  const vehicle = vehicles.find(
-    (item) => String(item.id) === String(id)
+  const [vehicle, setVehicle] = useState(() =>
+    getVehicles().find((item) => String(item.id) === String(id))
   );
+
+  useEffect(() => {
+    const refreshVehicle = () => {
+      const updatedVehicle = getVehicles().find(
+        (item) => String(item.id) === String(id)
+      );
+
+      setVehicle(updatedVehicle);
+    };
+
+    refreshVehicle();
+
+    window.addEventListener("driveeaseInventoryUpdated", refreshVehicle);
+    window.addEventListener("storage", refreshVehicle);
+
+    return () => {
+      window.removeEventListener("driveeaseInventoryUpdated", refreshVehicle);
+      window.removeEventListener("storage", refreshVehicle);
+    };
+  }, [id]);
 
   const [selectedColor, setSelectedColor] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
@@ -18,6 +39,11 @@ function VehicleDetails() {
   const [returnDate, setReturnDate] = useState("");
 
   const videoRef = useRef(null);
+
+  useEffect(() => {
+    setSelectedColor(0);
+    setShowVideo(false);
+  }, [id]);
 
   if (!vehicle) {
     return (
@@ -29,20 +55,19 @@ function VehicleDetails() {
   }
 
   const colors = vehicle.colors || [];
-
   const currentColor = colors[selectedColor];
-
   const heroImage = currentColor?.image || vehicle.image;
 
-  const galleryImages = colors.length > 0
-    ? colors
-    : [
-        {
-          name: "Default",
-          code: "#168cff",
-          image: vehicle.image
-        }
-      ];
+  const galleryImages =
+    colors.length > 0
+      ? colors
+      : [
+          {
+            name: "Default",
+            code: "#168cff",
+            image: vehicle.image,
+          },
+        ];
 
   const playVideo = () => {
     if (videoRef.current) {
@@ -65,28 +90,28 @@ function VehicleDetails() {
     stopVideo();
   };
 
+  const isColorAvailable = (colorName) =>
+  vehicle.availability === "Available" &&
+  !(vehicle.unavailableColors || []).includes(colorName);
+
+  const isAvailable = isColorAvailable(currentColor?.name || "Black");
+
   return (
     <div className="details-page">
-
       <VehicleNavbar />
 
       <main className="details-container">
-
         <Link to="/vehicles" className="back-link">
           ← Back to Cars
         </Link>
 
         <section className="details-hero">
-
           <div className="details-info">
-
             <p className="details-category">
               {vehicle.category || "PREMIUM COLLECTION"}
             </p>
 
-            <p className="details-brand">
-              {vehicle.brand}
-            </p>
+            <p className="details-brand">{vehicle.brand}</p>
 
             <h1>{vehicle.name}</h1>
 
@@ -95,7 +120,9 @@ function VehicleDetails() {
             </p>
 
             <div className="details-price">
-              <strong>PKR {vehicle.price.toLocaleString()}</strong>
+              <strong>
+                PKR {Number(vehicle.price || 0).toLocaleString("en-PK")}
+              </strong>
               <span> / Day</span>
             </div>
 
@@ -108,15 +135,11 @@ function VehicleDetails() {
             </button>
 
             {!vehicle.video && (
-              <p className="no-video-text">
-                Video coming soon
-              </p>
+              <p className="no-video-text">Video coming soon</p>
             )}
-
           </div>
 
           <div className="hero-car-area">
-
             <div className="hero-glow"></div>
 
             <img
@@ -136,20 +159,22 @@ function VehicleDetails() {
               />
             )}
 
-            <div className="hero-image-label">
-              {vehicle.name}
-            </div>
-
+            <div className="hero-image-label">{vehicle.name}</div>
           </div>
 
           <div className="color-panel">
-
             <p className="small-heading">SELECT COLOR</p>
 
-            {colors.map((color, index) => (
+            {colors.map((color, index) => {
+            const colorAvailable = isColorAvailable(color.name);
+
+            return (
               <button
                 key={color.name}
-                className={`color-option ${selectedColor === index ? "selected" : ""}`}
+                disabled={!isColorAvailable(color.name)}
+                className={`color-option ${
+                  selectedColor === index ? "selected" : ""
+                } ${!colorAvailable ? "color-unavailable" : ""}`}
                 onClick={() => selectColor(index)}
               >
                 <span
@@ -159,25 +184,30 @@ function VehicleDetails() {
 
                 <span>{color.name}</span>
 
-                {selectedColor === index && (
+                <span className="color-status">
+                  {colorAvailable ? "Available" : "Booked"}
+                </span>
+
+                {selectedColor === index && colorAvailable && (
                   <span className="color-check">✓</span>
                 )}
               </button>
-            ))}
+            );
+          })}
 
+            {colors.length === 0 && (
+              <p>No color variants listed.</p>
+            )}
           </div>
-
         </section>
 
         <section className="specifications-section">
-
           <div className="section-heading">
             <p>VEHICLE DETAILS</p>
             <h2>Premium Specifications</h2>
           </div>
 
           <div className="specifications-grid">
-
             <div className="spec-card">
               <span className="spec-icon">♙</span>
               <p>SEATING</p>
@@ -201,30 +231,23 @@ function VehicleDetails() {
               <p>CATEGORY</p>
               <h3>{vehicle.category || "Premium"}</h3>
             </div>
-
           </div>
-
         </section>
 
         <section className="gallery-section">
-
           <div className="section-heading">
             <p>EXPLORE THE LOOK</p>
             <h2>Available Colors</h2>
           </div>
 
           <div className="gallery-grid">
-
             {galleryImages.map((color, index) => (
               <button
                 key={color.name}
                 className={`gallery-card ${selectedColor === index ? "active-gallery" : ""}`}
                 onClick={() => selectColor(index)}
               >
-                <img
-                  src={color.image}
-                  alt={color.name}
-                />
+                <img src={color.image} alt={color.name} />
 
                 <span className="gallery-card-name">
                   {color.name}
@@ -237,17 +260,15 @@ function VehicleDetails() {
                 )}
               </button>
             ))}
-
           </div>
-
         </section>
 
         <section className="booking-section">
-
           <div className="booking-price">
             <p>YOUR DAILY RENTAL</p>
             <h2>
-              PKR {vehicle.price.toLocaleString()} <span>/ day</span>
+              PKR {Number(vehicle.price || 0).toLocaleString("en-PK")}
+              <span> / day</span>
             </h2>
           </div>
 
@@ -272,24 +293,28 @@ function VehicleDetails() {
 
           <div className="booking-availability">
             <span className="availability-dot"></span>
-            {vehicle.available === true
-              ? "Available"
-              : "Check Availability"}
+             {isAvailable ? "Available" : "Selected color unavailable"}
           </div>
 
           <button
             className="book-now-btn"
-            onClick={() =>
-              alert("Booking feature will be connected soon!")
-            }
+            disabled={!isAvailable}
+            onClick={() => {
+              const params = new URLSearchParams({
+                vehicleId: String(vehicle.id),
+                color: currentColor?.name || "Black",
+              });
+
+              if (pickupDate) params.set("pickupDate", pickupDate);
+              if (returnDate) params.set("returnDate", returnDate);
+
+              navigate(`/booking?${params.toString()}`);
+            }}
           >
-            Book This Car →
+            {isAvailable ? "Book This Car →" : "Currently Unavailable"}
           </button>
-
         </section>
-
       </main>
-
     </div>
   );
 }

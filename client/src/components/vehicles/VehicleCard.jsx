@@ -5,7 +5,6 @@ import "./VehicleCard.css";
 
 function VehicleCard({ vehicle }) {
   const [favorite, setFavorite] = useState(false);
-
   const navigate = useNavigate();
 
   return (
@@ -19,7 +18,7 @@ function VehicleCard({ vehicle }) {
 
         <span className="availability-badge">
           <span className="availability-dot"></span>
-          Available
+          {vehicle.availability || "Available"}
         </span>
 
         <button
@@ -44,15 +43,15 @@ function VehicleCard({ vehicle }) {
         </div>
 
         <div className="vehicle-specs">
-          <span>♙ {vehicle.seats} Seats</span>
-          <span>⚙ {vehicle.transmission}</span>
-          <span>⛽ {vehicle.fuel}</span>
+          <span>♟ {vehicle.seats || "N/A"} Seats</span>
+          <span>⚙ {vehicle.transmission || "N/A"}</span>
+          <span>⛽ {vehicle.fuel || "N/A"}</span>
         </div>
 
         <div className="vehicle-card-bottom">
           <div className="vehicle-price">
             <strong>
-              PKR {vehicle.price.toLocaleString()}
+              PKR {Number(vehicle.price || 0).toLocaleString("en-PK")}
             </strong>
             <span>/ day</span>
           </div>

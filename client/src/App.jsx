@@ -1,5 +1,4 @@
 
-
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/layout/Navbar';
 import {
@@ -19,10 +18,14 @@ import ContactSection from './components/home/ContactSection';
 import Footer from './components/layout/Footer';
 
 import BookingPage from './pages/customer/BookingPage';
+import VehicleCatalogue from './pages/vehicles/VehicleCatalogue';
+import VehicleDetails from './pages/vehicles/VehicleDetails';
+
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 
 import AdminDashboard from './pages/admin/AdminDashboard';
+import VehicleInventory from './pages/admin/VehicleInventory';
 import Customers from './pages/admin/Customers';
 import Messages from './pages/admin/Messages';
 import Operations from './pages/admin/Operations';
@@ -141,20 +144,34 @@ function AppContent() {
   const location = useLocation();
 
   const isAdminPage = location.pathname.startsWith('/admin');
-  const hideNavbar =
-    isAdminPage || location.pathname === '/booking';
+  const isBookingPage = location.pathname === '/booking';
+
+  const isVehiclePage =
+    location.pathname === '/cars' ||
+    location.pathname === '/vehicles' ||
+    location.pathname.startsWith('/vehicles/');
+
+  const hideNavbar = isAdminPage || isBookingPage || isVehiclePage;
 
   return (
     <>
       {!hideNavbar && <Navbar />}
 
       <Routes>
+        {/* Customer pages */}
         <Route path="/" element={<Home />} />
         <Route path="/booking" element={<ProtectedBookingRoute />} />
+
+        <Route path="/cars" element={<VehicleCatalogue />} />
+        <Route path="/vehicles" element={<VehicleCatalogue />} />
+        <Route path="/vehicles/:id" element={<VehicleDetails />} />
+
         <Route path="/login" element={<AuthPage mode="login" />} />
         <Route path="/register" element={<AuthPage mode="register" />} />
 
+        {/* Admin pages */}
         <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/inventory" element={<VehicleInventory />} />
         <Route path="/admin/customers" element={<Customers />} />
         <Route path="/admin/messages" element={<Messages />} />
         <Route path="/admin/operations" element={<Operations />} />
@@ -176,4 +193,3 @@ function App() {
 }
 
 export default App;
-

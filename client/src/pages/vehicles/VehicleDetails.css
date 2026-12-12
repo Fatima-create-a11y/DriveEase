@@ -608,3 +608,24 @@
     width: 100%;
   }
 }
+
+.color-option:disabled,
+.gallery-card:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.color-option:disabled {
+  border-color: #9ca3af;
+}
+
+.color-status {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: #168cff;
+}
+
+.color-option:disabled .color-status {
+  color: #dc3545;
+}
