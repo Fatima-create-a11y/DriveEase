@@ -1,8 +1,8 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { RefreshCw, Users, Settings, Fuel, Palette } from "lucide-react";
 import BookingForm from "../../components/booking/BookingForm";
-import { vehicles } from "../../data/vehicles";
+import { getVehicles } from "../../services/vehicleInventoryService";
 import logo from "../../assets/images/driveease-logo.png";
 import "./BookingPage.css";
 
@@ -25,6 +25,23 @@ function BookingPage() {
   const vehicleId = searchParams.get("vehicleId");
   const requestedColor = searchParams.get("color");
 
+  const [vehicles, setVehicles] = useState(() => getVehicles());
+  const [bookingCompleted, setBookingCompleted] = useState(false);
+
+  useEffect(() => {
+    const refreshVehicles = () => {
+      setVehicles(getVehicles());
+    };
+
+    window.addEventListener("driveeaseInventoryUpdated", refreshVehicles);
+    window.addEventListener("storage", refreshVehicles);
+
+    return () => {
+      window.removeEventListener("driveeaseInventoryUpdated", refreshVehicles);
+      window.removeEventListener("storage", refreshVehicles);
+    };
+  }, []);
+
   const vehicle = vehicles.find(
     (item) => String(item.id) === String(vehicleId)
   );
@@ -32,6 +49,10 @@ function BookingPage() {
   const [selectedColor, setSelectedColor] = useState(
     requestedColor || "Black"
   );
+
+  useEffect(() => {
+    setSelectedColor(requestedColor || "Black");
+  }, [requestedColor, vehicleId]);
 
   if (!vehicle) {
     return (
@@ -44,7 +65,7 @@ function BookingPage() {
                 Please select a vehicle from our catalogue before
                 starting your booking.
               </p>
-              <Link to="/#cars" className="booking-link-btn">
+              <Link to="/vehicles" className="booking-link-btn">
                 Browse all cars
               </Link>
             </div>
@@ -54,11 +75,42 @@ function BookingPage() {
     );
   }
 
-  const formattedPrice = Number(vehicle.price).toLocaleString("en-PK");
+  const selectedColorUnavailable = (
+    vehicle.unavailableColors || []
+  ).includes(selectedColor);
+
+  if (
+    !bookingCompleted &&
+    (
+      vehicle.availability !== "Available" ||
+      selectedColorUnavailable
+    )
+  ) {
+    return (
+      <div className="booking-page">
+        <div className="booking-content-panel">
+          <main className="booking-main-content">
+            <div className="booking-confirmation">
+              <h2>Selected color currently unavailable</h2>
+              <p>
+                The {selectedColor} color of this vehicle is already booked.
+                Please choose another available color.
+              </p>
+              <Link to="/vehicles" className="booking-link-btn">
+                Browse available cars
+              </Link>
+            </div>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
+  const formattedPrice = Number(vehicle.price || 0).toLocaleString("en-PK");
 
   const bookingVehicle = {
     ...vehicle,
-    dailyPrice: Number(vehicle.price),
+    dailyPrice: Number(vehicle.price || 0),
   };
 
   return (
@@ -69,7 +121,11 @@ function BookingPage() {
 
         <img
           className="booking-vehicle-image"
-          src={vehicle.image}
+          src={
+            vehicle.colors?.find(
+              (item) => item.name === selectedColor
+            )?.image || vehicle.image
+          }
           alt={vehicle.name}
         />
 
@@ -84,8 +140,10 @@ function BookingPage() {
             />
           </Link>
 
-          <Link to="/#cars" className="booking-change-car">
-            <span className="booking-change-icon">⟳</span>
+          <Link to="/vehicles" className="booking-change-car">
+            <span className="booking-change-icon">
+              <RefreshCw size={15} />
+            </span>
             Change car
           </Link>
         </div>
@@ -102,18 +160,24 @@ function BookingPage() {
 
           <div className="booking-vehicle-specs">
             <div className="booking-spec">
-              <span className="booking-spec-icon">♟</span>
-              <span>{vehicle.seats} Seats</span>
+              <span className="booking-spec-icon">
+                <Users size={17} />
+              </span>
+              <span>{vehicle.seats || "N/A"} Seats</span>
             </div>
 
             <div className="booking-spec">
-              <span className="booking-spec-icon">⚙</span>
-              <span>{vehicle.transmission}</span>
+              <span className="booking-spec-icon">
+                <Settings size={17} />
+              </span>
+              <span>{vehicle.transmission || "N/A"}</span>
             </div>
 
             <div className="booking-spec">
-              <span className="booking-spec-icon">⛽</span>
-              <span>{vehicle.fuel}</span>
+              <span className="booking-spec-icon">
+                <Fuel size={17} />
+              </span>
+              <span>{vehicle.fuel || "N/A"}</span>
             </div>
 
             <div className="booking-color-options">
@@ -148,14 +212,16 @@ function BookingPage() {
 
           <span className="booking-topbar-divider" />
 
-          <a href="/#cars">Discover Cars</a>
+          <Link to="/vehicles">Discover Cars</Link>
 
           <span className="booking-topbar-divider" />
 
           <a href="/#contact">Contact</a>
 
           <Link to="/login" className="booking-login-link">
-            <span>♙</span>
+            <span>
+              <Palette size={16} />
+            </span>
             Login
           </Link>
         </header>
@@ -165,6 +231,7 @@ function BookingPage() {
             vehicle={bookingVehicle}
             color={selectedColor}
             customer={TEMP_CUSTOMER}
+            onBookingComplete={() => setBookingCompleted(true)}
           />
         </main>
       </section>

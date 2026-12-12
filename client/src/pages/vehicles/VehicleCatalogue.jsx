@@ -1,11 +1,27 @@
 
 import VehicleNavbar from "../../components/vehicles/VehicleNavbar";
-import { useState } from "react";
-import { vehicles } from "../../data/vehicles";
+import { useEffect, useState } from "react";
+import { getVehicles } from "../../services/vehicleInventoryService";
 import VehicleCard from "../../components/vehicles/VehicleCard";
 import "./VehicleCatalogue.css";
 
 function VehicleCatalogue() {
+  const [vehicles, setVehicles] = useState(() => getVehicles());
+
+  useEffect(() => {
+    const refreshVehicles = () => {
+      setVehicles(getVehicles());
+    };
+
+    window.addEventListener("driveeaseInventoryUpdated", refreshVehicles);
+    window.addEventListener("storage", refreshVehicles);
+
+    return () => {
+      window.removeEventListener("driveeaseInventoryUpdated", refreshVehicles);
+      window.removeEventListener("storage", refreshVehicles);
+    };
+  }, []);
+
   const [search, setSearch] = useState("");
   const [brands, setBrands] = useState([]);
   const [transmission, setTransmission] = useState("All");
@@ -13,7 +29,13 @@ function VehicleCatalogue() {
   const [maxPrice, setMaxPrice] = useState(50000);
   const [sort, setSort] = useState("popular");
 
-  const brandList = [...new Set(vehicles.map((car) => car.brand))];
+  const brandList = [
+    ...new Set(
+      vehicles
+        .filter((car) => car.availability === "Available")
+        .map((car) => car.brand)
+    ),
+  ];
 
   function handleBrandChange(brand) {
     setBrands((previous) =>
@@ -33,6 +55,7 @@ function VehicleCatalogue() {
   }
 
   let filteredVehicles = vehicles.filter((vehicle) => {
+    if (vehicle.availability !== "Available") return false;
     const matchesSearch =
       vehicle.name.toLowerCase().includes(search.toLowerCase()) ||
       vehicle.brand.toLowerCase().includes(search.toLowerCase());

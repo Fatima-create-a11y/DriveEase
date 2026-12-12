@@ -1,13 +1,20 @@
 
-import Navbar from './components/layout/Navbar'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import './App.css'
-import FeaturedCars from './components/home/FeaturedCars'
-import WhyChooseUs from './components/home/WhyChooseUs'
-import AboutSection from './components/home/AboutSection'
-import ContactSection from './components/home/ContactSection'
-import Footer from './components/layout/Footer'
-import BookingPage from "./pages/customer/BookingPage";
+import Navbar from './components/layout/Navbar';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import './App.css';
+
+import FeaturedCars from './components/home/FeaturedCars';
+import WhyChooseUs from './components/home/WhyChooseUs';
+import AboutSection from './components/home/AboutSection';
+import ContactSection from './components/home/ContactSection';
+import Footer from './components/layout/Footer';
+
+import BookingPage from './pages/customer/BookingPage';
+import VehicleCatalogue from './pages/vehicles/VehicleCatalogue';
+import VehicleDetails from './pages/vehicles/VehicleDetails';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import VehicleInventory from './pages/admin/VehicleInventory';
+
 function Home() {
   return (
     <main>
@@ -66,20 +73,34 @@ function Home() {
       <ContactSection />
       <Footer />
     </main>
-  )
+  );
 }
-
 
 function AppContent() {
   const location = useLocation();
 
+  const isAdminPage = location.pathname.startsWith('/admin');
+  const isBookingPage = location.pathname === '/booking';
+  const isVehiclePage =
+  location.pathname === '/cars' ||
+  location.pathname === '/vehicles' ||
+  location.pathname.startsWith('/vehicles/');
+
   return (
     <>
-      {location.pathname !== "/booking" && <Navbar />}
+      {!isAdminPage && !isBookingPage && !isVehiclePage && <Navbar />}
 
       <Routes>
+        {/* Customer pages */}
         <Route path="/" element={<Home />} />
         <Route path="/booking" element={<BookingPage />} />
+        <Route path="/cars" element={<VehicleCatalogue />} />
+        <Route path="/vehicles" element={<VehicleCatalogue />} />
+        <Route path="/vehicles/:id" element={<VehicleDetails />} />
+
+        {/* Admin pages */}
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/inventory" element={<VehicleInventory />} />
       </Routes>
     </>
   );
@@ -93,4 +114,4 @@ function App() {
   );
 }
 
-export default App
+export default App;

@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { reserveVehicleColor } from "../../services/vehicleInventoryService";
 import {
   calculateRentalDays,
   calculatePricing,
@@ -32,7 +33,7 @@ const formatDate = (dateString) => {
 const formatPKR = (amount) =>
   `PKR ${Number(amount || 0).toLocaleString("en-PK")}`;
 
-function BookingForm({ vehicle, color, customer }) {
+function BookingForm({ vehicle, color, customer, onBookingComplete}) {
   const [currentStep, setCurrentStep] = useState(0);
 
   const [pickupDate, setPickupDate] = useState("");
@@ -127,7 +128,7 @@ function BookingForm({ vehicle, color, customer }) {
       return;
     }
 
-    const booking = createBooking({
+      const booking = createBooking({
       customerId: customer.id,
       customerName: customer.name,
       customerEmail: customer.email,
@@ -156,6 +157,9 @@ function BookingForm({ vehicle, color, customer }) {
       paymentStatus: "Pending",
       bookingStatus: "Reserved",
     });
+    onBookingComplete?.();
+    // Reserve only the selected color.
+    reserveVehicleColor(vehicle.id, color);
 
     setConfirmedBooking(booking);
   };
