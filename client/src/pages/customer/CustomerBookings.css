@@ -359,3 +359,301 @@
   border-color: rgba(30, 144, 255, 0.5);
   box-shadow: 0 8px 25px rgba(30, 144, 255, 0.1);
 }
+/* PR3 - Booking vehicle overview */
+
+.booking-vehicle-overview {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: rgba(15, 30, 52, 0.65);
+  border: 1px solid rgba(65, 160, 255, 0.18);
+  border-radius: 14px;
+}
+
+.booking-vehicle-image {
+  width: 125px;
+  height: 90px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #101c2d;
+  border-radius: 10px;
+}
+
+.booking-vehicle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.booking-vehicle-info h4 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.booking-vehicle-info p {
+  margin: 5px 0;
+  color: #aabbd0;
+  font-size: 13px;
+}
+
+.booking-specifications {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.booking-specifications > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  background: rgba(20, 38, 62, 0.55);
+  border: 1px solid rgba(65, 160, 255, 0.13);
+  border-radius: 10px;
+}
+
+.booking-specifications span {
+  color: #91a6bf;
+  font-size: 12px;
+}
+
+.booking-specifications strong {
+  color: #f4f8ff;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .booking-vehicle-overview {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .booking-vehicle-image {
+    width: 95px;
+    height: 75px;
+  }
+
+  .booking-vehicle-info h4 {
+    font-size: 16px;
+  }
+
+  .booking-specifications {
+    gap: 8px;
+  }
+}
+/* PR3 - Booking progress timeline */
+
+.booking-progress {
+  margin-bottom: 24px;
+  padding: 18px;
+  background: rgba(15, 30, 52, 0.55);
+  border: 1px solid rgba(65, 160, 255, 0.18);
+  border-radius: 14px;
+}
+
+.booking-progress h4 {
+  margin: 0 0 20px;
+  color: #f4f8ff;
+  font-size: 16px;
+}
+
+.booking-progress-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  gap: 8px;
+}
+
+.booking-progress-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+  position: relative;
+  color: #8294aa;
+  font-size: 11px;
+}
+
+.booking-progress-marker {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #52647b;
+  border-radius: 50%;
+  background: #111d2e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.booking-progress-step.completed {
+  color: #eaf5ff;
+}
+
+.booking-progress-step.completed .booking-progress-marker {
+  background: #087bdc;
+  border-color: #28aaff;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(40, 170, 255, 0.2);
+}
+
+@media (max-width: 480px) {
+  .booking-progress {
+    padding: 13px 8px;
+  }
+
+  .booking-progress-step {
+    font-size: 9px;
+  }
+
+  .booking-progress-marker {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* PR3 - Booking actions */
+
+.booking-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.booking-print-button,
+.booking-support-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  color: #d9edff;
+  background: rgba(20, 75, 125, 0.3);
+  border: 1px solid rgba(65, 160, 255, 0.4);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.booking-print-button:hover,
+.booking-support-button:hover {
+  background: rgba(20, 100, 170, 0.4);
+}
+
+@media (max-width: 480px) {
+  .booking-actions {
+    flex-direction: column;
+  }
+
+  .booking-print-button,
+  .booking-support-button {
+    width: 100%;
+  }
+}
+/* PR3 - Printable booking receipt */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .booking-modal-overlay,
+  .booking-modal-overlay * {
+    visibility: visible;
+  }
+
+  .booking-modal-overlay {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    background: #fff;
+    overflow: visible;
+  }
+
+  .booking-modal {
+    position: static;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    padding: 20px;
+    color: #111;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+
+  .booking-modal-heading {
+    border-bottom: 1px solid #ddd;
+  }
+
+  .booking-modal-heading h3,
+  .booking-modal-body h4,
+  .booking-detail-row strong,
+  .booking-detail-total strong {
+    color: #111;
+  }
+
+  .booking-modal-body,
+  .booking-detail-row,
+  .booking-vehicle-info p,
+  .booking-specifications span {
+    color: #333;
+  }
+
+  .booking-progress,
+  .booking-vehicle-overview,
+  .booking-specifications > div {
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+
+  .booking-progress h4,
+  .booking-progress-step,
+  .booking-specifications strong {
+    color: #222;
+  }
+
+  .booking-progress-marker {
+    color: #222;
+    background: #fff;
+    border-color: #777;
+  }
+
+  .booking-progress-step.completed .booking-progress-marker {
+    color: #fff;
+    background: #1769aa;
+    border-color: #1769aa;
+    box-shadow: none;
+  }
+
+  .booking-support,
+  .booking-actions,
+  .booking-modal-heading button {
+    display: none !important;
+  }
+
+  .booking-detail-total {
+    border-top: 2px solid #333;
+  }
+}
