@@ -8,6 +8,9 @@ import {
   Eye,
   CarFront,
   X,
+  Headphones,
+  Printer,
+
 } from "lucide-react";
 
 import "./CustomerBookings.css";
@@ -34,12 +37,28 @@ function CustomerBookings({ bookings, onExploreCars }) {
       booking.bookingStatus
     )
   );
+  const SUPPORT_EMAIL = "";
 
   const getStatusClass = (status) => {
     if (status === "Active") return "booking-status-active";
     if (status === "Confirmed") return "booking-status-confirmed";
     if (status === "Pending") return "booking-status-pending";
     return "booking-status-reserved";
+  };
+  const getBookingProgress = (status) => {
+    const stages = ["Reserved", "Confirmed", "Active", "Completed"];
+    const progressMap = {
+      Pending: 0,
+      Reserved: 0,
+      Confirmed: 1,
+      Active: 2,
+      Completed: 3,
+    };
+
+    return {
+      stages,
+      currentStep: progressMap[status] ?? 0,
+    };
   };
 
   return (
@@ -139,7 +158,7 @@ function CustomerBookings({ bookings, onExploreCars }) {
                       {booking.homeDelivery
                         ? "Home Delivery"
                         : booking.pickupLocation ||
-                          "DriveEase Main Office"}
+                        "DriveEase Main Office"}
                     </span>
                   </div>
 
@@ -188,14 +207,94 @@ function CustomerBookings({ bookings, onExploreCars }) {
             </div>
 
             <div className="booking-modal-body">
-              <h4>
-                {selectedBooking.vehicle?.name ||
-                  selectedBooking.vehicleName}
-              </h4>
+              <div className="booking-progress">
+                <h4>Booking Progress</h4>
 
-              <p>
-                Vehicle Colour: {selectedBooking.color || "Not specified"}
-              </p>
+                {(() => {
+                  const { stages, currentStep } = getBookingProgress(
+                    selectedBooking.bookingStatus
+                  );
+
+                  return (
+                    <div className="booking-progress-steps">
+                      {stages.map((stage, index) => (
+                        <div
+                          className={`booking-progress-step ${index <= currentStep ? "completed" : ""
+                            }`}
+                          key={stage}
+                        >
+                          <div className="booking-progress-marker">
+                            {index < currentStep ? "✓" : index + 1}
+                          </div>
+
+                          <span>{stage}</span>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })()}
+              </div>
+              <div className="booking-vehicle-overview">
+                <div className="booking-vehicle-image">
+                  {selectedBooking.vehicle?.image ? (
+                    <img
+                      src={selectedBooking.vehicle.image}
+                      alt={selectedBooking.vehicle.name}
+                    />
+                  ) : (
+                    <CarFront size={42} />
+                  )}
+                </div>
+
+                <div className="booking-vehicle-info">
+                  <h4>
+                    {selectedBooking.vehicle?.name ||
+                      selectedBooking.vehicleName ||
+                      "Reserved Vehicle"}
+                  </h4>
+
+                  <p>
+                    {selectedBooking.vehicle?.brand || "DriveEase"} ·{" "}
+                    {selectedBooking.vehicle?.category || "Vehicle"}
+                  </p>
+
+                  <p>
+                    Colour: {selectedBooking.color || "Not specified"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="booking-specifications">
+                <div>
+                  <span>Transmission</span>
+                  <strong>
+                    {selectedBooking.vehicle?.transmission || "N/A"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Seats</span>
+                  <strong>
+                    {selectedBooking.vehicle?.seats
+                      ? `${selectedBooking.vehicle.seats} Seats`
+                      : "N/A"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Fuel Type</span>
+                  <strong>
+                    {selectedBooking.vehicle?.fuel || "N/A"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Category</span>
+                  <strong>
+                    {selectedBooking.vehicle?.category || "N/A"}
+                  </strong>
+                </div>
+              </div>
 
               <div className="booking-detail-row">
                 <span>Pickup Date</span>
@@ -257,6 +356,32 @@ function CustomerBookings({ bookings, onExploreCars }) {
               <div className="booking-detail-total">
                 <span>Total Amount</span>
                 <strong>{formatPrice(selectedBooking.totalAmount)}</strong>
+              </div>
+              <div className="booking-actions">
+                <button
+                  type="button"
+                  className="booking-print-button"
+                  onClick={() => window.print()}
+                >
+                  <Printer size={17} />
+                  Print Receipt
+                </button>
+
+                <button
+                  type="button"
+                  className="booking-support-button"
+                  onClick={() => {
+                    if (SUPPORT_EMAIL) {
+                      window.location.href =
+                        `mailto:${SUPPORT_EMAIL}?subject=Booking Support - ${selectedBooking.bookingId}`;
+                    } else {
+                      alert("Please contact the DriveEase team for assistance.");
+                    }
+                  }}
+                >
+                  <Headphones size={17} />
+                  Contact Support
+                </button>
               </div>
             </div>
           </div>

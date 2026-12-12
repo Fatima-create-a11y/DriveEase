@@ -6,8 +6,7 @@ import { getAllBookings } from "../../services/bookingService";
 import { vehicles } from "../../data/vehicles";
 
 import CustomerSidebar from "../../components/customer/CustomerSidebar";
-import { logoutUser } from "../../services/authServices";
-
+import { logoutUser } from "../../services/authService";
 import "./CustomerDashboard.css";
 import "./CustomerOverview.css";
 import "./CustomerBookings.css";
@@ -33,11 +32,15 @@ function CustomerDashboard() {
     );
 
     const customerName = currentUser?.name || "Customer";
-    const customerBookings = getAllBookings().filter(
-        (booking) =>
-            booking.customerEmail?.toLowerCase() ===
-            currentUser?.email?.toLowerCase()
-    );
+
+    const customerEmail = currentUser?.email?.trim().toLowerCase();
+
+    const customerBookings = customerEmail
+        ? getAllBookings().filter(
+            (booking) =>
+                booking.customerEmail?.trim().toLowerCase() === customerEmail
+        )
+        : [];
 
     const bookingsWithVehicles = customerBookings.map((booking) => {
         const vehicle = vehicles.find(
