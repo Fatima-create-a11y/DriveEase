@@ -1,12 +1,14 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bell, Search } from "lucide-react";
 
 import { getAllBookings } from "../../services/bookingService";
 import { vehicles } from "../../data/vehicles";
+import useAuth from "../../hooks/useAuth";
 
 import CustomerSidebar from "../../components/customer/CustomerSidebar";
-import { logoutUser } from "../../services/authService";
+
 import "./CustomerDashboard.css";
 import "./CustomerOverview.css";
 import "./CustomerBookings.css";
@@ -20,161 +22,197 @@ import CustomerBookings from "./CustomerBookings";
 import CustomerRentalHistory from "./CustomerRentalHistory";
 import CustomerReviews from "./CustomerReviews";
 import CustomerProfile from "./CustomerProfile";
-import CustomerExploreCars from "./CustomerExploreCars";
+
+import VehicleCatalogue from "../vehicles/VehicleCatalogue";
+import VehicleDetails from "../vehicles/VehicleDetails";
+
+import "../vehicles/VehicleCatalogue.css";
+import "../vehicles/VehicleDetails.css";
 
 function CustomerDashboard() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const [activeSection, setActiveSection] = useState("overview");
+  const { user, logout } = useAuth();
 
-    const currentUser = JSON.parse(
-        localStorage.getItem("driveeaseDemoUser") || "null"
+  const [activeSection, setActiveSection] = useState("overview");
+  const [selectedVehicleId, setSelectedVehicleId] = useState(null);
+
+  // Always use the authenticated customer from AuthContext.
+  const customerName = user?.name || "Customer";
+  const customerEmail = user?.email?.trim().toLowerCase();
+
+  // Only retrieve bookings belonging to this customer.
+  const customerBookings = customerEmail
+    ? getAllBookings().filter(
+        (booking) =>
+          booking.customerEmail?.trim().toLowerCase() === customerEmail
+      )
+    : [];
+
+  const bookingsWithVehicles = customerBookings.map((booking) => {
+    const vehicle = vehicles.find(
+      (item) => item.id === Number(booking.vehicleId)
     );
 
-    const customerName = currentUser?.name || "Customer";
-
-    const customerEmail = currentUser?.email?.trim().toLowerCase();
-
-    const customerBookings = customerEmail
-        ? getAllBookings().filter(
-            (booking) =>
-                booking.customerEmail?.trim().toLowerCase() === customerEmail
-        )
-        : [];
-
-    const bookingsWithVehicles = customerBookings.map((booking) => {
-        const vehicle = vehicles.find(
-            (item) => item.id === Number(booking.vehicleId)
-        );
-
-        return {
-            ...booking,
-            vehicle,
-        };
-    });
-    const totalTrips = customerBookings.length;
-
-    const totalRentalDays = customerBookings.reduce(
-        (total, booking) => total + Number(booking.rentalDays || 0),
-        0
-    );
-
-    const activeBookings = customerBookings.filter((booking) =>
-        ["Pending", "Reserved", "Confirmed", "Active"].includes(
-            booking.bookingStatus
-        )
-    );
-
-    const upcomingTrip = [...activeBookings].sort(
-        (a, b) => new Date(a.pickupDate) - new Date(b.pickupDate)
-    )[0];
-    const upcomingTripWithVehicle = bookingsWithVehicles.find(
-        (booking) => booking.bookingId === upcomingTrip?.bookingId
-    );
-
-    const handleLogout = () => {
-        logoutUser();
-        navigate("/login");
+    return {
+      ...booking,
+      vehicle,
     };
+  });
 
-    const sectionTitles = {
-        overview: "Dashboard Overview",
-        explore: "Explore Cars",
-        bookings: "My Bookings",
-        history: "Rental History",
-        reviews: "My Reviews",
-        profile: "My Profile",
-    };
+  const totalTrips = customerBookings.length;
 
-    return (
-        <div className="customer-dashboard">
-            <CustomerSidebar
-                activeSection={activeSection}
-                onNavigate={setActiveSection}
-                onLogout={handleLogout}
+  const totalRentalDays = customerBookings.reduce(
+    (total, booking) => total + Number(booking.rentalDays || 0),
+    0
+  );
+
+  const activeBookings = customerBookings.filter((booking) =>
+    ["Pending", "Reserved", "Confirmed", "Active"].includes(
+      booking.bookingStatus
+    )
+  );
+
+  const upcomingTrip = [...activeBookings].sort(
+    (a, b) => new Date(a.pickupDate) - new Date(b.pickupDate)
+  )[0];
+
+  const upcomingTripWithVehicle = bookingsWithVehicles.find(
+    (booking) => booking.bookingId === upcomingTrip?.bookingId
+  );
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
+
+  const sectionTitles = {
+    overview: "Dashboard Overview",
+    explore: selectedVehicleId ? "Vehicle Details" : "Explore Cars",
+    bookings: "My Bookings",
+    history: "Rental History",
+    reviews: "My Reviews",
+    profile: "My Profile",
+  };
+
+  return (
+    <div className="customer-dashboard">
+      <CustomerSidebar
+        activeSection={activeSection}
+        onNavigate={(section) => {
+          setActiveSection(section);
+
+          if (section !== "explore") {
+            setSelectedVehicleId(null);
+          }
+        }}
+        onLogout={handleLogout}
+      />
+
+      <main className="customer-dashboard-main">
+        <header className="customer-dashboard-header">
+          <div>
+            <p className="customer-header-eyebrow">
+              DRIVE EASE / CUSTOMER PORTAL
+            </p>
+
+            <h1>{sectionTitles[activeSection]}</h1>
+          </div>
+
+          <div className="customer-header-actions">
+            <button
+              type="button"
+              className="customer-header-icon"
+              aria-label="Search"
+            >
+              <Search size={19} />
+            </button>
+
+            <button
+              type="button"
+              className="customer-header-icon"
+              aria-label="Notifications"
+            >
+              <Bell size={19} />
+              <span className="notification-dot" />
+            </button>
+
+            <div className="customer-header-avatar">
+              {customerName.charAt(0).toUpperCase()}
+            </div>
+          </div>
+        </header>
+
+        <section className="customer-dashboard-content">
+          {activeSection === "overview" && (
+            <CustomerOverview
+              customerName={customerName}
+              totalTrips={totalTrips}
+              totalRentalDays={totalRentalDays}
+              activeBookings={activeBookings}
+              upcomingTrip={upcomingTripWithVehicle}
+              onViewBookings={() => setActiveSection("bookings")}
             />
+          )}
 
-            <main className="customer-dashboard-main">
-                <header className="customer-dashboard-header">
-                    <div>
-                        <p className="customer-header-eyebrow">
-                            DRIVE EASE / CUSTOMER PORTAL
-                        </p>
-                        <h1>{sectionTitles[activeSection]}</h1>
-                    </div>
+          {activeSection === "bookings" && (
+            <CustomerBookings
+              bookings={bookingsWithVehicles}
+              onExploreCars={() => setActiveSection("explore")}
+            />
+          )}
 
-                    <div className="customer-header-actions">
-                        <button
-                            type="button"
-                            className="customer-header-icon"
-                            aria-label="Search"
-                        >
-                            <Search size={19} />
-                        </button>
+          {activeSection === "history" && (
+            <CustomerRentalHistory
+              bookings={bookingsWithVehicles}
+              onExploreCars={() => setActiveSection("explore")}
+            />
+          )}
 
-                        <button
-                            type="button"
-                            className="customer-header-icon"
-                            aria-label="Notifications"
-                        >
-                            <Bell size={19} />
-                            <span className="notification-dot" />
-                        </button>
+          {activeSection === "reviews" && (
+            <CustomerReviews bookings={bookingsWithVehicles} />
+          )}
 
-                        <div className="customer-header-avatar">
-                            {customerName.charAt(0).toUpperCase()}
-                        </div>
-                    </div>
-                </header>
+          {activeSection === "profile" && (
+            <CustomerProfile />
+          )}
 
-                <section className="customer-dashboard-content">
-                    {activeSection === "overview" && (
-                        <CustomerOverview
-                            customerName={customerName}
-                            totalTrips={totalTrips}
-                            totalRentalDays={totalRentalDays}
-                            activeBookings={activeBookings}
-                            upcomingTrip={upcomingTripWithVehicle}
-                            onViewBookings={() => setActiveSection("bookings")}
-                        />
-                    )}
+          {activeSection === "explore" && (
+            selectedVehicleId ? (
+              <VehicleDetails
+                embedded
+                vehicleId={selectedVehicleId}
+                onBack={() => setSelectedVehicleId(null)}
+              />
+            ) : (
+              <VehicleCatalogue
+                embedded
+                onSelectVehicle={(id) => setSelectedVehicleId(id)}
+              />
+            )
+          )}
 
-                    {activeSection === "bookings" && (
-                        <CustomerBookings
-                            bookings={bookingsWithVehicles}
-                            onExploreCars={() => setActiveSection("explore")}
-                        />
-                    )}
-                    {activeSection === "history" && (
-                        <CustomerRentalHistory
-                            bookings={bookingsWithVehicles}
-                            onExploreCars={() => setActiveSection("explore")}
-                        />
-                    )}
-                    {activeSection === "reviews" && (
-                        <CustomerReviews bookings={bookingsWithVehicles} />
-                    )}
-                    {activeSection === "profile" && (
-                        <CustomerProfile />
-                    )}
-                    {activeSection === "explore" && (
-                        <CustomerExploreCars />
-                    )}
+          {![
+            "overview",
+            "explore",
+            "bookings",
+            "history",
+            "reviews",
+            "profile",
+          ].includes(activeSection) && (
+            <div className="customer-section-placeholder">
+              <h3>{sectionTitles[activeSection]}</h3>
 
-
-                    {!["overview", "explore", "bookings", "history", "reviews", "profile"].includes(activeSection) && (
-                        <div className="customer-section-placeholder">
-                            <h3>{sectionTitles[activeSection]}</h3>
-                            <p>
-                                This section is being prepared. Your dashboard features
-                                will appear here.
-                            </p>
-                        </div>
-                    )}
-                </section>
-            </main>
-        </div>
-    );
+              <p>
+                This section is being prepared. Your dashboard features
+                will appear here.
+              </p>
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
 }
 
 export default CustomerDashboard;

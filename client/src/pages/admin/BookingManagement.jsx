@@ -7,6 +7,8 @@ import {
   DollarSign,
   Clock3,
   Eye,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 import AdminSidebar from "../../components/admin/AdminSidebar";
@@ -19,47 +21,42 @@ function BookingManagement() {
   const [bookings, setBookings] = useState([]);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
+  const [timelineOffset, setTimelineOffset] = useState(0);
 
   useEffect(() => {
     setBookings(getAllBookings());
   }, []);
 
-  // Update booking status and save it in localStorage
   const updateStatus = (bookingId, newStatus) => {
     const updatedBookings = bookings.map((booking) =>
       booking.bookingId === bookingId
         ? { ...booking, bookingStatus: newStatus }
-        : booking,
+        : booking
     );
 
     setBookings(updatedBookings);
     saveBookings(updatedBookings);
   };
 
-  // Summary calculations
   const totalBookings = bookings.length;
 
   const activeBookings = bookings.filter(
-    (booking) => booking.bookingStatus === "Active",
+    (booking) => booking.bookingStatus === "Active"
   ).length;
 
   const totalRevenue = bookings.reduce((total, booking) => {
     const payment = String(booking.paymentStatus || "").toLowerCase();
 
-    if (payment.includes("paid")) {
-      return total + Number(booking.totalAmount || 0);
-    }
-
-    return total;
+    return payment.includes("paid")
+      ? total + Number(booking.totalAmount || 0)
+      : total;
   }, 0);
 
   const pendingPayments = bookings.filter((booking) => {
     const payment = String(booking.paymentStatus || "").toLowerCase();
-
     return payment.includes("pending") || payment.includes("unpaid");
   }).length;
 
-  // Search and status filtering
   const filteredBookings = bookings.filter((booking) => {
     const searchValue = search.toLowerCase();
 
@@ -68,74 +65,93 @@ function BookingManagement() {
       booking.customerName?.toLowerCase().includes(searchValue) ||
       booking.vehicleName?.toLowerCase().includes(searchValue);
 
-    const matchesFilter = filter === "All" || booking.bookingStatus === filter;
+    const matchesFilter =
+      filter === "All" || booking.bookingStatus === filter;
 
     return matchesSearch && matchesFilter;
   });
 
-  // Rental timeline dates
+  // Build a seven-day timeline covering every booking.
   const timelineDates = useMemo(() => {
-    const validDates = bookings
-      .map((booking) => new Date(booking.pickupDate + "T00:00:00"))
-      .filter((date) => !Number.isNaN(date.getTime()));
+    const validDates = bookings.flatMap((booking) =>
+      [booking.pickupDate, booking.returnDate]
+        .filter(Boolean)
+        .map((value) => new Date(value + "T00:00:00"))
+        .filter((date) => !Number.isNaN(date.getTime()))
+    );
 
-    const startDate = validDates.length
-      ? new Date(Math.min(...validDates.map((date) => date.getTime())))
-      : new Date();
+    if (!validDates.length) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return Array.from({ length: 7 }, (_, index) => {
+        const date = new Date(today);
+        date.setDate(today.getDate() + index);
+        return date;
+      });
+    }
+
+    const earliest = new Date(
+      Math.min(...validDates.map((date) => date.getTime()))
+    );
+
+    earliest.setDate(earliest.getDate() + timelineOffset * 7);
 
     return Array.from({ length: 7 }, (_, index) => {
-      const date = new Date(startDate);
-      date.setDate(date.getDate() + index);
+      const date = new Date(earliest);
+      date.setDate(earliest.getDate() + index);
       return date;
     });
-  }, [bookings]);
+  }, [bookings, timelineOffset]);
 
   const getTimelinePosition = (booking) => {
+    if (!booking.pickupDate || !booking.returnDate) return null;
+
     const pickup = new Date(booking.pickupDate + "T00:00:00");
     const returnDate = new Date(booking.returnDate + "T00:00:00");
     const timelineStart = timelineDates[0];
 
-    if (Number.isNaN(pickup.getTime()) || Number.isNaN(returnDate.getTime())) {
+    if (
+      Number.isNaN(pickup.getTime()) ||
+      Number.isNaN(returnDate.getTime()) ||
+      returnDate < pickup
+    ) {
       return null;
     }
 
-    const millisecondsPerDay = 24 * 60 * 60 * 1000;
+    const day = 24 * 60 * 60 * 1000;
 
     const startIndex = Math.floor(
-      (pickup - timelineStart) / millisecondsPerDay,
+      (pickup.getTime() - timelineStart.getTime()) / day
     );
 
-    const endIndex = Math.ceil(
-      (returnDate - timelineStart) / millisecondsPerDay,
-    );
+    // Add one day so the return date is included.
+    const endIndex = Math.floor(
+      (returnDate.getTime() - timelineStart.getTime()) / day
+    ) + 1;
 
     const visibleStart = Math.max(0, startIndex);
-    const visibleEnd = Math.min(7, Math.max(visibleStart + 1, endIndex));
+    const visibleEnd = Math.min(7, endIndex);
 
-    if (visibleStart >= 7 || endIndex <= 0) {
-      return null;
-    }
+    if (visibleStart >= visibleEnd) return null;
 
     return {
       gridColumn: `${visibleStart + 2} / ${visibleEnd + 2}`,
     };
   };
 
-  // Format date for display
   const formatDate = (date) => {
     if (!date) return "N/A";
 
-    const parsedDate = new Date(date + "T00:00:00");
+    const parsed = new Date(date + "T00:00:00");
 
-    if (Number.isNaN(parsedDate.getTime())) return date;
+    if (Number.isNaN(parsed.getTime())) return date;
 
-    return parsedDate.toLocaleDateString("en-US", {
+    return parsed.toLocaleDateString("en-US", {
       month: "short",
       day: "numeric",
     });
   };
 
-  // Export actual booking records to CSV
   const exportBookings = () => {
     const headings = [
       "Booking ID",
@@ -165,7 +181,7 @@ function BookingManagement() {
       .map((row) =>
         row
           .map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`)
-          .join(","),
+          .join(",")
       )
       .join("\n");
 
@@ -183,7 +199,13 @@ function BookingManagement() {
     URL.revokeObjectURL(url);
   };
 
-  const filterOptions = ["All", "Active", "Reserved", "Completed", "Cancelled"];
+  const filterOptions = [
+    "All",
+    "Active",
+    "Reserved",
+    "Completed",
+    "Cancelled",
+  ];
 
   return (
     <div className="admin-layout">
@@ -193,7 +215,6 @@ function BookingManagement() {
         <AdminNavbar />
 
         <div className="booking-management">
-          {/* Page heading */}
           <div className="booking-page-heading">
             <div>
               <h1>Booking Management</h1>
@@ -206,13 +227,9 @@ function BookingManagement() {
             </button>
           </div>
 
-          {/* Summary cards */}
           <section className="booking-summary">
             <div className="summary-card summary-total">
-              <div className="summary-icon">
-                <CalendarDays size={28} />
-              </div>
-
+              <div className="summary-icon"><CalendarDays size={28} /></div>
               <div className="summary-content">
                 <span>Total Bookings</span>
                 <strong>{totalBookings}</strong>
@@ -221,10 +238,7 @@ function BookingManagement() {
             </div>
 
             <div className="summary-card summary-active">
-              <div className="summary-icon">
-                <CarFront size={28} />
-              </div>
-
+              <div className="summary-icon"><CarFront size={28} /></div>
               <div className="summary-content">
                 <span>Active Rentals</span>
                 <strong>{activeBookings}</strong>
@@ -233,10 +247,7 @@ function BookingManagement() {
             </div>
 
             <div className="summary-card summary-revenue">
-              <div className="summary-icon">
-                <DollarSign size={28} />
-              </div>
-
+              <div className="summary-icon"><DollarSign size={28} /></div>
               <div className="summary-content">
                 <span>Total Revenue</span>
                 <strong>PKR {totalRevenue.toLocaleString("en-PK")}</strong>
@@ -245,10 +256,7 @@ function BookingManagement() {
             </div>
 
             <div className="summary-card summary-pending">
-              <div className="summary-icon">
-                <Clock3 size={28} />
-              </div>
-
+              <div className="summary-icon"><Clock3 size={28} /></div>
               <div className="summary-content">
                 <span>Pending Payments</span>
                 <strong>{pendingPayments}</strong>
@@ -257,33 +265,55 @@ function BookingManagement() {
             </div>
           </section>
 
-          {/* Rental Timeline */}
           <section className="rental-timeline-section">
             <div className="section-heading">
               <div>
-                <h2>
-                  <CalendarDays size={21} />
-                  Rental Timeline
-                </h2>
-                <p>View vehicle rental schedules.</p>
+                <h2><CalendarDays size={21} /> Rental Timeline</h2>
+                <p>View every customer's vehicle rental schedule.</p>
               </div>
 
               <div className="timeline-legend">
-                <span>
-                  <i className="legend-active"></i> Active
-                </span>
-                <span>
-                  <i className="legend-completed"></i> Completed
-                </span>
-                <span>
-                  <i className="legend-reserved"></i> Reserved
-                </span>
+                <span><i className="legend-active"></i> Active</span>
+                <span><i className="legend-completed"></i> Completed</span>
+                <span><i className="legend-reserved"></i> Reserved</span>
               </div>
+            </div>
+
+            <div className="timeline-navigation">
+              <button
+                type="button"
+                onClick={() => setTimelineOffset((value) => value - 1)}
+              >
+                <ChevronLeft size={17} />
+                Previous 7 days
+              </button>
+
+              <strong>
+                {formatDate(timelineDates[0].toISOString().slice(0, 10))}
+                {" — "}
+                {formatDate(timelineDates[6].toISOString().slice(0, 10))}
+              </strong>
+
+              <button
+                type="button"
+                onClick={() => setTimelineOffset((value) => value + 1)}
+              >
+                Next 7 days
+                <ChevronRight size={17} />
+              </button>
+
+              <button
+                type="button"
+                className="timeline-today-button"
+                onClick={() => setTimelineOffset(0)}
+              >
+                First week
+              </button>
             </div>
 
             <div className="timeline-scroll">
               <div className="timeline-grid">
-                <div className="timeline-vehicle-heading">Vehicle</div>
+                <div className="timeline-vehicle-heading">Vehicle / Customer</div>
 
                 {timelineDates.map((date, index) => (
                   <div className="timeline-date" key={index}>
@@ -305,18 +335,19 @@ function BookingManagement() {
                       key={booking.bookingId}
                     >
                       <div className="timeline-vehicle">
-                        {booking.vehicleName}
+                        <strong>{booking.vehicleName || "Vehicle"}</strong>
+                        <small>{booking.customerName || "Customer"}</small>
                       </div>
 
                       <div className="timeline-track">
                         <div
-                          className={`timeline-bar ${booking.bookingStatus?.toLowerCase()}`}
+                          className={`timeline-bar ${String(
+                            booking.bookingStatus || ""
+                          ).toLowerCase()}`}
                           style={position}
-                          title={`${booking.customerName}: ${formatDate(
-                            booking.pickupDate,
-                          )} - ${formatDate(booking.returnDate)}`}
+                          title={`${booking.customerName} — ${booking.vehicleName}: ${formatDate(booking.pickupDate)} to ${formatDate(booking.returnDate)}`}
                         >
-                          {booking.customerName}
+                          {booking.customerName || booking.bookingId}
                         </div>
                       </div>
                     </div>
@@ -332,14 +363,10 @@ function BookingManagement() {
             </div>
           </section>
 
-          {/* Booking Records */}
           <section className="booking-records-section">
             <div className="section-heading">
               <div>
-                <h2>
-                  <CalendarDays size={21} />
-                  Booking Records
-                </h2>
+                <h2><CalendarDays size={21} /> Booking Records</h2>
                 <p>View and manage all booking records.</p>
               </div>
 
@@ -348,11 +375,9 @@ function BookingManagement() {
               </span>
             </div>
 
-            {/* Search and filters */}
             <div className="booking-tools">
               <div className="booking-search">
                 <Search size={19} />
-
                 <input
                   type="text"
                   placeholder="Search booking, customer or vehicle..."
@@ -374,7 +399,6 @@ function BookingManagement() {
               </div>
             </div>
 
-            {/* Records table */}
             <div className="booking-table-wrapper">
               <table className="management-table">
                 <thead>
@@ -404,8 +428,7 @@ function BookingManagement() {
 
                       <td>
                         <strong>
-                          {formatDate(booking.pickupDate)} -{" "}
-                          {formatDate(booking.returnDate)}
+                          {formatDate(booking.pickupDate)} - {formatDate(booking.returnDate)}
                         </strong>
                         <small>{booking.rentalDays || "—"} days</small>
                       </td>
@@ -413,25 +436,22 @@ function BookingManagement() {
                       <td>
                         <span
                           className={`payment-status ${String(
-                            booking.paymentStatus || "",
-                          )
-                            .toLowerCase()
-                            .replace(/\s+/g, "-")}`}
+                            booking.paymentStatus || ""
+                          ).toLowerCase().replace(/\s+/g, "-")}`}
                         >
                           {booking.paymentStatus || "Unknown"}
                         </span>
                       </td>
 
                       <td className="booking-amount">
-                        PKR{" "}
-                        {Number(booking.totalAmount || 0).toLocaleString(
-                          "en-PK",
-                        )}
+                        PKR {Number(booking.totalAmount || 0).toLocaleString("en-PK")}
                       </td>
 
                       <td>
                         <span
-                          className={`management-status ${booking.bookingStatus?.toLowerCase()}`}
+                          className={`management-status ${String(
+                            booking.bookingStatus || ""
+                          ).toLowerCase()}`}
                         >
                           {booking.bookingStatus}
                         </span>
@@ -440,10 +460,9 @@ function BookingManagement() {
                       <td>
                         <div className="booking-action-cell">
                           <Eye size={16} />
-
                           <select
                             aria-label={`Update status for ${booking.bookingId}`}
-                            value={booking.bookingStatus}
+                            value={booking.bookingStatus || ""}
                             onChange={(e) =>
                               updateStatus(booking.bookingId, e.target.value)
                             }

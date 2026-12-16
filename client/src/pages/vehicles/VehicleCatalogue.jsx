@@ -5,7 +5,7 @@ import { getVehicles } from "../../services/vehicleInventoryService";
 import VehicleCard from "../../components/vehicles/VehicleCard";
 import "./VehicleCatalogue.css";
 
-function VehicleCatalogue() {
+function VehicleCatalogue({ embedded = false, onSelectVehicle }) {
   const [vehicles, setVehicles] = useState(() => getVehicles());
 
   useEffect(() => {
@@ -93,7 +93,7 @@ function VehicleCatalogue() {
 
   return (
     <main className="catalogue-page">
-      <VehicleNavbar />
+      {!embedded && <VehicleNavbar />}
       <section className="catalogue-hero">
         <div className="hero-content">
           <span className="hero-tag">OUR FLEET</span>
@@ -219,7 +219,11 @@ function VehicleCatalogue() {
           <div className="vehicle-grid">
             {filteredVehicles.length > 0 ? (
               filteredVehicles.map((vehicle) => (
-                <VehicleCard key={vehicle.id} vehicle={vehicle} />
+                <VehicleCard
+                  key={vehicle.id}
+                  vehicle={vehicle}
+                  onViewDetails={embedded ? onSelectVehicle : undefined}
+                />
               ))
             ) : (
               <p className="no-results">

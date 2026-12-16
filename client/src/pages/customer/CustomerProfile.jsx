@@ -10,14 +10,19 @@ import {
   Edit3,
 } from "lucide-react";
 
+import useAuth from "../../hooks/useAuth";
 import "./CustomerProfile.css";
 
-const PROFILE_STORAGE_KEY = "driveease_customer_profile";
-
 function CustomerProfile() {
-  const currentUser = JSON.parse(
-    localStorage.getItem("driveeaseDemoUser") || "null"
+  const { user } = useAuth();
+
+  const currentUser = user || JSON.parse(
+    localStorage.getItem("driveEaseDemoUser") || "null"
   );
+
+  const PROFILE_STORAGE_KEY = currentUser?.email
+    ? `driveease_customer_profile_${currentUser.email.toLowerCase()}`
+    : "driveease_customer_profile_guest";
 
   const [profile, setProfile] = useState(() => {
     try {
@@ -28,7 +33,7 @@ function CustomerProfile() {
       return {
         name: savedProfile.name || currentUser?.name || "",
         email: currentUser?.email || "",
-        phone: savedProfile.phone || "",
+        phone: savedProfile.phone || currentUser?.phone || "",
         address: savedProfile.address || "",
         avatar: savedProfile.avatar || "",
       };
@@ -36,7 +41,7 @@ function CustomerProfile() {
       return {
         name: currentUser?.name || "",
         email: currentUser?.email || "",
-        phone: "",
+        phone: currentUser?.phone || "",
         address: "",
         avatar: "",
       };
@@ -109,6 +114,23 @@ function CustomerProfile() {
 
     setIsEditing(false);
     setMessage("Profile updated successfully!");
+  };
+
+  const handleCancel = () => {
+    const savedProfile = JSON.parse(
+      localStorage.getItem(PROFILE_STORAGE_KEY) || "{}"
+    );
+
+    setProfile({
+      name: savedProfile.name || currentUser?.name || "",
+      email: currentUser?.email || "",
+      phone: savedProfile.phone || currentUser?.phone || "",
+      address: savedProfile.address || "",
+      avatar: savedProfile.avatar || "",
+    });
+
+    setIsEditing(false);
+    setMessage("");
   };
 
   return (
@@ -246,9 +268,7 @@ function CustomerProfile() {
               <button
                 type="button"
                 className="profile-cancel-button"
-                onClick={() => {
-                  window.location.reload();
-                }}
+                onClick={handleCancel}
               >
                 Cancel
               </button>

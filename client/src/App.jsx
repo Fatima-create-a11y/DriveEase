@@ -1,6 +1,7 @@
 
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/layout/Navbar';
+
 import {
   BrowserRouter,
   Routes,
@@ -18,6 +19,8 @@ import ContactSection from './components/home/ContactSection';
 import Footer from './components/layout/Footer';
 
 import BookingPage from './pages/customer/BookingPage';
+import CustomerDashboard from './pages/customer/CustomerDashboard';
+
 import VehicleCatalogue from './pages/vehicles/VehicleCatalogue';
 import VehicleDetails from './pages/vehicles/VehicleDetails';
 
@@ -29,8 +32,10 @@ import VehicleInventory from './pages/admin/VehicleInventory';
 import Customers from './pages/admin/Customers';
 import Messages from './pages/admin/Messages';
 import Operations from './pages/admin/Operations';
+import BookingManagement from './pages/admin/BookingManagement';
+import ReportsAnalytics from './pages/admin/ReportsAnalytics';
 
-import { getCurrentUser } from './services/authService';
+import ProtectedRoute from './components/auth/ProtectedRoute';
 
 function Home() {
   return (
@@ -117,33 +122,11 @@ function AuthPage({ mode }) {
   );
 }
 
-function ProtectedBookingRoute() {
-  const location = useLocation();
-  const currentUser = getCurrentUser();
-
-  if (!currentUser) {
-    return (
-      <Navigate
-        to="/login"
-        replace
-        state={{
-          from: location.pathname + location.search,
-        }}
-      />
-    );
-  }
-
-  if (currentUser.role === 'admin') {
-    return <Navigate to="/admin" replace />;
-  }
-
-  return <BookingPage />;
-}
-
 function AppContent() {
   const location = useLocation();
 
   const isAdminPage = location.pathname.startsWith('/admin');
+  const isCustomerPage = location.pathname.startsWith('/customer');
   const isBookingPage = location.pathname === '/booking';
 
   const isVehiclePage =
@@ -151,31 +134,51 @@ function AppContent() {
     location.pathname === '/vehicles' ||
     location.pathname.startsWith('/vehicles/');
 
-  const hideNavbar = isAdminPage || isBookingPage || isVehiclePage;
+  const hideNavbar =
+    isAdminPage ||
+    isCustomerPage ||
+    isBookingPage ||
+    isVehiclePage;
 
   return (
     <>
       {!hideNavbar && <Navbar />}
 
       <Routes>
-        {/* Customer pages */}
+        {/* Public pages */}
         <Route path="/" element={<Home />} />
-        <Route path="/booking" element={<ProtectedBookingRoute />} />
+
+        <Route path="/login" element={<AuthPage mode="login" />} />
+        <Route path="/register" element={<AuthPage mode="register" />} />
 
         <Route path="/cars" element={<VehicleCatalogue />} />
         <Route path="/vehicles" element={<VehicleCatalogue />} />
         <Route path="/vehicles/:id" element={<VehicleDetails />} />
 
-        <Route path="/login" element={<AuthPage mode="login" />} />
-        <Route path="/register" element={<AuthPage mode="register" />} />
+        {/* Customer protected pages */}
+        <Route element={<ProtectedRoute allowedRoles={['customer']} />}>
+          <Route path="/customer" element={<CustomerDashboard />} />
+          <Route path="/booking" element={<BookingPage />} />
+        </Route>
 
-        {/* Admin pages */}
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/admin/inventory" element={<VehicleInventory />} />
-        <Route path="/admin/customers" element={<Customers />} />
-        <Route path="/admin/messages" element={<Messages />} />
-        <Route path="/admin/operations" element={<Operations />} />
+        {/* Admin protected pages */}
+        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/inventory" element={<VehicleInventory />} />
+          <Route path="/admin/customers" element={<Customers />} />
+          <Route path="/admin/bookings" element={<BookingManagement />} />
+          <Route path="/admin/messages" element={<Messages />} />
+          <Route path="/admin/operations" element={<Operations />} />
+          <Route path="/admin/reports" element={<ReportsAnalytics />} />
 
+          {/* Redirect the old duplicate vehicle manager */}
+          <Route
+            path="/admin/vehicles"
+            element={<Navigate to="/admin/inventory" replace />}
+          />
+        </Route>
+
+        {/* Unknown routes */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

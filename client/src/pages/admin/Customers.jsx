@@ -1,4 +1,4 @@
-
+import { getAllBookings } from "../../services/bookingService";
 import { useMemo, useState } from "react";
 import {
   Search,
@@ -116,8 +116,100 @@ const initialCustomers = [
 const formatPrice = (amount) =>
   `PKR ${Number(amount).toLocaleString("en-PK")}`;
 
+
+const formatCustomerDate = (date) => {
+  if (!date) return "Date unavailable";
+
+  const parsed = new Date(date + "T00:00:00");
+
+  if (Number.isNaN(parsed.getTime())) return date;
+
+  return parsed.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+// Load registered accounts and their actual booking records.
+const getCustomerRecords = () => {
+  let registeredUsers = [];
+
+  try {
+    registeredUsers = JSON.parse(
+      localStorage.getItem("driveeaseDemoUsers") || "[]"
+    );
+  } catch (error) {
+    console.error("Could not read registered customers:", error);
+  }
+
+  const allBookings = getAllBookings();
+
+  const registeredCustomers = registeredUsers
+    .filter((user) => user.role !== "admin")
+    .map((user, index) => {
+      const customerBookings = allBookings.filter(
+        (booking) =>
+          booking.customerEmail?.toLowerCase() ===
+          user.email?.toLowerCase()
+      );
+
+      const paidBookings = customerBookings.filter(
+        (booking) =>
+          String(booking.paymentStatus).toLowerCase() === "paid"
+      );
+
+      const totalSpent = paidBookings.reduce(
+        (total, booking) =>
+          total + Number(booking.totalAmount || 0),
+        0
+      );
+
+      return {
+        id: `registered-${user.email}`,
+        name: user.name || "Unnamed Customer",
+        email: user.email,
+        phone: user.phone || "Not provided",
+        location: user.location || "Not provided",
+        bookings: customerBookings.length,
+        spent: totalSpent,
+        status: user.status || "Active",
+        joined: user.createdAt
+          ? formatCustomerDate(user.createdAt)
+          : "Registered Customer",
+
+        bookingHistory: customerBookings.map((booking) => ({
+          car: booking.vehicleName || "Unknown Vehicle",
+          date: formatCustomerDate(booking.pickupDate),
+          days: booking.rentalDays || 0,
+          amount: Number(booking.totalAmount || 0),
+          status: booking.bookingStatus || "Unknown",
+        })),
+
+        paymentHistory: customerBookings.map((booking) => ({
+          method: booking.paymentMethod || "Unknown",
+          date: formatCustomerDate(booking.createdAt),
+          amount: Number(booking.totalAmount || 0),
+          status: booking.paymentStatus || "Unknown",
+        })),
+      };
+    });
+
+  // Keep existing sample customers for demonstration.
+  const registeredEmails = new Set(
+    registeredCustomers.map((customer) => customer.email.toLowerCase())
+  );
+
+  const sampleOnly = initialCustomers.filter(
+    (customer) =>
+      !registeredEmails.has(customer.email.toLowerCase())
+  );
+
+  return [...sampleOnly, ...registeredCustomers];
+};
+
 function Customers() {
-  const [customers, setCustomers] = useState(initialCustomers);
+  const [customers, setCustomers] = useState(getCustomerRecords);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [selectedCustomer, setSelectedCustomer] = useState(null);
@@ -164,14 +256,45 @@ function Customers() {
   };
 
   const handleSave = () => {
+    const updatedCustomer = {
+      ...selectedCustomer,
+      ...editForm,
+    };
+
+    // Update the registered account in localStorage.
+    if (String(selectedCustomer.id).startsWith("registered-")) {
+      const users = JSON.parse(
+        localStorage.getItem("driveeaseDemoUsers") || "[]"
+      );
+
+      const updatedUsers = users.map((user) =>
+        user.email.toLowerCase() === selectedCustomer.email.toLowerCase()
+          ? {
+              ...user,
+              name: editForm.name,
+              email: editForm.email.trim().toLowerCase(),
+              phone: editForm.phone,
+              location: editForm.location,
+              status: editForm.status,
+            }
+          : user
+      );
+
+      localStorage.setItem(
+        "driveeaseDemoUsers",
+        JSON.stringify(updatedUsers)
+      );
+    }
+
     setCustomers((previous) =>
       previous.map((customer) =>
         customer.id === selectedCustomer.id
-          ? { ...customer, ...editForm }
+          ? updatedCustomer
           : customer
       )
     );
-    setSelectedCustomer({ ...selectedCustomer, ...editForm });
+
+    setSelectedCustomer(updatedCustomer);
     setIsEditing(false);
   };
 
