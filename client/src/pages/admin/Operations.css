@@ -576,3 +576,223 @@
     font-size: 9px;
   }
 }
+
+
+/* Fleet maintenance section */
+
+.operations-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  color: #dceaff;
+  background: rgba(30, 144, 255, 0.12);
+  border: 1px solid rgba(30, 144, 255, 0.35);
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.operations-refresh-button:hover {
+  background: rgba(30, 144, 255, 0.22);
+  border-color: #1e90ff;
+}
+
+.operations-fleet-description {
+  margin: 12px 0 20px;
+  color: #9aa7bd;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fleet-operations-table {
+  min-width: 1000px;
+}
+
+.fleet-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(154, 167, 189, 0.12);
+  color: #cbd5e1;
+}
+
+.fleet-status-pill.available {
+  color: #65d6a3;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.fleet-status-pill.reserved {
+  color: #f4c66a;
+  background: rgba(234, 179, 8, 0.12);
+}
+
+.fleet-status-pill.rented {
+  color: #8fc4ff;
+  background: rgba(30, 144, 255, 0.13);
+}
+
+.fleet-status-pill.maintenance {
+  color: #ff9b83;
+  background: rgba(249, 115, 22, 0.13);
+}
+
+.fleet-colour-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 150px;
+}
+
+.fleet-colour-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #dce5f2;
+  font-size: 12px;
+}
+
+.fleet-colour-status {
+  padding: 4px 7px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(154, 167, 189, 0.12);
+  color: #cbd5e1;
+}
+
+.fleet-colour-status.available {
+  color: #65d6a3;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.fleet-colour-status.reserved {
+  color: #f4c66a;
+  background: rgba(234, 179, 8, 0.12);
+}
+
+.fleet-colour-status.maintenance {
+  color: #ff9b83;
+  background: rgba(249, 115, 22, 0.13);
+}
+
+.fleet-no-colours {
+  color: #9aa7bd;
+  font-size: 12px;
+}
+
+.fleet-maintenance-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 190px;
+}
+
+.fleet-maintenance-controls select {
+  width: 100%;
+  padding: 9px 10px;
+  color: #e5edf8;
+  background: #101d30;
+  border: 1px solid #30415a;
+  border-radius: 8px;
+  outline: none;
+  font-size: 12px;
+}
+
+.fleet-maintenance-controls select:focus {
+  border-color: #1e90ff;
+}
+
+.fleet-maintenance-controls select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fleet-maintenance-button,
+.fleet-clear-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.fleet-maintenance-button {
+  color: #ffd4c8;
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+}
+
+.fleet-maintenance-button:hover:not(:disabled) {
+  background: rgba(249, 115, 22, 0.22);
+}
+
+.fleet-maintenance-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fleet-clear-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fleet-clear-button {
+  color: #9ce6c2;
+  background: rgba(34, 197, 94, 0.10);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+}
+
+.fleet-clear-button:hover {
+  background: rgba(34, 197, 94, 0.2);
+}
+
+.operations-maintenance-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 20px;
+  padding: 15px 17px;
+  color: #e8c98e;
+  background: rgba(234, 179, 8, 0.07);
+  border: 1px solid rgba(234, 179, 8, 0.2);
+  border-radius: 10px;
+}
+
+.operations-maintenance-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.operations-maintenance-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .operations-refresh-button {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .operations-maintenance-note {
+    padding: 12px;
+  }
+}

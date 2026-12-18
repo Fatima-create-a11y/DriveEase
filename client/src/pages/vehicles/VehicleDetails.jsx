@@ -1,7 +1,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { getVehicles } from "../../services/vehicleInventoryService";
+import {
+  getVehicles,
+  isVehicleColorAvailable,
+} from "../../services/vehicleInventoryService";
 import VehicleNavbar from "../../components/vehicles/VehicleNavbar";
 import "./VehicleDetails.css";
 
@@ -92,8 +95,7 @@ function VehicleDetails({ embedded = false, vehicleId, onBack }) {
   };
 
   const isColorAvailable = (colorName) =>
-  vehicle.availability === "Available" &&
-  !(vehicle.unavailableColors || []).includes(colorName);
+    isVehicleColorAvailable(vehicle, colorName);
 
   const isAvailable = isColorAvailable(currentColor?.name || "Black");
 
@@ -196,7 +198,12 @@ function VehicleDetails({ embedded = false, vehicleId, onBack }) {
                 <span>{color.name}</span>
 
                 <span className="color-status">
-                  {colorAvailable ? "Available" : "Booked"}
+                  {colorAvailable
+                    ? "Available"
+                    : (vehicle.maintenanceAll ||
+                        (vehicle.maintenanceColors || []).includes(color.name))
+                      ? "Under Maintenance"
+                      : "Unavailable"}
                 </span>
 
                 {selectedColor === index && colorAvailable && (

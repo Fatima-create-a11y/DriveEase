@@ -5,15 +5,12 @@ import "./VehicleInventoryTable.css";
 function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
   return (
     <div className="inventory-table-wrapper">
-
       <div className="inventory-table-heading">
         <div>
           <span className="inventory-table-eyebrow">
             FLEET MANAGEMENT
           </span>
-
           <h2>Vehicle Records</h2>
-
           <p>Manage and monitor your rental vehicles.</p>
         </div>
 
@@ -24,7 +21,6 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
 
       <div className="inventory-table-scroll">
         <table className="inventory-table">
-
           <thead>
             <tr>
               <th>Vehicle</th>
@@ -33,6 +29,7 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
               <th>Daily Rate</th>
               <th>Available Colours</th>
               <th>Reserved Colours</th>
+              <th>Maintenance Colours</th>
               <th>Status</th>
               <th>Last Service</th>
               <th>Actions</th>
@@ -43,10 +40,7 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
             {vehicles.length > 0 ? (
               vehicles.map((vehicle) => {
                 const status = vehicle.availability || "Available";
-
-                const statusClass = status
-                  .toLowerCase()
-                  .replace(/\s+/g, "-");
+                const statusClass = status.toLowerCase().replace(/\s+/g, "-");
 
                 const registration =
                   vehicle.registrationNumber ||
@@ -59,23 +53,32 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
                   "—";
 
                 const colors = vehicle.colors || [];
-
-                const unavailableColors =
-                  vehicle.unavailableColors || [];
+                const unavailableColors = vehicle.unavailableColors || [];
+                const maintenanceColors = vehicle.maintenanceColors || [];
+                const maintenanceAll = Boolean(vehicle.maintenanceAll);
 
                 const availableColors = colors.filter(
                   (color) =>
-                    !unavailableColors.includes(color.name)
+                    !maintenanceAll &&
+                    !unavailableColors.includes(color.name) &&
+                    !maintenanceColors.includes(color.name)
                 );
 
                 const reservedColors = colors.filter(
                   (color) =>
-                    unavailableColors.includes(color.name)
+                    !maintenanceAll &&
+                    unavailableColors.includes(color.name) &&
+                    !maintenanceColors.includes(color.name)
+                );
+
+                const vehicleMaintenanceColors = colors.filter(
+                  (color) =>
+                    maintenanceAll ||
+                    maintenanceColors.includes(color.name)
                 );
 
                 return (
                   <tr key={vehicle.id}>
-
                     <td>
                       <div className="inventory-vehicle-info">
                         <img
@@ -83,7 +86,6 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
                           alt={vehicle.name}
                           className="inventory-vehicle-image"
                         />
-
                         <div className="inventory-vehicle-details">
                           <strong>{vehicle.name}</strong>
                           <span>{vehicle.brand}</span>
@@ -118,9 +120,7 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
                             </span>
                           ))
                         ) : (
-                          <span className="inventory-no-colour">
-                            None
-                          </span>
+                          <span className="inventory-no-colour">None</span>
                         )}
                       </div>
                     </td>
@@ -138,18 +138,32 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
                             </span>
                           ))
                         ) : (
-                          <span className="inventory-no-colour">
-                            None
-                          </span>
+                          <span className="inventory-no-colour">None</span>
+                        )}
+                      </div>
+                    </td>
+
+                    {/* MAINTENANCE COLOURS */}
+                    <td>
+                      <div className="inventory-colour-list">
+                        {vehicleMaintenanceColors.length > 0 ? (
+                          vehicleMaintenanceColors.map((color) => (
+                            <span
+                              key={color.name}
+                              className="inventory-colour maintenance-colour"
+                            >
+                              {color.name}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="inventory-no-colour">None</span>
                         )}
                       </div>
                     </td>
 
                     {/* VEHICLE STATUS */}
                     <td>
-                      <span
-                        className={`inventory-status ${statusClass}`}
-                      >
+                      <span className={`inventory-status ${statusClass}`}>
                         <span className="inventory-status-dot"></span>
                         {status}
                       </span>
@@ -161,7 +175,6 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
 
                     <td>
                       <div className="inventory-actions">
-
                         <button
                           type="button"
                           className="inventory-edit-btn"
@@ -177,19 +190,16 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
                         >
                           Delete
                         </button>
-
                       </div>
                     </td>
-
                   </tr>
                 );
               })
             ) : (
               <tr>
-                <td colSpan="9" className="inventory-empty">
+                <td colSpan="10" className="inventory-empty">
                   <div className="inventory-empty-content">
                     <strong>No Vehicles Found</strong>
-
                     <span>
                       Try changing your search or filter options.
                     </span>
@@ -198,10 +208,8 @@ function VehicleInventoryTable({ vehicles, onEdit, onDelete }) {
               </tr>
             )}
           </tbody>
-
         </table>
       </div>
-
     </div>
   );
 }

@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Search,
@@ -19,7 +19,11 @@ import {
 } from "lucide-react";
 
 import useAuth from "../../hooks/useAuth";
-import { getAllBookings } from "../../services/bookingService";
+import {
+  getAllBookings,
+  getCashPaymentDueBookings,
+  confirmCashPayment,
+} from "../../services/bookingService";
 import { getVehicles } from "../../services/vehicleInventoryService";
 
 import "./AdminNavbar.css";
@@ -101,6 +105,21 @@ function AdminNavbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [bookingRefresh, setBookingRefresh] = useState(0);
+
+  useEffect(() => {
+    const refreshBookings = () => {
+      setBookingRefresh((previous) => previous + 1);
+    };
+
+    window.addEventListener("driveeaseBookingsUpdated", refreshBookings);
+    window.addEventListener("storage", refreshBookings);
+
+    return () => {
+      window.removeEventListener("driveeaseBookingsUpdated", refreshBookings);
+      window.removeEventListener("storage", refreshBookings);
+    };
+  }, []);
 
   const searchResults = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
@@ -207,6 +226,7 @@ function AdminNavbar() {
       }));
 
     let recentBookings = [];
+    let cashPaymentReminders = [];
 
     try {
       recentBookings = [...getAllBookings()]
@@ -224,16 +244,28 @@ function AdminNavbar() {
           searchValue: booking.bookingId,
           type: "booking",
         }));
+
+      cashPaymentReminders = getCashPaymentDueBookings().map((booking) => ({
+        id: `cash-${booking.bookingId}`,
+        title: `Cash payment due · ${booking.bookingId}`,
+        description: `${booking.customerName} · ${booking.vehicleName} · PKR ${Number(booking.totalAmount || 0).toLocaleString()}`,
+        booking,
+        type: "cash-payment",
+      }));
     } catch (error) {
-      console.error("Could not load booking notifications:", error);
+      console.error("Could not load notifications:", error);
     }
 
-    return [...unreadMessages, ...recentBookings].slice(0, 8);
-  }, [notificationsOpen]);
+    return [
+      ...cashPaymentReminders,
+      ...unreadMessages,
+      ...recentBookings,
+    ].slice(0, 10);
+  }, [notificationsOpen, bookingRefresh]);
 
-  const unreadCount = readMessages().filter(
-    (message) => !message.read
-  ).length;
+  const unreadCount =
+  readMessages().filter((message) => !message.read).length +
+  getCashPaymentDueBookings().length;
 
   const openResult = (result) => {
     setSearchOpen(false);
@@ -361,7 +393,7 @@ function AdminNavbar() {
                 <div>
                   <strong>Notifications</strong>
                   <small>
-                    {unreadCount} unread message{unreadCount === 1 ? "" : "s"}
+                     {unreadCount} pending notification{unreadCount === 1 ? "" : "s"}
                   </small>
                 </div>
 
@@ -377,27 +409,95 @@ function AdminNavbar() {
 
               {notifications.length > 0 ? (
                 notifications.map((item) => (
-                  <button
-                    type="button"
+                  <div
                     className="admin-notification-item"
                     key={item.id}
-                    onClick={() => openResult(item)}
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "12px",
+                    }}
                   >
                     <span className="notification-item-icon">
                       {item.type === "message" ? (
                         <MessageSquare size={17} />
+                      ) : item.type === "cash-payment" ? (
+                        <span style={{ fontSize: "18px" }}>💰</span>
                       ) : (
                         <CalendarDays size={17} />
                       )}
                     </span>
 
-                    <span>
+                    <div style={{ flex: 1, minWidth: 0 }}>
                       <strong>{item.title}</strong>
-                      <small>{item.description}</small>
-                    </span>
-                  </button>
+                      <small style={{ display: "block" }}>
+                        {item.description}
+                      </small>
+
+                      {item.type === "cash-payment" && (
+                        <>
+                          <small style={{ display: "block", marginTop: "5px" }}>
+                            {item.booking.homeDelivery
+                              ? "Home delivery"
+                              : "Office pickup"}{" "}
+                            · Due date: {item.booking.pickupDate}
+                          </small>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const confirmed = window.confirm(
+                                `Confirm that PKR ${Number(
+                                  item.booking.totalAmount || 0
+                                ).toLocaleString()} has been received for ${item.booking.bookingId}?`
+                              );
+
+                              if (!confirmed) return;
+
+                              const updated = confirmCashPayment(
+                                item.booking.bookingId
+                              );
+
+                              if (updated?.paymentStatus === "Completed") {
+                                setBookingRefresh((previous) => previous + 1);
+                              }
+                            }}
+                            style={{
+                              marginTop: "10px",
+                              padding: "8px 12px",
+                              border: "none",
+                              borderRadius: "7px",
+                              background: "#16865b",
+                              color: "#ffffff",
+                              fontWeight: 600,
+                              cursor: "pointer",
+                            }}
+                          >
+                            Confirm Payment Received
+                          </button>
+                        </>
+                      )}
+
+                      {item.type !== "cash-payment" && (
+                        <button
+                          type="button"
+                          onClick={() => openResult(item)}
+                          style={{
+                            marginTop: "5px",
+                            padding: "0",
+                            border: "none",
+                            background: "transparent",
+                            color: "#42a5ff",
+                            cursor: "pointer",
+                          }}
+                        >
+                          View details
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 ))
-              ) : (
+                ): (
                 <p className="admin-empty-result">
                   No notifications right now.
                 </p>

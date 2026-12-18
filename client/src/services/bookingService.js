@@ -66,6 +66,9 @@ export const getAllBookings = () => {
 
 export const saveBookings = (bookings) => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+
+  // Notify other components in the same browser tab.
+  window.dispatchEvent(new Event("driveeaseBookingsUpdated"));
 };
 
 // Days between two "YYYY-MM-DD" strings (0 if invalid)
@@ -111,4 +114,68 @@ export const createBooking = (bookingData) => {
   };
   saveBookings([...bookings, newBooking]);
   return newBooking;
+};
+
+// ==========================================
+// CASH PAYMENT REMINDER AND CONFIRMATION
+// ==========================================
+
+// Get today's date in YYYY-MM-DD format.
+export const getTodayDate = () => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+// Get cash bookings whose payment is due.
+export const getCashPaymentDueBookings = () => {
+  const today = getTodayDate();
+
+  return getAllBookings().filter((booking) => {
+    const isCash =
+      String(booking.paymentMethod || "").toLowerCase() === "cash";
+
+    const isPending =
+      String(booking.paymentStatus || "").toLowerCase() === "pending";
+
+    const isDue = booking.pickupDate && booking.pickupDate <= today;
+
+    const isNotCancelled =
+      String(booking.bookingStatus || "").toLowerCase() !== "cancelled";
+
+    return isCash && isPending && isDue && isNotCancelled;
+  });
+};
+
+// Admin confirms that cash has actually been received.
+export const confirmCashPayment = (bookingId) => {
+  const bookings = getAllBookings();
+
+  const updatedBookings = bookings.map((booking) => {
+    if (booking.bookingId !== bookingId) {
+      return booking;
+    }
+
+    if (
+      String(booking.paymentMethod || "").toLowerCase() !== "cash" ||
+      String(booking.paymentStatus || "").toLowerCase() !== "pending"
+    ) {
+      return booking;
+    }
+
+    return {
+      ...booking,
+      paymentStatus: "Completed",
+      paymentCompletedAt: new Date().toISOString(),
+    };
+  });
+
+  saveBookings(updatedBookings);
+
+  return updatedBookings.find(
+    (booking) => booking.bookingId === bookingId
+  );
 };
