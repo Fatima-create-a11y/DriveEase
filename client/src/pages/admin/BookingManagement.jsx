@@ -14,6 +14,10 @@ import {
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import AdminNavbar from "../../components/admin/AdminNavbar";
 import { getAllBookings, saveBookings } from "../../services/bookingService";
+import {
+  releaseVehicleColor,
+  reserveVehicleColor,
+} from "../../services/vehicleInventoryService";
 
 import "./BookingManagement.css";
 
@@ -33,6 +37,62 @@ function BookingManagement() {
         ? { ...booking, bookingStatus: newStatus }
         : booking
     );
+
+    const selectedBooking = updatedBookings.find(
+      (booking) => booking.bookingId === bookingId
+    );
+
+    if (selectedBooking) {
+      const status = String(newStatus).toLowerCase();
+
+      const blockingStatuses = [
+        "pending",
+        "reserved",
+        "confirmed",
+        "active",
+      ];
+
+      if (status === "completed" || status === "cancelled") {
+        // Check whether another active booking uses this same vehicle colour.
+        const anotherActiveBooking = updatedBookings.some((booking) => {
+          if (booking.bookingId === bookingId) {
+            return false;
+          }
+
+          const sameVehicle =
+            String(booking.vehicleId) ===
+            String(selectedBooking.vehicleId);
+
+          const sameColor =
+            String(booking.color || "").trim().toLowerCase() ===
+            String(selectedBooking.color || "").trim().toLowerCase();
+
+          const otherStatus = String(
+            booking.bookingStatus || ""
+          ).toLowerCase();
+
+          return (
+            sameVehicle &&
+            sameColor &&
+            blockingStatuses.includes(otherStatus)
+          );
+        });
+
+        // Release the colour only when no other active booking needs it.
+        if (!anotherActiveBooking) {
+          releaseVehicleColor(
+            selectedBooking.vehicleId,
+            selectedBooking.color
+          );
+        }
+      } else if (blockingStatuses.includes(status)) {
+        // If an admin reopens a booking, reserve its colour again.
+        reserveVehicleColor(
+          selectedBooking.vehicleId,
+          selectedBooking.color
+        );
+      }
+    }
 
     setBookings(updatedBookings);
     saveBookings(updatedBookings);

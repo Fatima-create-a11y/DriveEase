@@ -345,3 +345,30 @@ export const clearVehicleColorMaintenance = (id, colorName) => {
 
   return updatedList;
 };
+
+// RELEASE A VEHICLE COLOUR AFTER A BOOKING IS COMPLETED OR CANCELLED
+export const releaseVehicleColor = (id, colorName) => {
+  const vehicleList = getVehicles();
+
+  const updatedList = vehicleList.map((vehicle) => {
+    if (String(vehicle.id) !== String(id)) {
+      return vehicle;
+    }
+
+    const updatedVehicle = {
+      ...vehicle,
+      unavailableColors: (vehicle.unavailableColors || []).filter(
+        (color) => color !== colorName
+      ),
+    };
+
+    updatedVehicle.availability =
+      getUpdatedAvailability(updatedVehicle);
+
+    return updatedVehicle;
+  });
+
+  saveVehicles(updatedList);
+
+  return updatedList;
+};
