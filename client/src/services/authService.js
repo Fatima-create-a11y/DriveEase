@@ -1,13 +1,41 @@
 
 const USERS_KEY = 'driveeaseDemoUsers';
-const CURRENT_USER_KEY = 'driveeaseDemoUser';
+const CURRENT_USER_KEY = 'driveEaseDemoUser';
 
-// Get all registered demo users.
+// Predefined demo administrator account.
+// In the database module, this will be replaced with secure backend authentication.
+const ADMIN_ACCOUNT = {
+  name: 'DriveEase Administrator',
+  email: 'admin@driveease.com',
+  phone: '',
+  password: 'Admin@123',
+  role: 'admin',
+};
+
+// Get all registered users and ensure the demo admin exists.
 const getUsers = () => {
   try {
-    return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+
+    // Keep the reserved admin account separate from customer registration.
+    const adminIndex = users.findIndex(
+      (user) => user.email === ADMIN_ACCOUNT.email
+    );
+
+    if (adminIndex === -1) {
+      users.push(ADMIN_ACCOUNT);
+    } else {
+      users[adminIndex] = ADMIN_ACCOUNT;
+    }
+
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+    return users;
   } catch {
-    return [];
+    localStorage.removeItem(USERS_KEY);
+    localStorage.setItem(USERS_KEY, JSON.stringify([ADMIN_ACCOUNT]));
+
+    return [ADMIN_ACCOUNT];
   }
 };
 
@@ -31,6 +59,11 @@ export const registerUser = async (formData) => {
   const users = getUsers();
 
   const email = formData.email.trim().toLowerCase();
+
+  // The reserved administrator email cannot be registered as a customer.
+  if (email === ADMIN_ACCOUNT.email) {
+    throw new Error('This email address is reserved.');
+  }
 
   const existingUser = users.find(
     (user) => user.email === email

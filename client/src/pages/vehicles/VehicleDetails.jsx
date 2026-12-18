@@ -1,12 +1,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { getVehicles } from "../../services/vehicleInventoryService";
+import {
+  getVehicles,
+  isVehicleColorAvailable,
+} from "../../services/vehicleInventoryService";
 import VehicleNavbar from "../../components/vehicles/VehicleNavbar";
 import "./VehicleDetails.css";
 
-function VehicleDetails() {
-  const { id } = useParams();
+function VehicleDetails({ embedded = false, vehicleId, onBack }) {
+  const { id: routeId } = useParams();
+  const id = vehicleId ?? routeId;
   const navigate = useNavigate();
 
   const [vehicle, setVehicle] = useState(() =>
@@ -91,20 +95,29 @@ function VehicleDetails() {
   };
 
   const isColorAvailable = (colorName) =>
-  vehicle.availability === "Available" &&
-  !(vehicle.unavailableColors || []).includes(colorName);
+    isVehicleColorAvailable(vehicle, colorName);
 
   const isAvailable = isColorAvailable(currentColor?.name || "Black");
 
   return (
     <div className="details-page">
-      <VehicleNavbar />
+      {!embedded && <VehicleNavbar />}
+
+        {embedded ? (
+          <button
+            type="button"
+            className="back-link"
+            onClick={onBack}
+          >
+            Back to Cars
+          </button>
+        ) : (
+          <Link to="/vehicles" className="back-link">
+            Back to Cars
+          </Link>
+        )}
 
       <main className="details-container">
-        <Link to="/vehicles" className="back-link">
-          ← Back to Cars
-        </Link>
-
         <section className="details-hero">
           <div className="details-info">
             <p className="details-category">
@@ -185,7 +198,12 @@ function VehicleDetails() {
                 <span>{color.name}</span>
 
                 <span className="color-status">
-                  {colorAvailable ? "Available" : "Booked"}
+                  {colorAvailable
+                    ? "Available"
+                    : (vehicle.maintenanceAll ||
+                        (vehicle.maintenanceColors || []).includes(color.name))
+                      ? "Under Maintenance"
+                      : "Unavailable"}
                 </span>
 
                 {selectedColor === index && colorAvailable && (

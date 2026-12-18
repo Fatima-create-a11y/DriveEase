@@ -9,7 +9,7 @@ function Login() {
   const location = useLocation();
   const { login } = useAuth();
 
-  const returnTo = location.state?.from || '/';
+  const requestedPath = location.state?.from?.pathname;
 
   const [form, setForm] = useState({
     email: '',
@@ -44,8 +44,28 @@ function Login() {
 
     try {
       setLoading(true);
-      await login(form);
-      navigate(returnTo, { replace: true });
+
+      const loginResult = await login(form);
+
+      if (!loginResult?.success || !loginResult.user) {
+        throw new Error('Unable to log in. Please try again.');
+      }
+
+      const loggedInUser = loginResult.user;
+      const isAdmin = loggedInUser.role === 'admin';
+
+      const defaultPath = isAdmin ? '/admin' : '/customer';
+
+      const allowedDestination = isAdmin
+        ? requestedPath?.startsWith('/admin')
+        : requestedPath === '/customer' ||
+          requestedPath === '/booking';
+
+      const destination = allowedDestination
+        ? requestedPath
+        : defaultPath;
+
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(err.message || 'Unable to log in. Please try again.');
     } finally {
@@ -117,7 +137,14 @@ function Login() {
 
       <p className="register-text">
         Don't have an account?{' '}
-        <Link to="/register" state={{ from: returnTo }}>
+        <Link
+          to="/register"
+          state={{
+            from: requestedPath
+              ? { pathname: requestedPath }
+              : null,
+          }}
+        >
           Create Account
         </Link>
       </p>

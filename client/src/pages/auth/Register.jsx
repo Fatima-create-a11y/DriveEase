@@ -9,7 +9,12 @@ function Register() {
   const location = useLocation();
   const { register } = useAuth();
 
-  const returnTo = location.state?.from || '/';
+  const requestedPath = location.state?.from?.pathname;
+
+  const returnTo =
+    requestedPath === '/customer' || requestedPath === '/booking'
+      ? requestedPath
+      : '/customer';
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -96,12 +101,16 @@ function Register() {
     try {
       setLoading(true);
 
-      await register({
+      const result = await register({
         name: trimmedName,
         email: trimmedEmail,
         phone: trimmedPhone,
         password,
       });
+
+      if (!result?.success) {
+        throw new Error('Unable to create your account.');
+      }
 
       navigate(returnTo, { replace: true });
     } catch (err) {
@@ -231,7 +240,11 @@ function Register() {
           type="button"
           onClick={() =>
             navigate('/login', {
-              state: { from: returnTo },
+              state: {
+                from: requestedPath
+                  ? { pathname: requestedPath }
+                  : null,
+              },
             })
           }
         >

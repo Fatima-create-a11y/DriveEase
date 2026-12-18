@@ -3,9 +3,17 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./VehicleCard.css";
 
-function VehicleCard({ vehicle }) {
+function VehicleCard({ vehicle, onViewDetails }) {
   const [favorite, setFavorite] = useState(false);
   const navigate = useNavigate();
+
+  const handleViewDetails = () => {
+    if (onViewDetails) {
+      onViewDetails(vehicle.id);
+    } else {
+      navigate(`/vehicles/${vehicle.id}`);
+    }
+  };
 
   return (
     <article className="vehicle-card">
@@ -22,9 +30,10 @@ function VehicleCard({ vehicle }) {
         </span>
 
         <button
+          type="button"
           className={`favorite-btn ${favorite ? "active" : ""}`}
           onClick={() => setFavorite(!favorite)}
-          aria-label="Add to favorites"
+          aria-label={favorite ? "Remove from favorites" : "Add to favorites"}
         >
           {favorite ? "♥" : "♡"}
         </button>
@@ -43,9 +52,9 @@ function VehicleCard({ vehicle }) {
         </div>
 
         <div className="vehicle-specs">
-          <span>♟ {vehicle.seats || "N/A"} Seats</span>
-          <span>⚙ {vehicle.transmission || "N/A"}</span>
-          <span>⛽ {vehicle.fuel || "N/A"}</span>
+          <span>{vehicle.seats || "N/A"} Seats</span>
+          <span>{vehicle.transmission || "N/A"}</span>
+          <span>{vehicle.fuel || "N/A"}</span>
         </div>
 
         <div className="vehicle-card-bottom">
@@ -57,8 +66,9 @@ function VehicleCard({ vehicle }) {
           </div>
 
           <button
+            type="button"
             className="view-details-btn"
-            onClick={() => navigate(`/vehicles/${vehicle.id}`)}
+            onClick={handleViewDetails}
           >
             View Details →
           </button>

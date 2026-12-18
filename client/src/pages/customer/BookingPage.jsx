@@ -5,21 +5,19 @@ import BookingForm from "../../components/booking/BookingForm";
 import { getVehicles } from "../../services/vehicleInventoryService";
 import logo from "../../assets/images/driveease-logo.png";
 import "./BookingPage.css";
-
-const TEMP_CUSTOMER = {
-  id: "CUST-001",
-  name: "Ali Ahmed",
-  email: "ali@example.com",
-};
-
-const vehicleColors = [
-  { name: "Black", value: "#07111f" },
-  { name: "Blue", value: "#1265d8" },
-  { name: "Red", value: "#bd2939" },
-  { name: "Silver", value: "#9ba8b8" },
-];
+import useAuth from "../../hooks/useAuth";
 
 function BookingPage() {
+  const { user } = useAuth();
+
+  const currentCustomer = user
+    ? {
+        id: user.email,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+      }
+    : null;
   const [searchParams] = useSearchParams();
 
   const vehicleId = searchParams.get("vehicleId");
@@ -120,13 +118,13 @@ function BookingPage() {
       <aside className="booking-vehicle-panel">
 
         <img
-          className="booking-vehicle-image"
+          className="booking-page-hero-image"
           src={
             vehicle.colors?.find(
               (item) => item.name === selectedColor
             )?.image || vehicle.image
           }
-          alt={vehicle.name}
+          alt={`${vehicle.name} - ${selectedColor}`}
         />
 
         <div className="booking-vehicle-overlay" />
@@ -181,20 +179,25 @@ function BookingPage() {
             </div>
 
             <div className="booking-color-options">
-              {vehicleColors.map((item) => (
-                <button
-                  key={item.name}
-                  type="button"
-                  title={item.name}
-                  aria-label={`Select ${item.name} colour`}
-                  aria-pressed={selectedColor === item.name}
-                  className={`booking-color-swatch ${
-                    selectedColor === item.name ? "active" : ""
-                  }`}
-                  style={{ backgroundColor: item.value }}
-                  onClick={() => setSelectedColor(item.name)}
-                />
-              ))}
+              {(vehicle.colors || []).map((item) => {
+                const unavailable = (vehicle.unavailableColors || []).includes(item.name);
+
+                return (
+                  <button
+                    key={item.name}
+                    type="button"
+                    title={`${item.name}${unavailable ? " - Booked" : ""}`}
+                    aria-label={`Select ${item.name} colour`}
+                    aria-pressed={selectedColor === item.name}
+                    disabled={unavailable}
+                    className={`booking-color-swatch ${
+                      selectedColor === item.name ? "active" : ""
+                    }`}
+                    style={{ backgroundColor: item.code }}
+                    onClick={() => setSelectedColor(item.name)}
+                  />
+                );
+              })}
             </div>
           </div>
 
@@ -230,7 +233,7 @@ function BookingPage() {
           <BookingForm
             vehicle={bookingVehicle}
             color={selectedColor}
-            customer={TEMP_CUSTOMER}
+            customer={currentCustomer}
             onBookingComplete={() => setBookingCompleted(true)}
           />
         </main>

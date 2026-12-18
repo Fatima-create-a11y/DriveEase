@@ -10,30 +10,59 @@ const defaultStatuses = [
   "Maintenance",
 ];
 
-// CHECK VEHICLE STATUS USING ITS COLOURS
-const getUpdatedAvailability = (vehicle) => {
-  const currentStatus = vehicle.availability || "Available";
+// Check whether a particular colour can be booked.
+export const isVehicleColorAvailable = (vehicle, colorName) => {
+  if (!vehicle || vehicle.availability === "Rented") {
+    return false;
+  }
 
-  // Do not override these manually assigned statuses
-  if (
-    currentStatus === "Rented" ||
-    currentStatus === "Maintenance"
-  ) {
-    return currentStatus;
+  if (vehicle.maintenanceAll) {
+    return false;
+  }
+
+  const unavailableColors = vehicle.unavailableColors || [];
+  const maintenanceColors = vehicle.maintenanceColors || [];
+
+  return (
+    !unavailableColors.includes(colorName) &&
+    !maintenanceColors.includes(colorName)
+  );
+};
+
+// Calculate the overall vehicle status from its restrictions.
+const getUpdatedAvailability = (vehicle) => {
+  if (vehicle.availability === "Rented") {
+    return "Rented";
+  }
+
+  if (vehicle.maintenanceAll) {
+    return "Maintenance";
   }
 
   const colors = vehicle.colors || [];
-  const unavailableColors = vehicle.unavailableColors || [];
 
   if (colors.length === 0) {
-    return currentStatus;
+    return vehicle.availability || "Available";
   }
 
-  const allColorsReserved = colors.every((color) =>
-    unavailableColors.includes(color.name)
+  const unavailableColors = vehicle.unavailableColors || [];
+  const maintenanceColors = vehicle.maintenanceColors || [];
+
+  const allColorsUnavailable = colors.every(
+    (color) =>
+      unavailableColors.includes(color.name) ||
+      maintenanceColors.includes(color.name)
   );
 
-  return allColorsReserved ? "Reserved" : "Available";
+  if (!allColorsUnavailable) {
+    return "Available";
+  }
+
+  const allColorsUnderMaintenance = colors.every(
+    (color) => maintenanceColors.includes(color.name)
+  );
+
+  return allColorsUnderMaintenance ? "Maintenance" : "Reserved";
 };
 
 // GET ALL VEHICLES
@@ -46,6 +75,10 @@ export const getVehicles = () => {
         const updatedVehicle = {
           ...vehicle,
           unavailableColors: vehicle.unavailableColors || [],
+          maintenanceColors: vehicle.maintenanceColors || [],
+          maintenanceAll:
+            vehicle.maintenanceAll ??
+            vehicle.availability === "Maintenance",
         };
 
         updatedVehicle.availability =
@@ -65,25 +98,24 @@ export const getVehicles = () => {
         ? vehicle.availability
         : "Available",
       unavailableColors: [],
+      maintenanceColors: [],
+      maintenanceAll: vehicle.availability === "Maintenance",
     };
+
+    initialVehicle.availability =
+      getUpdatedAvailability(initialVehicle);
 
     return initialVehicle;
   });
 
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(initialVehicles)
-  );
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(initialVehicles));
 
   return initialVehicles;
 };
 
-// SAVE VEHICLES
+// SAVE VEHICLES AND NOTIFY OTHER PAGES
 export const saveVehicles = (vehicleList) => {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(vehicleList)
-  );
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(vehicleList));
 
   window.dispatchEvent(
     new Event("driveeaseInventoryUpdated")
@@ -109,7 +141,11 @@ export const addVehicle = (vehicle) => {
       : "Available",
     colors: vehicle.colors || [],
     unavailableColors: vehicle.unavailableColors || [],
+    maintenanceColors: vehicle.maintenanceColors || [],
+    maintenanceAll: vehicle.maintenanceAll || false,
   };
+
+  newVehicle.availability = getUpdatedAvailability(newVehicle);
 
   const updatedList = [...vehicleList, newVehicle];
 
@@ -132,9 +168,17 @@ export const updateVehicle = (id, updatedVehicle) => {
       ...updatedVehicle,
       id: vehicle.id,
       unavailableColors:
-        updatedVehicle.unavailableColors ||
-        vehicle.unavailableColors ||
+        updatedVehicle.unavailableColors ??
+        vehicle.unavailableColors ??
         [],
+      maintenanceColors:
+        updatedVehicle.maintenanceColors ??
+        vehicle.maintenanceColors ??
+        [],
+      maintenanceAll:
+        updatedVehicle.maintenanceAll ??
+        vehicle.maintenanceAll ??
+        false,
     };
 
     updated.availability = getUpdatedAvailability(updated);
@@ -179,6 +223,116 @@ export const reserveVehicleColor = (id, colorName) => {
     const updatedVehicle = {
       ...vehicle,
       unavailableColors,
+    };
+
+    updatedVehicle.availability =
+      getUpdatedAvailability(updatedVehicle);
+
+    return updatedVehicle;
+  });
+
+  saveVehicles(updatedList);
+
+  return updatedList;
+};
+
+// SEND AN ENTIRE VEHICLE FOR MAINTENANCE
+export const setVehicleMaintenance = (id) => {
+  const vehicleList = getVehicles();
+
+  const updatedList = vehicleList.map((vehicle) => {
+    if (String(vehicle.id) !== String(id)) {
+      return vehicle;
+    }
+
+    const updatedVehicle = {
+      ...vehicle,
+      maintenanceAll: true,
+    };
+
+    updatedVehicle.availability =
+      getUpdatedAvailability(updatedVehicle);
+
+    return updatedVehicle;
+  });
+
+  saveVehicles(updatedList);
+
+  return updatedList;
+};
+
+// SEND ONE COLOUR FOR MAINTENANCE
+export const setVehicleColorMaintenance = (id, colorName) => {
+  const vehicleList = getVehicles();
+
+  const updatedList = vehicleList.map((vehicle) => {
+    if (String(vehicle.id) !== String(id)) {
+      return vehicle;
+    }
+
+    const maintenanceColors = [
+      ...new Set([
+        ...(vehicle.maintenanceColors || []),
+        colorName,
+      ]),
+    ];
+
+    const updatedVehicle = {
+      ...vehicle,
+      maintenanceColors,
+    };
+
+    updatedVehicle.availability =
+      getUpdatedAvailability(updatedVehicle);
+
+    return updatedVehicle;
+  });
+
+  saveVehicles(updatedList);
+
+  return updatedList;
+};
+
+// COMPLETE MAINTENANCE FOR THE ENTIRE VEHICLE
+export const clearVehicleMaintenance = (id) => {
+  const vehicleList = getVehicles();
+
+  const updatedList = vehicleList.map((vehicle) => {
+    if (String(vehicle.id) !== String(id)) {
+      return vehicle;
+    }
+
+    const updatedVehicle = {
+      ...vehicle,
+      maintenanceAll: false,
+      maintenanceColors: [],
+    };
+
+    updatedVehicle.availability =
+      getUpdatedAvailability(updatedVehicle);
+
+    return updatedVehicle;
+  });
+
+  saveVehicles(updatedList);
+
+  return updatedList;
+};
+
+// COMPLETE MAINTENANCE FOR ONE COLOUR
+export const clearVehicleColorMaintenance = (id, colorName) => {
+  const vehicleList = getVehicles();
+
+  const updatedList = vehicleList.map((vehicle) => {
+    if (String(vehicle.id) !== String(id)) {
+      return vehicle;
+    }
+
+    const updatedVehicle = {
+      ...vehicle,
+      maintenanceColors: (vehicle.maintenanceColors || []).filter(
+        (color) => color !== colorName
+      ),
     };
 
     updatedVehicle.availability =

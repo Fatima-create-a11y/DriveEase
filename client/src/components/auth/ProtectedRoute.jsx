@@ -1,14 +1,15 @@
-import { Navigate, Outlet } from 'react-router-dom';
 
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 
 function ProtectedRoute({ allowedRoles }) {
-
   const {
     user,
     isAuthenticated,
-    loading
+    loading,
   } = useAuth();
+
+  const location = useLocation();
 
   // Wait until saved authentication state is checked.
   if (loading) {
@@ -19,17 +20,24 @@ function ProtectedRoute({ allowedRoles }) {
     );
   }
 
-  // Redirect users who are not logged in.
+  // Redirect unauthenticated users to login.
+  // Preserve the page they originally wanted to visit.
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{ from: location }}
+      />
+    );
   }
 
-  // Restrict access according to the user's role.
-  if (
-    allowedRoles &&
-    !allowedRoles.includes(user.role)
-  ) {
-    return <Navigate to="/" replace />;
+  // Redirect users who do not have the required role.
+  if (allowedRoles && !allowedRoles.includes(user?.role)) {
+    const redirectPath =
+      user?.role === 'admin' ? '/admin' : '/customer';
+
+    return <Navigate to={redirectPath} replace />;
   }
 
   return <Outlet />;

@@ -1,7 +1,11 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { reserveVehicleColor } from "../../services/vehicleInventoryService";
+import {
+  getVehicles,
+  isVehicleColorAvailable,
+  reserveVehicleColor,
+} from "../../services/vehicleInventoryService";
 import {
   calculateRentalDays,
   calculatePricing,
@@ -128,7 +132,20 @@ function BookingForm({ vehicle, color, customer, onBookingComplete}) {
       return;
     }
 
-      const booking = createBooking({
+    // Recheck the latest vehicle and colour availability.
+    const latestVehicle = getVehicles().find(
+      (item) => String(item.id) === String(vehicle.id)
+    );
+
+    if (!latestVehicle || !isVehicleColorAvailable(latestVehicle, color)) {
+      setErrors({
+        general:
+          "Sorry, this vehicle colour is no longer available. Please select another colour.",
+      });
+      return;
+    }
+
+    const booking = createBooking({
       customerId: customer.id,
       customerName: customer.name,
       customerEmail: customer.email,
@@ -157,12 +174,14 @@ function BookingForm({ vehicle, color, customer, onBookingComplete}) {
       paymentStatus: "Pending",
       bookingStatus: "Reserved",
     });
-    onBookingComplete?.();
-    // Reserve only the selected color.
+
+    // Reserve only the selected colour.
     reserveVehicleColor(vehicle.id, color);
 
+    onBookingComplete?.();
     setConfirmedBooking(booking);
   };
+
 
   // BOOKING CONFIRMATION
   if (confirmedBooking) {
